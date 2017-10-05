@@ -1,14 +1,13 @@
 Table of contents
 =================
 
-  * [Introduction](#Introduction)
-  * [Installation](#Installation)
-  * [Documentation](#Documentation)
-  * [Getting-started](#Getting-started)
+  * [Introduction](#introduction)
+  * [Installation](#installation)
+  * [Documentation](#documentation)
+  * [Getting-started](#getting-started)
 
 
-Introduction
-============
+# Introduction
 
 uf-BGCtoolbox is a suite of tools desgned for the mining of BGC domains and classes in unassembled metagenomic data. 
 uf-BGC-toolbox consists of three modules: 
@@ -19,7 +18,7 @@ uf-BGC-toolbox consists of three modules:
 We used a machine learning approach to create the prediction models, which exploit conserved patterns in the domain architecture of BGC classes. Currently, uf-BGC-toolbox
 includes 150 BGC domains and RC prediction models for 24 BGC classes designed for the analysis of marine metagenomic data.
 
-## Installatin
+# Installation
 
 ufBGCtoolbox consists of four dokcer images: 
 1. epereira/ufBGCtolbox:bgc_dom_annot 
