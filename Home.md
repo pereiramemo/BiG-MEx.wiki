@@ -1,4 +1,4 @@
-## Introduction
+# Introduction
 uf-BGCtoolbox is a suite of tools desgned for the mining of BGC domains and classes in unassembled metagenomic data. 
 uf-BGC-toolbox consists of three modules: 
 1) bgc_dom_annot: identification of BGC protein domains; 
@@ -9,7 +9,7 @@ We used a machine learning approach to create the prediction models, which explo
 includes 150 BGC domains and RC prediction models for 24 BGC classes designed for the analysis of marine metagenomic data.
 
 
-## Documentation
+# Documentation
 
 ### 1. bgc_dom_annot
 This first module runs uproc using a BGC domain profile database. It takes as an input metagenomic unassembled data and outputs an abundance BGC domain profile table.
@@ -150,7 +150,6 @@ sudo ./run_bgc_class_models.bash . . --help
 Usage: bgc_class_models.bash <input file> <output directory> <options>
   
 [-h|--help] [-nc|--no-convert] [-v|--verbose]
-
  
 -h, --help      print this help
 -nc, --no-convert       do not convert to relative counts (default convert)
@@ -165,8 +164,7 @@ sudo ./run_bgc_class_models.bash \
   out_class_models-1
 ```
 
-## Getting started
-
+# Getting started
 
 In this example we will analize three different simulated metagenimc samples: sim_meta_oms-1, sim_meta_oms-2 and sim_meta_oms-3.
 
@@ -192,12 +190,6 @@ done
 ```
 
 ### bgc_dom_shannon sample
-
-See help
-```
-sudo ./run_bgc_dom_shannon.bash sample . . . --help
-
-```
 
 With Docker, all input files must be in the same directory
 
@@ -247,11 +239,6 @@ Placed PKS_KS sequences from sample sim_meta_oms-1
 
 ### bgc_dom_shannon merge
 
-See help
-```
-sudo ./run_bgc_dom_shannon.bash merge . . --help
-
-```
 
 Run bgc_dom_shannon in merge mode for Condensation
 ```
@@ -300,12 +287,7 @@ Rarefied PKS_KS diversity
 
 ![rare PKS_KS](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_KS_rare_div_est.png)
 
-### ufBGCtoolbox: bgc_model_class	
-
-See help
-```
-sudo ./run_bgc_class_models.bash . . --help
-```
+### bgc_model_class	
 
 Run 
 ```
