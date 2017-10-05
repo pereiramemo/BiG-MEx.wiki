@@ -4,10 +4,12 @@ Table of contents
   * [Introduction](#Introduction)
   * [Installation](#Installation)
   * [Documentation](#Documentation)
-  * [Getting started](#Getting started)
+  * [Getting-started](#Getting-started)
 
 
-# Introduction
+Introduction
+============
+
 uf-BGCtoolbox is a suite of tools desgned for the mining of BGC domains and classes in unassembled metagenomic data. 
 uf-BGC-toolbox consists of three modules: 
 1) bgc_dom_annot: identification of BGC protein domains; 
