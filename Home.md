@@ -14,6 +14,13 @@ includes 150 BGC domains and RC prediction models for 24 BGC classes designed fo
 ### 1. bgc_dom_annot
 This first module runs uproc using a BGC domain profile database. It takes as an input metagenomic unassembled data and outputs an abundance BGC domain profile table.
 
+See help
+```
+sudo ./run_bgc_dom_annot.bash . . --help
+```
+Run
+```
+
 ### 2. bgc_dom_shannon
 bgc_dom_shannon has two different modes: sample and merge. The sample mode takes as an input metagenomic unassembled data and generates a targeted assembly of the domains. Subsequently, it clusters the assembled sequences and places these on pre-computed reference trees and computes the Shannon diversity index. The merge mode integrates the sample mode results and computes the diversity based on rarefied subsamples.
 
