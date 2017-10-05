@@ -30,7 +30,6 @@ Usage: bgc_dom_annot.bash <R1> <R2> <SR> <output directory> <options>
 
 ```
 
-
 ### 2. bgc_dom_shannon
 bgc_dom_shannon has two different modes: sample and merge. The sample mode takes as an input metagenomic unassembled data and generates a targeted assembly of the domains. Subsequently, it clusters the assembled sequences and places these on pre-computed reference trees and computes the Shannon diversity index. The merge mode integrates the sample mode results and computes the diversity based on rarefied subsamples.
 
@@ -38,6 +37,7 @@ bgc_dom_shannon has two different modes: sample and merge. The sample mode takes
 See help: sample mode
 ```
 sudo ./run_bgc_dom_shannon.bash sample . . . --help
+
 Usage: bgc_dom_shannon2.bash <input file> <R1> <R2> <SR> <output directory> <options>
   
 [-h|--help] [-b|--blast t|f] [-c|--coverage t|f] [-d|--domains CHAR] 
@@ -64,15 +64,16 @@ Usage: bgc_dom_shannon2.bash <input file> <R1> <R2> <SR> <output directory> <opt
 
 See help: merge mode
 ```
+sudo ./run_bgc_dom_shannon.bash merge . . --help
 
 Usage: merged_div_est.bash <input directory 1>,<input directory 2>,<input directory 3> <output directory> <options>
 
-  [-h|--help] [-d|--domain CHAR] [-fs|--font_size NUM] 
-  [-fts|--font_tree_size NUM] [-id|--identity NUM]  [-or|--only_rep t|f] 
-  [-pr|--plot_rare_curve t|f] [-pt|--plot_tree t|f] 
-  [-ph|--plot_height NUM] [-pw|--plot_width NUM] 
-  [-pth|--plot_tree_height NUM] [-ptw|--plot_tree_width NUM]
-  [-s|--sample_increment INT] [-v|--verbose t|f]
+[-h|--help] [-d|--domain CHAR] [-fs|--font_size NUM] 
+[-fts|--font_tree_size NUM] [-id|--identity NUM]  [-or|--only_rep t|f] 
+[-pr|--plot_rare_curve t|f] [-pt|--plot_tree t|f] 
+[-ph|--plot_height NUM] [-pw|--plot_width NUM] 
+[-pth|--plot_tree_height NUM] [-ptw|--plot_tree_width NUM]
+[-s|--sample_increment INT] [-v|--verbose t|f]
 
 
 -h, --help      print this help
@@ -99,6 +100,8 @@ This module is based on the [bgcpred](https://git@github.com:pereiramemo/bgcpred
 
 See help
 ```
+sudo ./run_bgc_class_models.bash . . --help
+
 Usage: bgc_class_models.bash <input file> <output directory> <options>
   
 [-h|--help] [-nc|--no-convert] [-v|--verbose]
@@ -108,4 +111,5 @@ input file:     input data: uproc domain annotation
 -h, --help      print this help
 -nc, --no-convert       do not convert to relative counts (default convert)
 -v,--verbose    run verbosely
+
 ```
