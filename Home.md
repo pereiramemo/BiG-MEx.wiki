@@ -226,7 +226,7 @@ out_class_models-1/bgc_class_pred.tsv
 
 
 ## 1. Gather data
-In this example we will analize three different simulated metagenimc samples of the Ocean Sampling Day campaign 2014: OSD1, 2 and 3.
+In this example we will analize four different simulated metagenimc samples of the Ocean Sampling Day campaign 2014: OSD1, 2, 3 and 4.
 First, we download the workable merged and un merged sequence data.
 
 
@@ -375,16 +375,16 @@ sudo "${BIN}/run_bgc_dom_div.bash" merge \
 ```
 This will output the rarefaction and tree plots to compare the domain diversity and composition between the three samples.
 
-Placed PKS_KS sequences
-![tree PKS_KS](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_KS_placements_osd.png)
+Placed PKS_AT sequences
+![tree PKS_AT](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_placements_osd.png)
 
 
-Rarefied PKS_KS diversity
-![rare PKS_KS](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_KS_rare_div_est_osd.png)
+Rarefied PKS_AT diversity
+![rare PKS_AT](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_rare_div_est_osd.png)
 
 
-Diversity modelling PKS_KS
-![tree PKS_AT](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_KS_model_div_est_osd.png)
+Diversity modelling PKS_AT
+![tree PKS_AT](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_model_div_est_osd.png)
 
 
 
@@ -417,3 +417,6 @@ OSD3
 
 ![barplot3](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/bgc_class_pred_osd3.png)
 
+OSD4
+
+![barplot4](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/bgc_class_pred_osd4.png)
