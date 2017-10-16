@@ -36,7 +36,7 @@ We will follow an approach similar to
 [link](https://www.ncbi.nlm.nih.gov/genome/doc/ftpfaq/#allcomplete)
 
 First we download the [OM-RGC taxonomy table](files/OM_reference_genomes_proka.csv) and the
-[assembly_summary.txt](ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/assembly_summary.txt table) form NCBI.
+[assembly_summary.txt](ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/assembly_summary.txt) table form NCBI.
 
 
 
