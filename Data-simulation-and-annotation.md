@@ -214,8 +214,7 @@ while read P; do
 done
 
 ```
-Although, metaSIM was quite conviniente, we will have to do some data formatting.
-
+Although metaSIM was quite convenient, we will have to do some data formatting.
 ```
 
 
