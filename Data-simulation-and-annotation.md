@@ -189,7 +189,7 @@ sed -i "s/\"name\"/name/"  abundance_tables/*.mprf
 ```
 
 Once we have the abundance profiles, we can have to load the reference genomes in the metaSIM database.
-
+Here you can downlaod the [error_model.mcon](files/error_model.mconf) and [insert_size.txt](files/insert_size.txt) tables.
 ```
 
 PROFILES=$(ls abundance_tables/*.mprf )
