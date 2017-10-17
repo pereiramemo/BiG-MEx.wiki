@@ -12,7 +12,7 @@ Table of contents
 
 ## 1. Introduction
 In this workflow we will generate the BGC class and domain abundance tables
-used to generate the BGC class relative counts (RCs) models used in
+used to create the BGC class relative counts (RCs) models used in
 (Pereira-Flores et al., 2018). These models are based on the Complete genome
 sequences of the Ocean Microbial Reference Gene Catalogue (OM-RGC) (Sunagawa et
 al., 2015) and the Metagenome Assembled Genomes of TARA Oceans (MAGs) (Delmont,
@@ -69,7 +69,7 @@ ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/assembly_summary.txt
 
 ```
 
-We parse the assembly_summary.txt table to extract the urls of the OMRGC complete gonomes using awk and egrep. Then we download the genomes with wget.
+We parse the assembly_summary.txt table to extract the URLs of the OMRGC complete genomes using awk and egrep. Then we download the genomes with wget.
 
 ```
 
@@ -114,7 +114,7 @@ wget \
 To annotate the complete genomes we will use antiSMASH and store the output in the ref_genomes_annot folder.
 
 ```
-# first we uncompress the genome data
+# first, we uncompress the genome data
 gunzip ref_genomes/*.gz
 
 # and then run antiSMASH
@@ -188,7 +188,7 @@ sed -i "s/\"name\"/name/"  abundance_tables/*.mprf
 
 ```
 
-Once we have the abundance profiles, we can have to load the reference genoems in the metaSIM database.
+Once we have the abundance profiles, we can have to load the reference genomes in the metaSIM database.
 
 ```
 
