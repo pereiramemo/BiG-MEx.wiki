@@ -135,7 +135,7 @@ done
 
 ## Metagenome-simualtion
 
-We will use metaSIM to simulate the metagenomes (CITA). Although, there are several other tools that can be used (e.g. GemSim, ...) we found metSIM more reliable, faster, easy to use and easy to install the others. The first thing we have to do, is to create an abundance profile for each simulateded metagenome.
+We will use metaSIM to simulate the metagenomes (CITA). Although, there are several other tools that can be used (e.g. GemSim, ...) we found metSIM more reliable, faster, easy to use and easy to install than others tested. The first thing we have to do, is to create an abundance profile for each simulateded metagenome.
 
 ```
 
@@ -214,7 +214,7 @@ while read P; do
 done
 
 ```
-Although, metaSIM was wuite conviniente, we will have to do some data formatting.
+Although, metaSIM was quite conviniente, we will have to do some data formatting.
 
 ```
 
