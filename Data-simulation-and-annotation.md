@@ -3,10 +3,11 @@ Table of contents
 
   1. [Introduction](#introduction)
   2. [Requirements](#requirements)
-  3. [Downloading-complete-genomes](#Downloading-complete-genomes)
-  4. [BGC-class-annotation](#BGC-class-annotation)
-  5. [Metagenome-simualtion](#Metagenome-simualtion)
-  6. [BGC-domain-annotation](#BGC-domain-annotation)
+  3. [Prepare-folders](#Prepare-folders)
+  4. [Downloading-complete-genomes](#Downloading-complete-genomes)
+  5. [BGC-class-annotation](#BGC-class-annotation)
+  6. [Metagenome-simualtion](#Metagenome-simualtion)
+  7. [BGC-domain-annotation](#BGC-domain-annotation)
 
 
 ## 1. Introduction
@@ -31,19 +32,215 @@ These tools will be used:
 [FragGeneScan](https://sourceforge.net/projects/fraggenescan/)
 [Bedtools](http://bedtools.readthedocs.io/en/latest/)
 
+
+## 3. Prepare environment
+
+We will create five folders where we will store the data preprocessing intermediate steps and final results.
+```
+# make folders
+mkdir -p data_simulation/tables
+mkdir data_simulation/abundance_tables
+mkdir data_simulation/metagenomes
+mkdir data_simulation/metagenomes_annot
+mkdir data_simulation/ref_genomes
+mkdir data_simulation/ref_genomes_annot
+
+# define tools variables
+run_antismash="/home/epereira/bin/run_antismash"
+r_interpreter="/bioinf/home/epereira/bin/R-3.4.1/bin/R"
+metasim="/bioinf/home/epereira/bin/MetaSim"
+reformat="/bioinf/software/bbmap/bbmap-35.14/reformat.sh"
+vsearch="/bioinf/software/vsearch/vsearch-2.4.2/bin/vsearch"
+```
+
+
 ## 3. Downloading-complete-genomes
 We will follow an approach similar to
 [link](https://www.ncbi.nlm.nih.gov/genome/doc/ftpfaq/#allcomplete)
 
 First we download the [OM-RGC taxonomy table](files/OM_reference_genomes_proka.csv) and the
-[assembly_summary.txt](ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/assembly_summary.txt) table form NCBI.
+[assembly_summary.txt](ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/assembly_summary.txt) table from NCBI and store these in the tables folder.
+
+```
+wget --directory-prefix=tables \
+https://github.com/pereiramemo/ufBGCtoolbox/wiki/files/OM_reference_genomes_proka.csv
+wget --directory-prefix=tables \
+ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/assembly_summary.txt
+
+```
+
+We parse the assembly_summary.txt table to extract the urls of the OMRGC complete gonomes using awk and egrep. Then we download the genomes with wget.
+
+```
+
+ASSEM_SUMM="tables/assembly_summary.txt"
+ASSEM_SUMM_REDU="tables/assembly_summary_redu.txt"
+TAXA_QUERIES="tables/OM_reference_genomes_proka.csv"
+TAXA_QUERIES_NAMES="tables/OM_reference_genomes_proka_names.csv"
+URLS="tables/OM_reference_genomes_proka_urls.csv"
+
+# format assembly_summary.txt table
+awk 'BEGIN {FS="\t"; OFS="\t" } {
+  if ( $12=="Complete Genome" && $11=="latest" ) {
+    file = $20
+    sub(".*/","",file)
+    print $8,$20"/"file"_genomic.fna.gz";
+  }
+}' "${ASSEM_SUMM}" > "${ASSEM_SUMM_REDU}"
 
 
+# format OM_reference_genomes_proka.csv table
+awk 'BEGIN {FS="\t" } {
+  if ( NR > 1 ) {
+    print $8
+  }
+}' "${TAXA_QUERIES}" > "${TAXA_QUERIES_NAMES}"
+
+# extract urls
+egrep -w -f "${TAXA_QUERIES_NAMES}" "${ASSEM_SUMM_REDU}" | \
+cut -f2 > "${URLS}"
+
+# downlaod the data.
+wget \
+--tries=2 \
+--directory-prefix=ref_genomes \
+--timeout=120 \
+-i "${URLS}"
+
+```
+
+## 4. BGC-class-annotation
+
+To annotate the complete genomes we will use antiSMASH and store the output in the ref_genomes_annot folder.
+
+```
+# first we uncompress the genome data
+gunzip ref_genomes/*.gz
+
+# and then run antiSMASH
+GENOMES=$(ls ref_genomes/*.fna )
+
+for FNA in $(echo "${GENOMES}"); do
+
+  "${run_antismash}" \
+  "${FNA}" \
+  ref_genomes_annot \
+  --cpus 4 \
+  --input-type nucl \
+  --genefinding prodigal
+
+done
+
+```
+
+## Metagenome-simualtion
+
+We will use metaSIM to simulate the metagenomes (CITA). Although, there are several other tools that can be used (e.g. GemSim, ...) we found metSIM more reliable, faster, easy to use and easy to install the others. The first thing we have to do, is to create an abundance profile for each simulateded metagenome.
+
+```
+
+REF_GENOMES_LIST="tables/ref_genome2headers.list"
+egrep ">" ref_genomes/*.fna | \
+sed "s/^ref_genomes\/\(.*.fna\):>\(.*$\)/\1\t\2/" > "${REF_GENOMES_LIST}"
+
+"${r_interpreter}" --vanilla --slave <<RSCRIPT
+
+library("dplyr")
+
+GENOME2HEADER <- read.csv("${REF_GENOMES_LIST}", header = F, sep = "\t", stringsAsFactors = F )
+colnames(GENOME2HEADER) <- c("genomes","header")
+GENOMES <- unique(GENOME2HEADER[,1])
+
+TABLE <- list()
+for ( i in c(1:20) ) {
+
+  set.seed(i)
+  RICH <- sample(x = 20:30, size = 1, replace = F)
+
+  set.seed(i)
+  GENOME_SUBSAMP_i <- sample(x = 1:length(GENOMES), size = RICH, replace = F)
+  GENOME_SUBSAMP <- GENOMES[GENOME_SUBSAMP_i]
+
+  set.seed(i)
+  ABUND <- rlnorm(n = RICH , meanlog = 1, sdlog = 0.5 )
+  ABUND <- ABUND/sum(ABUND)
+
+  GENOME2ABUND <- data.frame(genomes = GENOME_SUBSAMP, abund = ABUND, stringsAsFactors = F)
+  GENOME2HEADER2ABUND <- left_join(GENOME2ABUND, GENOME2HEADER, by = "genomes")
+
+  HEADER2ABUND <- GENOME2HEADER2ABUND %>%
+  group_by(genomes) %>%
+  mutate( abund2 = (abund/length(genomes)*1000000 ) %>% round() ) %>%
+  ungroup() %>%
+  cbind(name = "name") %>%
+  select(abund2,name,header)
+
+  f <- paste( "abundance_tables/sim_meta_igd-", i, ".mprf", sep = "")
+  write.table(file = f,x = HEADER2ABUND, quote = T, sep = "\t", row.names = F,
+              col.names = F)
+
+}
+
+RSCRIPT
+
+# a formatting detail
+sed -i "s/\"name\"/name/"  abundance_tables/*.mprf
+
+```
+
+Once we have the abundance profiles, we can have to load the reference genoems in the metaSIM database.
+
+```
+
+PROFILES=$(ls abundance_tables/*.mprf )
+ERROR_MODEL="tables/error_model.mconf"
+INSERT_SIZE="tables/insert_size.txt"
+
+"${metasim}" cmd --add-files ref_genomes/*.fna
+
+echo "${PROFILES}" | \
+while read P; do
+
+  "${metasim}" cmd \
+    --empirical \
+    --empirical-cfg "${ERROR_MODEL}" \
+    --empirical-clones "${INSERT_SIZE}" \
+    --reads 200000 \
+    --threads 8 \
+    --empirical-pe-probability 1 \
+    --output-dir metagenomes \
+    "${P}";
+
+done
+
+```
+Although, metaSIM was wuite conviniente, we will have to do some data formatting.
+
+```
 
 
+echo "${PROFILES}" | \
+while read P; do
 
+  PREFIX=metagenomes/$( basename "${P}" .mprf );
 
+  # linearize fasta
+  awk 'NR==1 {print ; next} \
+  {printf /^>/ ? "\n"$0"\n" : $1} \
+  END {printf "\n"}' "${PREFIX}-Empirical.fna" >  "${PREFIX}_interleaved.fna"
 
+  cat "${PREFIX}_interleaved.fna" | paste - - - - | \
+  tee >(cut -f 1-2 | tr "\t" "\n" > "${PREFIX}"-R1.fna ) | \
+  cut -f 3-4 | tr "\t" "\n" > "${PREFIX}"-R2.fna
 
+"${reformat}" \
+in="${PREFIX}_interleaved.fna" \
+int=t \
+qfin=tmp.qual \
+out=tmp.fastq
+
+done
+
+```
 
 
