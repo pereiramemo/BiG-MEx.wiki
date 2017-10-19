@@ -189,3 +189,5 @@ Delmont, T. O., Quince, C., Shaiber, A., Esen, O. C., Lee, S. T. M., Lucker, S.,
 Breiman, L. (2001). Random forests. Machine Learning, 45(1), 5???32.
 http://doi.org/10.1023/A:1010933404324  
 
+### Rendered html
+https://github.com/pereiramemo/ufBGCtoolbox/wiki/files/bgcpred_workflow.html
