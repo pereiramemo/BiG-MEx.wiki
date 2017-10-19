@@ -1,8 +1,8 @@
 ---
-title: "bgcpred_workflow"
-author: "Emiliano Pereira"
-date: "September 29, 2017"
-output: html_document
+title: "bgcpred_workflow"  
+author: "Emiliano Pereira"  
+date: "September 29, 2017"  
+output: html_document  
 ---
 
 ```{r setup, include=FALSE}
@@ -182,7 +182,7 @@ ggplot(X, aes(x = real, y=pred)) +
 
 ### __6. Bibliography __
 
-Breiman, L. (2001). Random forests. Machine Learning, 45(1), 5-32. http://doi.org/10.1023/A:1010933404324 
+Breiman, L. (2001). Random forests. Machine Learning, 45(1), 5-32. http://doi.org/10.1023/A:1010933404324   
 
 Delmont, T. O., Quince, C., Shaiber, A., Esen, O. C., Lee, S. T. M., Lucker, S., & Eren, A. M. (2017). Nitrogen-Fixing Populations Of Planctomycetes And  Proteobacteria Are Abundant In The Surface Ocean. bioRxiv, 129791. http://doi.org/10.1101/129791  
 
