@@ -1,11 +1,11 @@
-[[Introduction]]
+#### [[Introduction]]
 
-[[Installation]]
+#### [[Installation]]
 
-[[Documentation]]
+#### [[Documentation]]
 
-[[Getting started]]
+#### [[Getting started]]
 
-[[Data simulation]]
+#### [[Data simulation]]
 
-[[Training your models]]
+#### [[Models Training]]
