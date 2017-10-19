@@ -8,4 +8,4 @@
 
 [[Data simulation]]
 
-[[Traning your models]]
+[[Tranning your models]]
