@@ -276,12 +276,13 @@ done
 ```
 for i in $( echo "${SAMPLES}" ); do
 
-  sudo "${BIN}/run_bgc_dom_annot.bash" \
+ sudo "${BIN}/run_bgc_dom_annot.bash" \
   "${OUTPUT_DIR}/OSD${i}_ME_n_SE_shotgun_workable_merged.fastq.gz" \
-  "${OUTPUT_DIR}/out_dom_annot_osd${i}" \
+  "${OUTPUT_DIR}/out_dom_annot_osd${i}"-test \
   --intype dna \
-  --nslots 2 \
+  --nslots 4 \
   --sample "osd${i}" \
+  --overwrite f \
   --verbose t
 
   echo "sample osd${i}"
@@ -317,12 +318,13 @@ for i in $( echo "${SAMPLES}" ); do
   --plot_tree t \
   --only_rep t \
   --coverage t \
-  --nslots 4 \
+  --nslots 2 \
   --verbose t \
   --domains PKS_KS,PKS_AT
   
 done
 ```
+
 
 Estimated diversities:
 
