@@ -1,0 +1,1 @@
+https://github.com/pereiramemo/ufBGCtoolbox/wiki/files/bgcpred_workflow.html

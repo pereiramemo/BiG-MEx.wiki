@@ -6,7 +6,7 @@
 * What can you do with ufBGCtoolbox and how to run: see [Documentation](https://github.com/pereiramemo/ufBGCtoolbox/wiki/Documentation)  
 * ufBGCtoolbox analysis workflow: see [Getting started](https://github.com/pereiramemo/ufBGCtoolbox/wiki/Getting-started)  
 * How to create your own training dataset: see [Data-simulation](https://github.com/pereiramemo/ufBGCtoolbox/wiki/Data-simulation)
-* How to train your BGC class RCs models: see [Models-training](https://github.com/pereiramemo/ufBGCtoolbox/wiki/Models-training)
+* How to train your BGC class RCs models: see [Models-training](https://rawgit.com/wiki/pereiramemo/ufBGCtoolbox/files/bgcpred_workflow.html)
 
 
 
