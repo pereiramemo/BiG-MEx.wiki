@@ -8,4 +8,3 @@
 
 #### [[Data simulation]]
 
-#### [[Models Training]]
