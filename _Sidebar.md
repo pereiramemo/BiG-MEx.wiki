@@ -6,6 +6,6 @@
 
 [[Getting started]]
 
-[[Generate your training dataset]]
+[[Data simulation]]
 
-[[Training your models]]
+[[Traning your models]]
