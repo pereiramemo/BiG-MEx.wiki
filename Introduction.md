@@ -15,12 +15,12 @@ designed for the analysis of marine metagenomic data.
 
 ### Bibliography
 Blin, K., Medema, M. H., Kottmann, R., Lee, S. Y., & Weber, T. (2016). The antiSMASH database, a comprehensive database of microbial secondary metabolite biosynthetic gene clusters. Nucl. Acids. Res, in press, 1–5. 
-http://doi.org/10.1093/nar/gkw960
-Cimermancic, P., Medema, M. H., Claesen, J., Kurita, K., Wieland Brown, L. C., Mavrommatis, K., … Fischbach, M. A. (2014). Insights into secondary metabolism from a global analysis of prokaryotic biosynthetic gene clusters. Cell, 158(2), 412–421. http://doi.org/10.1016/j.cell.2014.06.034
-Fischbach, M., & Voigt, C. a. (2010). Prokaryotic gene clusters: a rich toolbox for synthetic biology. Biotechnology Journal, 5(12), 1277–96. http://doi.org/10.1002/biot.201000181
+http://doi.org/10.1093/nar/gkw960  
+Cimermancic, P., Medema, M. H., Claesen, J., Kurita, K., Wieland Brown, L. C., Mavrommatis, K., … Fischbach, M. A. (2014). Insights into secondary metabolism from a global analysis of prokaryotic biosynthetic gene clusters. Cell, 158(2), 412–421. http://doi.org/10.1016/j.cell.2014.06.034  
+Fischbach, M., & Voigt, C. a. (2010). Prokaryotic gene clusters: a rich toolbox for synthetic biology. Biotechnology Journal, 5(12), 1277–96. http://doi.org/10.1002/biot.201000181  
 Medema, M. H., & Fischbach, M. A. (2015). Computational approaches to natural product discovery. 
-http://doi.org/10.1038/nCHeMBIO.1884
-Weber, T., Blin, K., Duddela, S., Krug, D., Kim, H. U., Bruccoleri, R., … Medema, M. H. (2015). antiSMASH 3 . 0 –– a comprehensive resource for the genome mining of biosynthetic gene clusters, 1–7. http://doi.org/10.1093/nar/gkv437
+http://doi.org/10.1038/nCHeMBIO.1884  
+Weber, T., Blin, K., Duddela, S., Krug, D., Kim, H. U., Bruccoleri, R., … Medema, M. H. (2015). antiSMASH 3 . 0 –– a comprehensive resource for the genome mining of biosynthetic gene clusters, 1–7. http://doi.org/10.1093/nar/gkv437  
 Weber, T., & Kim, H. U. (2016). The secondary metabolite bioinformatics portal: Computational tools to facilitate synthetic biology of secondary metabolite production. Synthetic and Systems Biotechnology, 1, 69–79. 
-http://doi.org/10.1016/j.synbio.2015.12.002
-Wilson, M. C., & Piel, J. (2013). Metagenomic approaches for exploiting uncultivated bacteria as a resource for novel biosynthetic enzymology. Chemistry & Biology, 20(5), 636–47. http://doi.org/10.1016/j.chembiol.2013.04.011
+http://doi.org/10.1016/j.synbio.2015.12.002  
+Wilson, M. C., & Piel, J. (2013). Metagenomic approaches for exploiting uncultivated bacteria as a resource for novel biosynthetic enzymology. Chemistry & Biology, 20(5), 636–47. http://doi.org/10.1016/j.chembiol.2013.04.011  
