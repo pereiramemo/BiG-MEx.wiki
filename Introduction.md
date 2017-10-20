@@ -5,12 +5,7 @@ for industrial and medical applications. The genes involved in these metabolic p
 
 Although, the identification of BGCs in sequenced genomes has been an active area of research (e.g. Cimermancic et al., 2014; Weber et al., 2015; Blin et al., 2016) there is a huge reservoir of microbial functional diversity in the environment that is not represented in sequenced genome databases (Wilson & Piel, 2013). Metagenomics offers a unique opportunity to mine microbial taxa from a wide range of environments for novel BGCs (Medema & Fischbach, 2015). However, our ability to exploit this data is hindered by computational limitations. Mainly, this derives from the complexity and high volume of metagenomic data, and the fact that current sequencing technologies produce sequence reads orders of magnitude shorter in length compared to full-length BGC nucleotide sequences (Wilson & Piel, 2013). 
 
-The assembly and subsequent annotation of BGC sequences in current metagenomic datasets can take several weeks of
-computation on high-performance computer servers. Although there are several bioinformatic tools available for natural product research (Weber & Kim, 2016), there is a need to improve the efficiency of genome mining tools for analyzing big volumes of data. 
-
-To overcome this limitation, we developed the ultra-fast BGC toolbox (ufBGCtoolbox) for the mining of BGC domains and classes in unassembled metagenomic data. ufBGCtoolbox consists of three modules: 1) fast identification of BGC protein domains; 2) BGC domain-specific diversity estimation; 3) BGC class relative count (RC) predictions. We used a machine
-learning approach to create the prediction models, which exploit conserved patterns in the domain architecture of BGC classes. Currently, ufBGCtoolbox includes 150 BGC domains and RC prediction models for 24 BGC classes
-designed for the analysis of marine metagenomic data.
+Although there are several bioinformatic tools available for natural product research (Weber & Kim, 2016), there is a need to improve the efficiency of genome mining tools for analyzing big volumes of data. To overcome this limitation, we developed the ultra-fast BGC toolbox (ufBGCtoolbox) for the mining of BGC domains and classes in unassembled metagenomic data. ufBGCtoolbox consists of three modules: 1) fast identification of BGC protein domains; 2) BGC domain-specific diversity estimation; 3) BGC class relative count (RC) predictions. We used a machine learning approach to create the prediction models, which exploit conserved patterns in the domain architecture of BGC classes. Currently, ufBGCtoolbox includes 150 BGC domains and RC prediction models for 24 BGC classes designed for the analysis of marine metagenomic data.
 
 
 ### Bibliography
