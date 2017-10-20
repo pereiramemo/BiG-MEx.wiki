@@ -1,10 +1,13 @@
-# Documentation
-
 Table of contents
+=================
+
+  1. [bgc_dom_annot](#bgc_dom_annot)
+  2. [bgc_dom_div](bgc_dom_div)
+  3. [bgc_class_models](#bgc_class_models)
 
 
-
-
+The run_bgc_*.bash scripts run the docker images, which include all the code, dependencies and data used in the analysis. Given that we are using [docker](https://www.docker.com/), the run_bgc_*.bash scripts have to be executed as sudo in Linux OS.
+    
 ### 1. bgc_dom_annot
 This first module runs uproc using a BGC domain profile database. It takes as an input metagenomic unassembled data and outputs an abundance BGC domain profile table.
 
@@ -41,9 +44,9 @@ out_dom_annot \
 ```
 
 ####  Output
-out_dom_annot/class2domains2abund.tbl: Annotatoin counts table. Colums are sample name, BGC class, domain, and domain abundance.
-out_dom_annot/counts.tbl: Annotatoin counts table. Colums are sample name, domain, and domain abundance.
-out_dom_annot/pe_bgc_dom.gz: [UProC](http://uproc.gobics.de/) domain annotation ouput.
+out_dom_annot/class2domains2abund.tbl: Annotatoin counts table. Colums are sample name, BGC class, domain, and domain abundance.  
+out_dom_annot/counts.tbl: Annotatoin counts table. Colums are sample name, domain, and domain abundance.  
+out_dom_annot/pe_bgc_dom.gz: [UProC](http://uproc.gobics.de/) domain annotation ouput.  
 
 ### 2. bgc_dom_div
 bgc_dom_div has two different modes: sample and merge. The sample mode takes as an input metagenomic unassembled data and generates a targeted assembly of the domains. Subsequently, it clusters the assembled sequences, places these on pre-computed reference trees and computes the Shannon diversity index. The merge mode integrates the sample mode results to compute the diversity based on rarefied subsamples and integrates the phylogenetic placement.  
@@ -102,18 +105,18 @@ out_dom_div \
 ####  Output
 For each domain we get the following files.
 
-out_dom_div/Condensation_cluster2abund.tsv: Clustering output. Columnas are cluster name, sequence id and coverage.
-out_dom_div/Condensation_div_est.tsv: Shannon diversity estimate for each iteration. Columns are domain name and diversity estimate.
+out_dom_div/Condensation_cluster2abund.tsv: Clustering output. Columnas are cluster name, sequence id and coverage.  
+out_dom_div/Condensation_div_est.tsv: Shannon diversity estimate for each iteration. Columns are domain name and diversity estimate.  
 out_dom_div/Condensation_div_est.pdf: Shannon diversity estimate violin plot.  
 out_dom_div/Condensation_subseqs.blout: BLASTN ouput in tabular format 6.  
-out_dom_div/Condensation_subseqs.faa: Domain amino acid sequences identified in the assembled data.
-out_dom_div/Condensation_summary_model_div_est.tsv: Diversity estimate, and diversity estimate mean and standard deviation.
+out_dom_div/Condensation_subseqs.faa: Domain amino acid sequences identified in the assembled data.  
+out_dom_div/Condensation_summary_model_div_est.tsv: Diversity estimate, and diversity estimate mean and standard deviation.  
 
-out_dom_div/Condensation_tree_data/Condensation_placements_tree.pdf: phylogenetic tree image including the Condensation_subseqs.faa placed sequences.
-out_dom_div/Condensation_tree_data/Condensation_query_info.csv: phylogenetic placement statistics.
-out_dom_div/Condensation_tree_data/Condensation_query.jplace: phylogenetic tree including the Condensation_subseqs.faa placed sequences in jplace format.
-out_dom_div/Condensation_tree_data/Condensation_query.newick: phylogenetic tree including the Condensation_subseqs.faa placed sequences in newick format.
-out_dom_div/Condensation_tree_data/ref_added_query.align.fasta: Multiple sequence alignement of Condensation_subseqs.faa against the reference sequences.
+out_dom_div/Condensation_tree_data/Condensation_placements_tree.pdf: phylogenetic tree image including the Condensation_subseqs.faa placed sequences.  
+out_dom_div/Condensation_tree_data/Condensation_query_info.csv: phylogenetic placement statistics.  
+out_dom_div/Condensation_tree_data/Condensation_query.jplace: phylogenetic tree including the Condensation_subseqs.faa placed sequences in jplace format.  
+out_dom_div/Condensation_tree_data/Condensation_query.newick: phylogenetic tree including the Condensation_subseqs.faa placed sequences in newick format.  
+out_dom_div/Condensation_tree_data/ref_added_query.align.fasta: Multiple sequence alignement of Condensation_subseqs.faa against the reference sequences.  
 
 #### See help: merge mode
 ```
@@ -164,16 +167,16 @@ out_dom_merged_div_Condensation \
 ```
 
 ####  Output
-out_dom_merged_div_Condensation/Condensation_cluster2abund.tsv: Integrated clustering output. Columnas are cluster name, sample, sequence id and coverage.
-out_dom_merged_div_Condensation/Condensation_model_div_est.pdf: Shannon divesity estimates plot.
-out_dom_merged_div_Condensation/Condensation_model_div_est.tsv Shannon diversity estimate for each iteration. Columns are sample name and diversity estimate.
-out_dom_merged_div_Condensation/Condensation_rare_div_est.pdf: Shannon diversity estimate rarefaction plot.
-out_dom_merged_div_Condensation/Condensation_rare_div_est.tsv: Shannon diversity estimates in rarefaction. Columns are sample name, subsample id, sample size, and shannon diversity estimate.
+out_dom_merged_div_Condensation/Condensation_cluster2abund.tsv: Integrated clustering output. Columnas are cluster name, sample, sequence id and coverage.  
+out_dom_merged_div_Condensation/Condensation_model_div_est.pdf: Shannon divesity estimates plot.  
+out_dom_merged_div_Condensation/Condensation_model_div_est.tsv Shannon diversity estimate for each iteration. Columns are sample name and diversity estimate.  
+out_dom_merged_div_Condensation/Condensation_rare_div_est.pdf: Shannon diversity estimate rarefaction plot.  
+out_dom_merged_div_Condensation/Condensation_rare_div_est.tsv: Shannon diversity estimates in rarefaction. Columns are sample name, subsample id, sample size, and shannon diversity estimate.  
 
-out_dom_merged_div_Condensation/Condensation_tree_data/Condensation_placements_tree.pdf: phylogenetic tree image including the Condensation_subseqs.faa placed sequences from all the samples.
+out_dom_merged_div_Condensation/Condensation_tree_data/Condensation_placements_tree.pdf: phylogenetic tree image including the Condensation_subseqs.faa placed sequences from all the samples.  
 out_dom_merged_div_Condensation/Condensation_tree_data/Condensation_query_info.csv: phylogenetic placement statistics.  
-out_dom_merged_div_Condensation/Condensation_tree_data/Condensation_query.jplace: phylogenetic tree including the Condensation_subseqs.faa placed sequences from all the samples in jplace format. 
-out_dom_merged_div_Condensation/Condensation_tree_data/Condensation_query.newick: phylogenetic tree including the Condensation_subseqs.faa placed sequences from all the samples in newick format. 
+out_dom_merged_div_Condensation/Condensation_tree_data/Condensation_query.jplace: phylogenetic tree including the Condensation_subseqs.faa placed sequences from all the samples in jplace format.  
+out_dom_merged_div_Condensation/Condensation_tree_data/Condensation_query.newick: phylogenetic tree including the Condensation_subseqs.faa placed sequences from all the samples in newick format.  
 out_dom_merged_div_Condensation/Condensation_tree_data/Condensation/ref_added_query.align.fasta: Multiple sequence alignement of Condensation_subseqs.faa from all samples, against the reference sequences.  
 
 ### 3. bgc_class_models
@@ -203,5 +206,5 @@ out_class_models \
 
 ####  Output
 out_class_models/bgc_class_pred.pdf: Prediction output. BGC class RCs barplot.  
-out_class_models/bgc_class_pred.tsv: Prediction output. BGC class RCs table.
+out_class_models/bgc_class_pred.tsv: Prediction output. BGC class RCs table.  
 
