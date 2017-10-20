@@ -8,10 +8,9 @@ To overcome this limitation, we developed the ultra-fast BGC toolbox (ufBGCtoolb
 
 
 ### Bibliography
-Blin, K., Medema, M. H., Kottmann, R., Lee, S. Y., & Weber, T. (2016). The antiSMASH database, a comprehensive database of microbial secondary metabolite biosynthetic gene clusters. Nucl. Acids. Res, in press, 1–5. 
-http://doi.org/10.1093/nar/gkw960
-***
-  
+
+Blin, K., Medema, M. H., Kottmann, R., Lee, S. Y., & Weber, T. (2016). The antiSMASH database, a comprehensive database of microbial secondary metabolite biosynthetic gene clusters. Nucl. Acids. Res, in press, 1–5. http://doi.org/10.1093/nar/gkw960  
+
 Cimermancic, P., Medema, M. H., Claesen, J., Kurita, K., Wieland Brown, L. C., Mavrommatis, K., … Fischbach, M. A. (2014). Insights into secondary metabolism from a global analysis of prokaryotic biosynthetic gene clusters. Cell, 158(2), 412–421. http://doi.org/10.1016/j.cell.2014.06.034 
  
 Fischbach, M., & Voigt, C. a. (2010). Prokaryotic gene clusters: a rich toolbox for synthetic biology. Biotechnology Journal, 5(12), 1277–96. http://doi.org/10.1002/biot.201000181  
