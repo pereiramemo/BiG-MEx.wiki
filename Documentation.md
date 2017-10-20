@@ -7,15 +7,17 @@ This first module runs uproc using a BGC domain profile database. It takes as an
 ```
 sudo ./run_bgc_dom_annot.bash . . --help
 
-Usage: bgc_dom_annot.bash <R1> <R2> <SR> <output directory> <options>
+Usage: run_bgc_dom_annot.bash <R1> <R2> <SR> <output directory> <options>
   
-[-h|--help] [-i|--intpye CHAR] [-s|--sample CHAR] [-t|--nslots INT] [-v|--verbose]
+  [-h|--help] [-i|--intpye CHAR] [-s|--sample CHAR] [-t|--nslots INT]
+  [-s|--verbose t|f] [-w|--overwrite t|f]
 
 -h, --help      print this help
 -i, --intype    type of input data (i.e. prot or dna)
 -s, --sample    sample name (default "metagenomeX")
--t, --nslots    number of slots (default 2)
--v, --verbose   run verbosely 
+-t, --nslots    number of slots (default 2). UProC parameter
+-v, --verbose   run verbosely (default f)
+-w, --overwrite t or f, overwrite current directory (default f)
 
 ```
 
@@ -23,19 +25,22 @@ Usage: bgc_dom_annot.bash <R1> <R2> <SR> <output directory> <options>
 
 ```
 sudo ./run_bgc_dom_annot.bash \
-  sim_meta_oms-1_redu_r1.fasta.gz \
-  sim_meta_oms-1_redu_r2.fasta.gz \
-  out_dom_annot-1 \
-  --intype dna \
-  --nslots 2
+metagenomeX_R1.fasta.gz \
+metagenomeX_R2.fasta.gz \
+out_dom_annot \
+--intype dna \
+--nslots 2 \
+--overwrite t
+--verbose t
 
 ```
 
 ####  Output
- out_dom_annot-1/class2domains2abund.tbl: colums are sample name, BGC class, domain, and domain abundance.
- out_dom_annot-1/counts.tbl: colums are sample name, domain, and domain abundance.
+out_dom_annot/class2domains2abund.tbl: Annotatoin counts table. Colums are sample name, BGC class, domain, and domain abundance.
+out_dom_annot/counts.tbl: Annotatoin counts table. Colums are sample name, domain, and domain abundance.
+out_dom_annot/pe_bgc_dom.gz: [UProC](http://uproc.gobics.de/) domain annotation ouput.
 
-### 2. bgc_dom_shannon
+### 2. bgc_dom_div
 bgc_dom_shannon has two different modes: sample and merge. The sample mode takes as an input metagenomic unassembled data and generates a targeted assembly of the domains. Subsequently, it clusters the assembled sequences and places these on pre-computed reference trees and computes the Shannon diversity index. The merge mode integrates the sample mode results and computes the diversity based on rarefied subsamples.
 
 
