@@ -1,1 +1,2 @@
-https://rawgit.com/pereiramemo/ufBGCtoolbox/master/machine_leaRning/bgcpred_workflow.html
+The ufBGCtoolbox can be used to screen for BGCs in metagenomes from many different environments. To be able to Using the [**bgcpred**](https://github.com/pereiramemo/bgcpred) package in combination with a proper training data set as the one described [here](https://github.com/pereiramemo/ufBGCtoolbox/wiki/Data-simulation). [Here](https://rawgit.com/pereiramemo/ufBGCtoolbox/master/machine_leaRning/bgcpred_workflow.html) there is a step-by-step tutorial of how to train bgcpred to identify BGCs in marine metagenomes.
+
