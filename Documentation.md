@@ -10,7 +10,7 @@ This first module runs uproc using a BGC domain profile database. It takes as an
 
 #### See help
 ```
-sudo ./run_bgc_dom_annot.bash . . --help
+./run_bgc_dom_annot.bash . . --help
 
 Usage: run_bgc_dom_annot.bash <R1> <R2> <SR> <output directory> <options>
   
@@ -50,6 +50,8 @@ bgc_dom_div has two different modes: sample and merge. The sample mode takes as 
 
 #### See help: sample mode
 ```
+./run_bgc_dom_div.bash sample . . . --help
+
 Usage: run_bgc_dom_div.bash sample <input file> <R1> <R2> <SR> <output directory> <options>
 
   [-h|--help] [-b|--blast t|f] [-c|--coverage t|f] [-d|--domains CHAR]
@@ -116,6 +118,8 @@ For each domain we get the following files.
 
 #### See help: merge mode
 ```
+./run_bgc_dom_div.bash merge . . --help
+
 Usage: run_bgc_dom_div.bash merge <input directory 1>,<input directory 2>,<input directory 3> <output directory> <options>
 
   [-h|--help] [-d|--domain CHAR] [-fs|--font_size NUM]
@@ -148,7 +152,7 @@ Usage: run_bgc_dom_div.bash merge <input directory 1>,<input directory 2>,<input
 
 #### Example
 ```
-./run_bgc_dom_shannon.bash merge \
+./run_bgc_dom_div.bash merge \
 out_dom_div-1,out_dom_div-2,out_dom_div-3 \
 out_dom_merged_div_Condensation \
 --domain Condensation \
@@ -179,6 +183,8 @@ This module is based on the [bgcpred](https://git@github.com:pereiramemo/bgcpred
 
 #### See help
 ```
+./run_bgc_class_models.bash . . --help
+
 Usage: run_bgc_class_models.bash <input file> <output directory> <options>
   
   [-h|--help] [-nc|--no-convert t|f] [-v|--verbose t|f] [-w|--overwrite t|f]
