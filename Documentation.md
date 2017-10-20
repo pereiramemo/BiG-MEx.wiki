@@ -87,7 +87,7 @@ Usage: run_bgc_dom_div.bash sample <input file> <R1> <R2> <SR> <output directory
 ./run_bgc_dom_div.bash sample \
 pe_bgc_dom.gz \
 metagenomeX_R1.fasta.gz \
-metagenomeX.fasta.gz \
+metagenomeX_R2.fasta.gz \
 out_dom_div \
 --blast t \
 --identity 0.5 \
