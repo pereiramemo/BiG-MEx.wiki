@@ -13,4 +13,4 @@ Then just clone the github repository:
 git clone git@github.com:pereiramemo/ufBGCtoolbox.git
 ```
 
-All four images are in [dockerhub](https://hub.docker.com/). These will be downloaded automatically the first time you run the scripts. The download may take a few minutes, since the images contain a considerable amount of data used in the analyses. Plase, be patient.
+All four images are in [dockerhub](https://hub.docker.com/). These will be downloaded automatically the first time you run the scripts. The download may take a few minutes, since the images contain a considerable amount of data used in the analyses.
