@@ -1,8 +1,8 @@
 ## Table of contents
 
-  [[bgc_dom_annot]](#bgc_dom_annot)
-  [[bgc_dom_div]](#bgc_dom_div)
-  [[bgc_class_models]](#bgc_class_models)
+  [[bgc_dom_annot]]
+  [[bgc_dom_div]]
+  [[bgc_class_models]]
 
 The run_bgc_\*.bash scripts run the docker images, which include all the code, dependencies and data used in the analysis. Given that we are using [docker](https://www.docker.com/), the run_bgc_\*.bash scripts have to be executed as sudo in Linux OS.
     
