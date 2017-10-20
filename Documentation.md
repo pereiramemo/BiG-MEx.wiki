@@ -29,7 +29,7 @@ Usage: run_bgc_dom_annot.bash <R1> <R2> <SR> <output directory> <options>
 #### Example
 
 ```
-sudo ./run_bgc_dom_annot.bash \
+./run_bgc_dom_annot.bash \
 metagenomeX_R1.fasta.gz \
 metagenomeX_R2.fasta.gz \
 out_dom_annot \
@@ -82,7 +82,7 @@ Usage: run_bgc_dom_div.bash sample <input file> <R1> <R2> <SR> <output directory
 
 #### Example
 ```
-sudo ./run_bgc_dom_div.bash sample \
+./run_bgc_dom_div.bash sample \
 pe_bgc_dom.gz \
 metagenomeX_R1.fasta.gz \
 metagenomeX.fasta.gz \
@@ -148,7 +148,7 @@ Usage: run_bgc_dom_div.bash merge <input directory 1>,<input directory 2>,<input
 
 #### Example
 ```
-sudo ./run_bgc_dom_shannon.bash merge \
+./run_bgc_dom_shannon.bash merge \
 out_dom_div-1,out_dom_div-2,out_dom_div-3 \
 out_dom_merged_div_Condensation \
 --domain Condensation \
@@ -192,7 +192,7 @@ Usage: run_bgc_class_models.bash <input file> <output directory> <options>
 
 #### Example
 ```
-sudo ./run_bgc_class_models.bash \
+./run_bgc_class_models.bash \
 out_dom_annot/counts.tbl \
 out_class_models \
 --overwrite t \
