@@ -40,7 +40,7 @@ out_dom_annot \
 
 ```
 
-####  Output
+#### Output
 * out_dom_annot/class2domains2abund.tbl: Annotatoin counts table. Colums are sample name, BGC class, domain, and domain abundance.  
 * out_dom_annot/counts.tbl: Annotatoin counts table. Colums are sample name, domain, and domain abundance.  
 * out_dom_annot/pe_bgc_dom.gz: [UProC](http://uproc.gobics.de/) domain annotation ouput.  
@@ -80,7 +80,7 @@ Usage: run_bgc_dom_div.bash sample <input file> <R1> <R2> <SR> <output directory
 
 ```
 
-####  Running example
+#### Example
 ```
 sudo ./run_bgc_dom_div.bash sample \
 pe_bgc_dom.gz \
@@ -146,7 +146,7 @@ Usage: run_bgc_dom_div.bash merge <input directory 1>,<input directory 2>,<input
 
 ```
 
-####  Running example
+#### Example
 ```
 sudo ./run_bgc_dom_shannon.bash merge \
 out_dom_div-1,out_dom_div-2,out_dom_div-3 \
@@ -162,7 +162,7 @@ out_dom_merged_div_Condensation \
 --verbose t
 ```
 
-####  Output
+#### Output
 * out_dom_merged_div_Condensation/Condensation_cluster2abund.tsv: Integrated clustering output. Columnas are cluster name, sample, sequence id and coverage.  
 * out_dom_merged_div_Condensation/Condensation_model_div_est.pdf: Shannon divesity estimates plot.  
 * out_dom_merged_div_Condensation/Condensation_model_div_est.tsv Shannon diversity estimate for each iteration. Columns are sample name and diversity estimate.  
@@ -190,7 +190,7 @@ Usage: run_bgc_class_models.bash <input file> <output directory> <options>
 
 ```
 
-#### Running example
+#### Example
 ```
 sudo ./run_bgc_class_models.bash \
 out_dom_annot/counts.tbl \
@@ -199,7 +199,7 @@ out_class_models \
 --verbose t
 ```
 
-####  Output
+#### Output
 * out_class_models/bgc_class_pred.pdf: Prediction output. BGC class RCs barplot.  
 * out_class_models/bgc_class_pred.tsv: Prediction output. BGC class RCs table.  
 
