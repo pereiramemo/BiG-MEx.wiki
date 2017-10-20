@@ -1,9 +1,9 @@
 ## Table of contents
-=================
+## =================
 
-  1. [bgc_dom_annot](#1.-bgc_dom_annot)
-  2. [bgc_dom_div](#2.-bgc_dom_div)
-  3. [bgc_class_models](#3.-bgc_class_models)
+  1. [bgc_dom_annot](#bgc_dom_annot)
+  2. [bgc_dom_div](#bgc_dom_div)
+  3. [bgc_class_models](#bgc_class_models)
 
 
 The run_bgc_\*.bash scripts run the docker images, which include all the code, dependencies and data used in the analysis. Given that we are using [docker](https://www.docker.com/), the run_bgc_\*.bash scripts have to be executed as sudo in Linux OS.
@@ -44,9 +44,9 @@ out_dom_annot \
 ```
 
 ####  Output
-out_dom_annot/class2domains2abund.tbl: Annotatoin counts table. Colums are sample name, BGC class, domain, and domain abundance.  
-out_dom_annot/counts.tbl: Annotatoin counts table. Colums are sample name, domain, and domain abundance.  
-out_dom_annot/pe_bgc_dom.gz: [UProC](http://uproc.gobics.de/) domain annotation ouput.  
+* out_dom_annot/class2domains2abund.tbl: Annotatoin counts table. Colums are sample name, BGC class, domain, and domain abundance.  
+* out_dom_annot/counts.tbl: Annotatoin counts table. Colums are sample name, domain, and domain abundance.  
+* out_dom_annot/pe_bgc_dom.gz: [UProC](http://uproc.gobics.de/) domain annotation ouput.  
 
 ### 2. bgc_dom_div
 bgc_dom_div has two different modes: sample and merge. The sample mode takes as an input metagenomic unassembled data and generates a targeted assembly of the domains. Subsequently, it clusters the assembled sequences, places these on pre-computed reference trees and computes the Shannon diversity index. The merge mode integrates the sample mode results to compute the diversity based on rarefied subsamples and integrates the phylogenetic placement.  
