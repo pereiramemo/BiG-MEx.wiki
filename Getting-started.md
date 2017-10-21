@@ -6,7 +6,7 @@ In this example we will analize four different simulated metagenimc samples of t
 First, we download the workable merged and un merged sequence data.
 
 
-```
+```bash
 URL="https://owncloud.mpi-bremen.de/index.php/s/RDB4Jo0PAayg3qx/download?path=\
 %2F2014%2Fdatasets%2Fworkable%2Fmetagenomes%2F"
 BIN="$(readlink -m .)"
@@ -33,7 +33,7 @@ done
 
 Once we have the data, we concatenate the SE and ME sequences.
 
-```
+```bash
 for i in $( echo "${SAMPLES}" ); do
 
   cat "${OUTPUT_DIR}/OSD${i}_ME_shotgun_workable_merged.fastq.gz" \
@@ -49,7 +49,7 @@ done
 ## 2. run domanin annotation: bgc_dom_annot
 
 
-```
+```bash
 for i in $( echo "${SAMPLES}" ); do
 
   sudo "${BIN}/run_bgc_dom_annot.bash" \
@@ -69,7 +69,7 @@ done
 
 Given that we are using Docker, all input files must be in the same directory.
 
-```
+```bash
 for i in $( echo "${SAMPLES}" ); do
 
   sudo mv "${OUTPUT_DIR}/out_dom_annot_osd${i}"/se_bgc_dom.gz \
@@ -80,7 +80,7 @@ done
 ```
 
 Now we can run bgc_dom_div in sample mode.
-```
+```bash
 for i in $( echo "${SAMPLES}" ); do
 
   sudo "${BIN}/run_bgc_dom_div.bash" sample \
@@ -121,7 +121,7 @@ Placed PKS_AT sequences from sample OSD1
 
 Based on the "bgc_dom_div sample" ouput, we run "bgc_dom_div merge" for the PKS_KS domain first and then for PKS_AT.
 
-```
+```bash
 sudo "${BIN}/run_bgc_dom_div.bash" merge \
 "${OUTPUT_DIR}/out_dom_div_osd1","${OUTPUT_DIR}/out_dom_div_osd2",\
 "${OUTPUT_DIR}/out_dom_div_osd3" \
@@ -167,7 +167,7 @@ Diversity modelling PKS_AT
 ## 4. run the BCG class model predictions: bgc_model_class	
 
 Note: The predictions are based on the bgc domain annotation
-```
+```bash
 for i in $( echo "${SAMPLES}" ); do
 
 sudo "${BIN}/run_bgc_class_models.bash" \
