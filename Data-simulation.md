@@ -46,11 +46,19 @@ mkdir data_simulation/ref_genomes
 mkdir data_simulation/ref_genomes_annot
 
 # define tools variables
+NSLOTS="8"
 run_antismash="/home/epereira/bin/run_antismash"
 r_interpreter="/bioinf/home/epereira/bin/R-3.4.1/bin/R"
 metasim="/bioinf/home/epereira/bin/MetaSim"
 reformat="/bioinf/software/bbmap/bbmap-35.14/reformat.sh"
 vsearch="/bioinf/software/vsearch/vsearch-2.4.2/bin/vsearch"
+fraggenescan="/bioinf/software/fraggenescan/fraggenescan-1.19/\
+run_FragGeneScan.pl"
+run_bgc_dom_annot="/bioinf/projects/megx/domain2class_predictions/\
+diversity_estimates/phylogenetic_pipeline/analysis/scripts/bgc_dom_annot/\
+bgc_dom_annot.bash"
+
+
 ```
 
 
@@ -125,13 +133,66 @@ for FNA in $(echo "${GENOMES}"); do
   "${run_antismash}" \
   "${FNA}" \
   ref_genomes_annot \
-  --cpus 4 \
+  --cpus "${NSLOTS}" \
   --input-type nucl \
   --genefinding prodigal
 
 done
 
 ```
+
+## 5. BGC class coverage estimation
+
+
+Fist we will remove all genomes for which there was no BGC found.
+
+```
+mkdir ref_genomes_annot/no_bgc_found
+
+ls -d ref_genomes_annot/*_genomic | \
+while read LINE; do
+
+  BGC001=$( ls "${LINE}"/*.cluster001.gbk )
+
+  if [[ ! -f "${BGC001}" ]]; then
+    mv "${LINE}" ref_genomes_annot/no_bgc_found
+  fi
+
+done
+
+```
+Create the annotation table. This will make easer down stream analysis.
+
+```
+ls -d ref_genomes_annot/*_genomic/ | \
+while read LINE; do
+
+  awk -v D="${LINE}" 'BEGIN {FS="\t"} {
+    NAME=D$1".cluster";
+    printf "%s%03d%s\t%s\n",  NAME,NR,".gbk",$3
+  }' "${LINE}/geneclusters.txt"
+
+done > ref_genomes_annot/cluster2bgc_class.tsv
+
+```
+
+Convert .gbk to fasta
+
+```
+
+cat ref_genomes_annot/cluster2bgc_class.tsv | \
+while read LINE; do
+
+  CLUSTER_GBK=$( echo "${LINE}" | cut  -f1 )
+  BGC_CLASS=$( echo "${LINE}" | cut -f2 )
+  CLUSTER_FASTA=$( echo "${CLUSTER_GBK}" | sed "s/.gbk$//" )"_${BGC_CLASS}.fasta"
+
+  # convert to fasta
+  seqret -sequence "${CLUSTER_GBK}" -outseq "{CLUSTER_FASTA}"
+
+done
+
+
 
 ## Metagenome-simualtion
 
@@ -198,7 +259,7 @@ INSERT_SIZE="tables/insert_size.txt"
 
 "${metasim}" cmd --add-files ref_genomes/*.fna
 
-echo "${PROFILES}" | \
+echo "${PROFILES}" | head -10 | \
 while read P; do
 
   "${metasim}" cmd \
@@ -206,7 +267,7 @@ while read P; do
     --empirical-cfg "${ERROR_MODEL}" \
     --empirical-clones "${INSERT_SIZE}" \
     --reads 200000 \
-    --threads 8 \
+    --threads "${NSLOTS}" \
     --empirical-pe-probability 1 \
     --output-dir metagenomes \
     "${P}";
@@ -214,11 +275,16 @@ while read P; do
 done
 
 ```
-Although metaSIM was quite convenient, we will have to do some data formatting.
+Although metaSIM was quite convenient, we will have to add the quality values.
 ```
+# compute quality scores from error probabilities
+QUAL_SCORE=$( awk 'NR > 2 { Q = -10*(log($1)/log(10));
+                   printf("%.0f%s", Q," ")} \
+              END { printf "\n" }' "${ERROR_MODEL}" )
 
 
-echo "${PROFILES}" | \
+
+echo "${PROFILES}" | head -10 | \
 while read P; do
 
   PREFIX=metagenomes/$( basename "${P}" .mprf );
@@ -228,18 +294,99 @@ while read P; do
   {printf /^>/ ? "\n"$0"\n" : $1} \
   END {printf "\n"}' "${PREFIX}-Empirical.fna" >  "${PREFIX}_interleaved.fna"
 
-  cat "${PREFIX}_interleaved.fna" | paste - - - - | \
-  tee >(cut -f 1-2 | tr "\t" "\n" > "${PREFIX}"-R1.fna ) | \
-  cut -f 3-4 | tr "\t" "\n" > "${PREFIX}"-R2.fna
+  # creat .qual file
+  awk -v Q="${QUAL_SCORE}" \
+  '$1 ~ />/ { printf "%s\n%s\n", $0,Q } ' \
+  "${PREFIX}_interleaved.fna" > "${PREFIX}.qual"
 
-"${reformat}" \
-in="${PREFIX}_interleaved.fna" \
-int=t \
-qfin=tmp.qual \
-out=tmp.fastq
+  # add quality scores
+  "${reformat}" \
+  in="${PREFIX}_interleaved.fna" \
+  int=t \
+  overwrite=t \
+  qfin="${PREFIX}.qual" \
+  out="${PREFIX}.fq"
+
+  # clean
+#  rm "${PREFIX}_interleaved.fna" \
+#      "${PREFIX}-Empirical.fna" \
+#      "${PREFIX}.qual"
+done
+
+```
+
+Once we have the fastq files, we split them into R1 and R2 and merge these two.
+
+```
+
+echo "${PROFILES}" | head -10 | \
+while read P; do
+
+  PREFIX=metagenomes/$( basename "${P}" .mprf );
+
+  # split into R1 and R2
+  cat "${PREFIX}.fq" | paste - - - - - - - - | \
+  tee >(cut -f 1-4 | tr "\t" "\n" > "${PREFIX}_R1.fq" ) | \
+  cut -f 5-8 | tr "\t" "\n" > "${PREFIX}_R2.fq"
+
+  # merge 
+  "${vsearch}" \
+  --threads "${NSLOTS}" \
+  --fastq_mergepairs "${PREFIX}_R1.fq"  \
+  --reverse "${PREFIX}_R2.fq"  \
+  --fastaout "${PREFIX}_merged.fasta" \
+  --fastaout_notmerged_fwd "${PREFIX}_not_merged_R1.fasta" \
+  --fastaout_notmerged_rev "${PREFIX}_not_merged_R2.fasta"
+
+  # concat
+  cat "${PREFIX}_merged.fasta" \
+      "${PREFIX}_not_merged_R1.fasta" \
+      "${PREFIX}_not_merged_R2.fasta" > "${PREFIX}_workable.fasta"
+
+  # clean
+#  rm "${PREFIX}.fq" \
+#     "${PREFIX}_merged.fasta" \
+#     "${PREFIX}_not_merged_R1.fasta" \
+#     "${PREFIX}_not_merged_R2.fasta" 
 
 done
 
 ```
 
+## BGC domain annotation
 
+For this task, we will run fraggenescan to predict the Open Reading Frames (ORFs) and then run_bgc_dom_annt, to annotate the domains.
+
+```
+echo "${PROFILES}" | head -10 | \
+while read P; do
+
+  PREFIX=metagenomes/$( basename "${P}" .mprf );
+  OUT_PREFIX=metagenomes_annot/$( basename "${P}" .mprf );
+  SAMPLE=$( basename "${PREFIX}" )
+  
+  "${fraggenescan}" \
+  -genome="${PREFIX}_workable.fasta" \
+  -out="${PREFIX}" \
+  -complete=0 \
+  -train=illumina_5 \
+  -thread=64
+
+  "${run_bgc_dom_annot}" \
+  --single_reads "${PREFIX}.faa" \
+  --intype prot \
+  --verbose t \
+  --overwrite t \
+  --outdir "${OUT_PREFIX}" \
+  --sample "${SAMPLE}" \
+  --nslots "${NSLOTS}"
+
+done
+
+```
+Once we annotated the domains, we concat the output tables to create a long format annotation table.
+
+```
+cat metagenomes_annot/*/counts.tbl > metagenomes_annot/metagenomes_dom_annot.tsv
+
+```
