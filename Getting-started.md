@@ -92,9 +92,16 @@ One interesting question to answer is to know which is the diversity of our doma
 6. Annotated unassembled reads are mapped on the DNS with BWA-MEM 0.7.12 (Li, 2013) and the sequence coverage is estimated. 
 7. Based on this information, the abundance of the ODUs is computed and used to calculate the Shannon diversity index.
 
-To allow the comparison of the domain diversity between samples with different sequencing depth, we incorporated an option to compute the Shannon diversity index for each sample based on rarefied subsamples. 
+In addition to the diversity of the domains, we also would like to know how different are the domains identified in comparisons  the toolbox also includes a workflow where the assembled domains are placed in reference trees based on 65 domains from the [MIBiG](https://mibig.secondarymetabolites.org/) database. The phylogenetic placements are performed by aligning a target metagenomic assembled domain to its reference MSA with MAFFT (using --add option). Subsequently, this extended MSA together with its corresponding reference tree, are used as the input to run pplacer (F. A. Matsen, Kodner, & Armbrust, 2010), which generates the phylogenetic placements. pplacer output consists of the extended tree in newick and jplace format (Matsen et al., 2012), and a table with statistics and information about the placement of each sequence (i.e. likelihood, posterior probability, expected distance between placement locations (EDPL), pendant length, and edge number). Finally, we included an option in ufBGCtoolbox to generate a figure of the phylogenetic placement using the ggtree R package (G. Yu et al., 2017). 
 
+
+
+
+The toolbox gives the To allow the comparison of the domain diversity between samples with different sequencing depth, we incorporated an option to compute the Shannon diversity index for each sample based on rarefied subsamples. 
+
+https://en.wikipedia.org/wiki/Polyketide_synthase
 Given that we are using Docker, all input files must be in the same directory.
+
 
 ```bash
 for i in $( echo "${SAMPLES}" ); do
