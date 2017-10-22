@@ -68,7 +68,7 @@ for i in $( echo "${SAMPLES}" ); do
   --sample "osd${i}"
   done
 ```
-After running the domain annotation you will have the results in **example/OSD_data/out_dom_annot_osd2*, **example/OSD_data/out_dom_annot_osd3** and **example/OSD_data/out_dom_annot_osd4**. Inside of each folder we will find the files **counts.tbl** and **class2domains2abund.tbl** that contains the domain annotations of the reads and the counts and their associated BGC classes. Let's have a look at the contents of the **class2domains2abund.tbl** file with _head_:
+After running the domain annotation you will have the results in **example/OSD_data/out_dom_annot_osd2*, **example/OSD_data/out_dom_annot_osd3** and **example/OSD_data/out_dom_annot_osd4**. Inside of each folder we will find the files **se_bgc_dom.gz**, **counts.tbl** and **class2domains2abund.tbl** that contains the domain annotations of the reads and the counts and their associated BGC classes. Let's have a look at the contents of the **class2domains2abund.tbl** file with _head_:
 ```bash
 head example/OSD_data/out_dom_annot_osd2/counts.tbl
 ```
@@ -82,6 +82,7 @@ osd2	cf_fatty_acid	t2fas	718
 osd2	cf_saccharide	Glycos_transf_1	905
 osd2	cf_saccharide	Glycos_transf_2	1492
 ```
+
 ## 3. Assessing domain diversity in our samples
 One interesting question to answer is to know which is the diversity of our domains of interest in our samples. Samples with a higher diversity might harbour interesting variants with slightly different properties of the BGC classes we are interested. The toolbox includes a module to compute the domain-specific diversity, based on the domain annotation. The analysis consists of the following steps: 
 1. Annotated reads are used to construct a targeted assembly of the domains using metaSPAdes 3.11 (Nurk et al., 2013) with default parameters
@@ -98,29 +99,26 @@ In addition to the diversity of the domains, we also would like to know how diff
 3. Text output from the pplacer, extended tree in newick and jplace format (Matsen et al., 2012), and a table with statistics and information about the placement of each sequence (i.e. likelihood, posterior probability, expected distance between placement locations (EDPL), pendant length, and edge number). 
 4. Figure of the phylogenetic placement using the ggtree R package (G. Yu et al., 2017). 
 
+As a example for the tutorial we will explore the **acyltransferase** (PKS_AT) and the keto-synthase (PKS_KS) domains from the [**Polyketide synthase**](https://en.wikipedia.org/wiki/Polyketide_synthase) BGC class. From wikipedia (not the best source though):
+> Polyketide synthases are an important source of naturally occurring small molecules used for chemotherapy.[3] For example, many of the commonly used antibiotics, such as tetracycline and macrolides, are produced by polyketide synthases. Other industrially important polyketides are sirolimus (immunosuppressant), erythromycin (antibiotic), lovastatin (anticholesterol drug), and epothilone B (anticancer drug).
 
+> Only about 1% of all known molecules are natural products, yet it has been recognized that almost two thirds of all drugs currently in use are at least in part derived from a natural source. This bias is commonly explained with the argument that natural products have co-evolved in the environment for long time periods and have therefore been pre-selected for active structures. Polyketide synthase products include lipids with antibiotic, antifungal, antitumor, and predator-defense properties; however, many of the polyketide synthase pathways that bacteria, fungi and plants commonly use have not yet been characterized. Methods for the detection of novel polyketide synthase pathways in the environment have therefore been developed. Molecular evidence supports the notion that many novel polyketides remain to be discovered from bacterial sources.  
 
+Polyketide synthases looks like a nice target to look in our metagenomes. The module from the toolbox to calculate the diversity and perform the phylogenetic placement is **bgc_dom_div** nicely wrapped in the docker image under the script **run_bgc_dom_div.bash**
 
-The toolbox gives the To allow the comparison of the domain diversity between samples with different sequencing depth, we incorporated an option to compute the Shannon diversity index for each sample based on rarefied subsamples. 
-
-https://en.wikipedia.org/wiki/Polyketide_synthase
-Given that we are using Docker, all input files must be in the same directory.
-
+We will add the sample name to the  **se_bgc_dom.gz** (Uproc output) file from each study, it will result as **se_bgc_dom_osd1.gz**, and we will move to the working directory, given that we are using Docker, all input files must be in the same directory
 
 ```bash
 for i in $( echo "${SAMPLES}" ); do
-
   sudo mv "${OUTPUT_DIR}/out_dom_annot_osd${i}"/se_bgc_dom.gz \
   "${OUTPUT_DIR}/se_bgc_dom_osd${i}".gz
-  
 done
-  
 ```
 
-Now we can run bgc_dom_div in sample mode.
+Now we can run the wrapper of **bgc_dom_div** in sample mode as follows:
+
 ```bash
 for i in $( echo "${SAMPLES}" ); do
-
   sudo "${BIN}/run_bgc_dom_div.bash" sample \
   "${OUTPUT_DIR}/se_bgc_dom_osd${i}".gz \
   "${OUTPUT_DIR}/OSD${i}_R1_shotgun_workable.fastq.gz" \
@@ -131,12 +129,26 @@ for i in $( echo "${SAMPLES}" ); do
   --plot_tree t \
   --only_rep t \
   --coverage t \
-  --nslots 4 \
+  --nslots 8 \
   --verbose t \
   --domains PKS_KS,PKS_AT
-  
 done
 ```
+If you run the command `./run_bgc_dom_div.bash sample . . . --help` you will a brief explanation of all parameters used. To save your time here there are some of the most interesting parameters used in the command:
+- **--blast**: This will tell the module to blast the assembled domains against the references
+- **--identity**: The clustering minimum identity (default 0.7) used by MMseqs
+- **--plot_tree**: Place sequences in reference tree and plot the resulting tree
+- **--only_rep**: Use only representative sequences in tree placement
+- **--coverage**: Use coverage to compute diversity
+- **--domains**: Target domain names as a comma separated list
+- **--nslots**: Number of cores for metaSPAdes, FragGeneScan, hmmsearch, mmseqs cluster, bwa mem and samtools
+
+The workflow generates many files as output. The outputs are found under **example/OSD_data/out_dom_div_osd2**, **example/OSD_data/out_dom_div_osd3** and **example/OSD_data/out_dom_div_osd4**. Inside these folders there is also the output of the phylogenetic placement under **example/OSD_data/out_dom_div_osd2/PKS_AT_tree_data** for the PKS_AT domains or **example/OSD_data/out_dom_div_osd2/PKS_KS_tree_data** for the PKS_KS. We will use **example/OSD_data/out_dom_div_osd2** as example. Interesting files/folders to look inside this folder are:
+
+- **PKS_KS_cluster2abund.tsv**: This file contains the coverage calculated for each of assembled domains
+- **PKS_KS_summary_model_div_est.tsv**: This file contains the diversity estimates after running 100 iterations, in a real example use at least 500
+- **PKS_AT_violin_div_est.pdf**: The distribution of the values in the diversity estimation, this can give an idea of our randomizations and possible biases in the estimates.
+-**PKS_AT_tree_data/PKS_AT_placements_tree.pdf**: A plot with the placed assembled domains in the PKS_AT reference tree
 
 Estimated diversities:
 
