@@ -1,6 +1,5 @@
 # Installation
-
-ufBGCtoolbox consists of four docker images: 
+ufBGCtoolbox is a complex workflow that consists of four docker images: 
 1. epereira/ufBGCtolbox:bgc_dom_annot 
 2. epereira/ufBGCtolbox:bgc_dom_div 
 3. epereira/ufBGCtolbox:bgc_dom_merge_div 
