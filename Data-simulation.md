@@ -44,6 +44,7 @@ mkdir data_simulation/metagenomes
 mkdir data_simulation/metagenomes_annot
 mkdir data_simulation/ref_genomes
 mkdir data_simulation/ref_genomes_annot
+mkdir data_simulation/ref_genomes_coverage
 
 # define tools variables
 NSLOTS="8"
@@ -57,7 +58,12 @@ run_FragGeneScan.pl"
 run_bgc_dom_annot="/bioinf/projects/megx/domain2class_predictions/\
 diversity_estimates/phylogenetic_pipeline/analysis/scripts/bgc_dom_annot/\
 bgc_dom_annot.bash"
-
+bwa="/bioinf/software/bwa/bwa-0.7.12/bwa"
+genomecoveragebed="/bioinf/software/bedtools/bedtools-2.23.0/\
+bin/genomeCoverageBed"
+samtools_version="1.5"
+samtools="/bioinf/home/epereira/bin/samtools-1.5/samtools"
+picard="/bioinf/software/picard/picard-1.133/picard.jar"
 
 ```
 
@@ -140,61 +146,6 @@ for FNA in $(echo "${GENOMES}"); do
 done
 
 ```
-
-## 5. BGC class coverage estimation
-
-
-Fist we will remove all genomes for which there was no BGC found.
-
-```
-mkdir ref_genomes_annot/no_bgc_found
-
-ls -d ref_genomes_annot/*_genomic | \
-while read LINE; do
-
-  BGC001=$( ls "${LINE}"/*.cluster001.gbk )
-
-  if [[ ! -f "${BGC001}" ]]; then
-    mv "${LINE}" ref_genomes_annot/no_bgc_found
-  fi
-
-done
-
-```
-Create the annotation table. This will make easer down stream analysis.
-
-```
-ls -d ref_genomes_annot/*_genomic/ | \
-while read LINE; do
-
-  awk -v D="${LINE}" 'BEGIN {FS="\t"} {
-    NAME=D$1".cluster";
-    printf "%s%03d%s\t%s\n",  NAME,NR,".gbk",$3
-  }' "${LINE}/geneclusters.txt"
-
-done > ref_genomes_annot/cluster2bgc_class.tsv
-
-```
-
-Convert .gbk to fasta
-
-```
-
-cat ref_genomes_annot/cluster2bgc_class.tsv | \
-while read LINE; do
-
-  CLUSTER_GBK=$( echo "${LINE}" | cut  -f1 )
-  BGC_CLASS=$( echo "${LINE}" | cut -f2 )
-  CLUSTER_FASTA=$( echo "${CLUSTER_GBK}" | sed "s/.gbk$//" )"_${BGC_CLASS}.fasta"
-
-  # convert to fasta
-  seqret -sequence "${CLUSTER_GBK}" -outseq "{CLUSTER_FASTA}"
-
-done
-
-
-```
-
 
 ## Metagenome-simualtion
 
@@ -329,7 +280,8 @@ while read P; do
   # split into R1 and R2
   cat "${PREFIX}.fq" | paste - - - - - - - - | \
   tee >(cut -f 1-4 | tr "\t" "\n" > "${PREFIX}_R1.fq" ) | \
-  cut -f 5-8 | tr "\t" "\n" > "${PREFIX}_R2.fq"
+  cut -f 5-8 | sed "s/^\(@r[0-9]\+\)\.2/\1.1/" | tr "\t" "\n" > \
+  "${PREFIX}_R2.fq"
 
   # merge 
   "${vsearch}" \
@@ -392,3 +344,199 @@ Once we annotated the domains, we concat the output tables to create a long form
 cat metagenomes_annot/*/counts.tbl > metagenomes_annot/metagenomes_dom_annot.tsv
 
 ```
+## 5. BGC class coverage estimation
+
+Fist we will remove all genomes for which there was no BGC found.
+
+```
+mkdir ref_genomes_annot/no_bgc_found
+
+ls -d ref_genomes_annot/*_genomic | \
+while read LINE; do
+
+  BGC001=$( ls "${LINE}"/*.cluster001.gbk )
+
+  if [[ ! -f "${BGC001}" ]]; then
+    mv "${LINE}" ref_genomes_annot/no_bgc_found
+  fi
+
+done
+
+```
+Create the annotation table. This will make easer down stream analysis.
+
+```
+ls -d ref_genomes_annot/*_genomic/ | \
+while read LINE; do
+
+  awk -v D="${LINE}" 'BEGIN {FS="\t"} {
+    if (NR  == 1 ) {
+      NAME=D$1".cluster";
+    }
+    printf "%s%03d%s\t%s\n",  NAME,NR,".gbk",$3
+  }' "${LINE}/geneclusters.txt"
+
+done > ref_genomes_annot/cluster2bgc_class.tsv
+
+```
+
+Convert gbk to fasta
+
+```
+
+cat ref_genomes_annot/cluster2bgc_class.tsv | \
+while read LINE; do
+
+  CLUSTER_GBK=$( echo "${LINE}" | cut  -f1 )
+  BGC_CLASS=$( echo "${LINE}" | cut -f2 )
+  CLUSTER_FASTA=$( echo "${CLUSTER_GBK}" | sed "s/.gbk$//" )"_${BGC_CLASS}.fasta"
+
+  # convert to fasta
+  seqret -sequence "${CLUSTER_GBK}" -outseq "${CLUSTER_FASTA}"
+
+  sed -i "s/^>/>${BGC_CLASS}-/" "${CLUSTER_FASTA}"
+
+done
+
+```
+
+### map metagenomes to BGCs
+
+First we will have to index all BGC fasta sequences and create a folder for each metagenome where we have all the BGG sequences from all the genomes that make up its community profile.
+
+```
+
+# index fasta
+
+ls -d ref_genomes_annot/*_genomic | \
+while read LINE; do
+  cat "${LINE}"/*cluster*.fasta > "${LINE}/all_bgc.fasta"
+  "${bwa}" index "${LINE}/all_bgc.fasta"
+done
+
+REF_GENOMES_LIST="tables/ref_genome2headers.list"
+PROFILES=$(ls abundance_tables/*.mprf )
+
+
+# create community genomes list
+
+echo "${PROFILES}" | head -5 | \
+while read LINE; do
+
+  PREFIX=ref_genomes_coverage/$( basename "${LINE}" .mprf );
+  mkdir "${PREFIX}"
+
+  awk 'BEGIN { FS="\t" } {
+    if ( NR == FNR ) {
+      array_header2genome[$2]=$1
+      next;
+    }
+   HEADER=$3
+   gsub("\"","",HEADER)
+   print array_header2genome[HEADER]
+  }' "${REF_GENOMES_LIST}" "${LINE}" | sort | uniq > "${PREFIX}/community_genomes.list"
+
+done
+
+
+# map reads
+
+echo "${PROFILES}" | head -1 | \
+while read P; do
+
+  PREFIX=ref_genomes_coverage/$( basename "${P}" .mprf );
+  SAMPLE=$( basename "${P}" .mprf );
+  R1=metagenomes/"${SAMPLE}_R1.fq"
+  R2=metagenomes/"${SAMPLE}_R2.fq"
+
+  # concat all community ref BGCs
+  cat "${PREFIX}"/community_genomes.list | \
+  while read G; do
+    cat ref_genomes_annot/"${G/.fna/}"/all_bgc.fasta >> \
+        "${PREFIX}/tmp.fasta"
+  done
+
+  awk ' $1 ~ />/ { sub(">","",$0); n++; print ">"n"-"$0; next }; { print $0 }' \
+  "${PREFIX}/tmp.fasta" > "${PREFIX}/all_bgc_ref.fasta"
+
+  # index
+  "${bwa}" index "${PREFIX}/all_bgc_ref.fasta"
+
+   # map
+  "${bwa}" mem \
+  -M \
+  -t "${NSLOTS}" \
+  "${PREFIX}/all_bgc_ref.fasta" "${R1}" "${R2}" > \
+  "${PREFIX}/${SAMPLE}.sam"
+
+done
+
+
+  # convert to bam
+  "${samtools}" view -@ "${NSLOTS}" -q 20 -F 4 -b \
+  "${PREFIX}/${SAMPLE}".sam > "${PREFIX}/${SAMPLE}.bam"
+
+  # sort 
+  "${samtools}" sort  -@ "${NSLOTS}" \
+  "${PREFIX}/${SAMPLE}.bam" > "${PREFIX}/${SAMPLE}.sorted.bam"
+
+  # clean
+    rm "${PREFIX}/${SAMPLE}.sam"
+    rm "${PREFIX}/tmp.fasta"
+
+  # remove duplicates
+  java -jar "${picard}" MarkDuplicates \
+        INPUT="${PREFIX}/${SAMPLE}".sorted.bam \
+        OUTPUT="${PREFIX}/${SAMPLE}".sorted.markdup.bam \
+        METRICS_FILE="${PREFIX}/${SAMPLE}".sorted.markdup.metrics.txt \
+        REMOVE_DUPLICATES=TRUE \
+        ASSUME_SORTED=TRUE \
+        MAX_FILE_HANDLES_FOR_READ_ENDS_MAP=900
+
+done
+
+################
+compute coverage
+################
+
+"${genomecoveragebed}" -d \
+-ibam "${SAM_FILE_NAME}".sorted.markdup.bam \
+-g  "${FGS_ORFS}"_subseqs.ffn > "${SAM_FILE_NAME}"-coverage.list
+
+awk  '{ if ( Gp==$1 ) {
+      Gp=$1;
+      tot = $3 + tot;
+      n = n + 1;
+
+      if ($3!=0) {
+        C = C + 1
+        }
+
+      } else {
+
+      if (NR >=2 ) {
+        mean= tot/n ;
+        breadth=C/n;
+        print Gp, mean, breadth, n ,C;
+        tot="";
+        mean="";
+        breadth="";
+        n="";
+        C="";
+        Gp=$1;
+        }
+
+        if (NR == 1 ) {
+          Gp=$1;
+          tot = $3 + tot;
+          n = n + 1;
+          if ($3!=0) { C = C + 1 }
+        }
+      }
+    } END {
+           mean= tot/n ;
+           breadth=C/n;
+           print Gp, mean, breadth, n ,C
+           };' \
+"${SAM_FILE_NAME}"-coverage.list > "${SAM_FILE_NAME}"-coverage.table
+
