@@ -1,20 +1,30 @@
-# Getting started
+# Getting started: Looking for BGCs on the OSD2014
+## 0. Installing the toolbox
+In case you haven't installed the toolbox yet, in GNU/Linux you can clone the repository in your place of choice, here we will suppose you are on your home. First we will create a folder where we will run the tutorial:
+```bash
+mkdir ~/ufbgc_yourname/
+cd ~/ufbgc_yourname
+```
+> Change **ufbgc_antonio** for your name
 
+Once we moved inside the newly created folder we can clone the repository. This will download the necessary scripts to run the toolbox
+```bash
+git clone git@github.com:pereiramemo/ufBGCtoolbox.git
+```
+## 1. Gathering the data
+In this example we will run the ufBGCtoolbox to analize three different metagenomic samples of the [Ocean Sampling Day campaign 2014](https://mb3is.megx.net/osd-registry): OSD2, 3 and 4.
 
-## 1. Gather data
-In this example we will analize four different simulated metagenimc samples of the Ocean Sampling Day campaign 2014: OSD1, 2, 3 and 4.
-First, we download the workable merged and un merged sequence data.
-
+First, we are going to download the [workable](https://github.com/MicroB3-IS/osd-analysis/wiki/Guide-to-OSD-2014-data) merged and unmerged sequence data from the OSD2014.
 
 ```bash
 URL="https://owncloud.mpi-bremen.de/index.php/s/RDB4Jo0PAayg3qx/download?path=\
 %2F2014%2Fdatasets%2Fworkable%2Fmetagenomes%2F"
 BIN="$(readlink -m .)"
 OUTPUT_DIR="$(readlink -m example/OSD_data/)"
-SAMPLES=$( seq -s" " 1 4 )
+mkdir -p "${OUTPUT_DIR}"
+SAMPLES=$( seq -s" " 1 3 )
 
 for i in $( echo "${SAMPLES}" ); do  
-
  curl -o "${OUTPUT_DIR}/OSD${i}_ME_shotgun_workable_merged.fastq.gz" \
  "${URL}merged&files=OSD${i}_ME_shotgun_workable_merged.fastq.gz"
 
@@ -26,12 +36,9 @@ for i in $( echo "${SAMPLES}" ); do
 
   curl -o "${OUTPUT_DIR}/OSD${i}_R2_shotgun_workable.fastq.gz" \
   "${URL}non-merged&files=OSD${i}_R2_shotgun_workable.fastq.gz"
- 
 done
-
 ```
-
-Once we have the data, we concatenate the SE and ME sequences.
+Once we have the data, we concatenate the unmerged (SE) and the merged (ME) sequences.
 
 ```bash
 for i in $( echo "${SAMPLES}" ); do
@@ -46,12 +53,11 @@ for i in $( echo "${SAMPLES}" ); do
 done
 ```
 
-## 2. run domanin annotation: bgc_dom_annot
-
+## 2. Indentifying the BGC domains
+To identify the BGC forming domains, the uf-BGC-toolbox, uses [UProC](http://uproc.gobics.de/) 1.2.0 software (Meinicke, 2014) to classify short-read sequences into BGC domains. UProC has been trained with a manually curated amino acid sequences of 150 antiSMASH hidden Markov model profiles (HMMs) (Weber et al., 2015). The module in ufBGCtoolbox in charge to the domain identification is the **bgc_dom_annot**. The toolbox has a convenient wrapper (**run_bgc_dom_annot.bash**) to call this module through the docker image:
 
 ```bash
 for i in $( echo "${SAMPLES}" ); do
-
   sudo "${BIN}/run_bgc_dom_annot.bash" \
   "${OUTPUT_DIR}/OSD${i}_ME_n_SE_shotgun_workable_merged.fastq.gz" \
   "${OUTPUT_DIR}/out_dom_annot_osd${i}" \
@@ -61,8 +67,7 @@ for i in $( echo "${SAMPLES}" ); do
   --verbose t
 
   echo "sample osd${i}"
-  
-done
+  done
 ```
 
 ## 3. run dviersity analysis: bgc_dom_div
