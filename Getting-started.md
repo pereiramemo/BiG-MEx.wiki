@@ -59,17 +59,29 @@ To identify the BGC forming domains, the uf-BGC-toolbox, uses [UProC](http://upr
 
 ```bash
 for i in $( echo "${SAMPLES}" ); do
+  printf "Detecting domains in OSD${i}...\n"
   sudo "${BIN}/run_bgc_dom_annot.bash" \
   "${OUTPUT_DIR}/OSD${i}_ME_n_SE_shotgun_workable_merged.fastq.gz" \
   "${OUTPUT_DIR}/out_dom_annot_osd${i}" \
   --intype dna \
-  --nslots 2 \
+  --nslots 8 \
   --sample "osd${i}"
-
-  echo "sample osd${i}"
   done
 ```
-
+After running the domain annotation you will have the results in **example/OSD_data/out_dom_annot_osd2*, **example/OSD_data/out_dom_annot_osd3** and **example/OSD_data/out_dom_annot_osd4**. Inside of each folder we will find the files **counts.tbl** and **class2domains2abund.tbl** that contains the domain annotations of the reads and the counts and their associated BGC classes. Let's have a look at the contents of the **class2domains2abund.tbl** file with _head_:
+```bash
+head example/OSD_data/out_dom_annot_osd2/counts.tbl
+```
+First column is our sample, second column is the BGC class, third column the domain and the fourth column shows the counts:
+```
+osd2	bacteriocin	DUF692	8
+osd2	bacteriocin	TIGR03798	1
+osd2	cf_fatty_acid	fabH	289
+osd2	cf_fatty_acid	ft1fas	1
+osd2	cf_fatty_acid	t2fas	718
+osd2	cf_saccharide	Glycos_transf_1	905
+osd2	cf_saccharide	Glycos_transf_2	1492
+```
 ## 3. run dviersity analysis: bgc_dom_div
 
 Given that we are using Docker, all input files must be in the same directory.
