@@ -82,7 +82,17 @@ osd2	cf_fatty_acid	t2fas	718
 osd2	cf_saccharide	Glycos_transf_1	905
 osd2	cf_saccharide	Glycos_transf_2	1492
 ```
-## 3. run dviersity analysis: bgc_dom_div
+## 3. Assessing domain diversity in our samples
+One interesting question to answer is to know which is the diversity of our domains of interest in our samples. Samples with a higher diversity might harbour interesting variants with slightly different properties of the BGC classes we are interested. The toolbox includes a module to compute the domain-specific diversity, based on the domain annotation. The analysis consists of the following steps: 
+1. Annotated reads are used to construct a targeted assembly of the domains using metaSPAdes 3.11 (Nurk et al., 2013) with default parameters
+2. Open Reading Frames (ORFs) are predicted on the resulting contigs with FragGeneScan 1.19 (Rho, Tang, & Ye, 2010)
+3. Domain sequences are identified within the ORF amino acid sequences with hmmsearch from HMMER v3 (Eddy, 2011)
+4. Domain nucleotide and amino acid sequences (hereafter DNS and DAAS, respectively) are extracted.
+5. DAAS are clustered using MMseqs2 (Hauser, Steinegger, & Söding, 2016) with an identity threshold of 0.7, the cascaded clustering option and the sensitivity parameter set to 7.5. We will refer to these clusters as operational domain units (ODUs)
+6. Annotated unassembled reads are mapped on the DNS with BWA-MEM 0.7.12 (Li, 2013) and the sequence coverage is estimated. 
+7. Based on this information, the abundance of the ODUs is computed and used to calculate the Shannon diversity index.
+
+To allow the comparison of the domain diversity between samples with different sequencing depth, we incorporated an option to compute the Shannon diversity index for each sample based on rarefied subsamples. 
 
 Given that we are using Docker, all input files must be in the same directory.
 
