@@ -540,6 +540,38 @@ Lastly, we concat all the *coverage.tables
 ls sim_meta_*/*-coverage.table | while read LINE; do
   SAMPLE=$( dirname "${LINE}" );
   sed 's/\_/\t/' "${LINE}" | sed "s/^/${SAMPLE}\t/";
-done | sed 's/[ ]\+/\t/g' > bgc_class_abund_OMRGs.tbl
+done | sed 's/[ ]\+/\t/g' > ref_genomes_class_cov.tsv
 
 ```
+
+Finally we will convert the metagenomes_dom_annot.tsv and the ef_genomes_class_cov.tsv from long to wide, just to save us this step later when analyze with bgcpred.
+
+```
+
+
+"${r_interpreter}" --vanilla --slave <<RSCRIPT
+library("dplyr")
+library("tidyr")
+
+DOM_TABLE <- read.table("metagenomes_annot/metagenomes_dom_annot.tsv", sep = "\t", header = F)
+colnames(DOM_TABLE) <- c("sample","domain","count")
+
+# CLASS_TABLE <- read.table("ref_genomes_coverage/ref_genomes_class_cov.tsv", sep = "\t", header = F)
+
+DOM_TABLE_WIDE <- DOM_TABLE %>%
+                  spread( key = "domain", value = "count", fill = 0)
+
+
+write.table(x = DOM_TABLE_WIDE, file ="metagenomes_annot/metagenomes_dom_annot_wide.tsv",
+            quote = F, row.names = F, sep = "\t")
+
+RSCRIPT
+
+
+                  
+
+
+
+
+
+
