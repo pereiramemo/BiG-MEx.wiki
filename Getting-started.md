@@ -115,7 +115,7 @@ for i in $( echo "${SAMPLES}" ); do
 done
 ```
 
-Now we can run the wrapper of **bgc_dom_div** in sample mode as follows:
+Now we can run the wrapper of **bgc_dom_div** in **sample** mode as follows:
 
 ```bash
 for i in $( echo "${SAMPLES}" ); do
@@ -131,9 +131,11 @@ for i in $( echo "${SAMPLES}" ); do
   --coverage t \
   --nslots 8 \
   --verbose t \
-  --domains PKS_KS,PKS_AT
+  --domains PKS_KS,PKS_AT 2>&1 | tee bgc_dom_div_sample_osd${i}.log
 done
 ```
+> Running **run_bgc_dom_div.bash** with `--verbose t` will produce a lot of output on your screen, you can capture it with **tee** `| tee bgc_dom_div_sample_osd${i}.log`. Tee will show the output on the screen while saving it on a file.
+
 If you run the command `./run_bgc_dom_div.bash sample . . . --help` you will have a brief explanation of all parameters used. To save your time here there are some of the most interesting parameters used in the command:
 - **--blast**: This will tell the module to blast the assembled domains against the references
 - **--identity**: The clustering minimum identity (default 0.7) used by MMseqs
@@ -161,15 +163,19 @@ cat tutorial/OSD_data/out_dom_div_osd2/PKS_KS_summary_model_div_est.tsv
 |mean|1.51|
 |sd|0.459|
 
-And the plots of the placements look like:
-**Placed PKS_KS sequences from sample OSD2**
-![tree PKS_KS](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_KS_placements_tree_small_osd2.png)
+And the plots of the placements look like:  
 
-**Placed PKS_AT sequences from sample OSD1**
-![tree PKS_AT](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_placements_tree_small_osd2.png)
+<p align="center">
+<b>Placed PKS_KS sequences from sample OSD2</b><a href="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_KS_placements_tree_large_osd2.png"> [Large image]</a> 
+<img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_KS_placements_tree_small_osd2.png">
+</p>
 
+<p align="center">
+<b>Placed PKS_AT sequences from sample OSD2</b><a href="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_placements_tree_large_osd2.png"> [Large image]</a> 
+<img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_placements_tree_small_osd2.png">
+</p>
 
-Based on the "bgc_dom_div sample" ouput, we run "bgc_dom_div merge" for the PKS_KS domain first and then for PKS_AT.
+Now the results are split by sample, this can be useful to answer certain questions, but being able the different samples will help us to get a better understanding of what's going on our set of metagenomes. We can use the generated output and merge our results with the wrapper of **bgc_dom_div** in **merge** mode as follows. First for the PKS_KS domain:
 
 ```bash
 sudo "${BIN}/run_bgc_dom_div.bash" merge \
@@ -184,7 +190,9 @@ sudo "${BIN}/run_bgc_dom_div.bash" merge \
 --only_rep t \
 --nslots 2 \
 --verbose t
-
+```
+And for the PKS_AT domain:
+```bash
 sudo "${BIN}/run_bgc_dom_div.bash" merge \
 "${OUTPUT_DIR}/out_dom_div_osd1","${OUTPUT_DIR}/out_dom_div_osd2",\
 "${OUTPUT_DIR}/out_dom_div_osd3","${OUTPUT_DIR}/out_dom_div_osd4" \
@@ -197,9 +205,8 @@ sudo "${BIN}/run_bgc_dom_div.bash" merge \
 --only_rep t \
 --nslots 2 \
 --verbose t
-
 ```
-This will output the rarefaction and tree plots to compare the domain diversity and composition between the three samples.
+
 
 Placed PKS_AT sequences
 ![tree PKS_AT](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_placements_osd.png)
