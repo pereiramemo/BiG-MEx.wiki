@@ -537,6 +537,9 @@ done
 Lastly, we concat all the *coverage.tables
 
 ```
-cat ...
+ls sim_meta_*/*-coverage.table | while read LINE; do
+  SAMPLE=$( dirname "${LINE}" );
+  sed 's/\_/\t/' "${LINE}" | sed "s/^/${SAMPLE}\t/";
+done | sed 's/[ ]\+/\t/g' > bgc_class_abund_OMRGs.tbl
 
 ```
