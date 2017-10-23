@@ -198,7 +198,7 @@ We will use [MetaSim](https://ab.inf.uni-tuebingen.de/software/metasim) to simul
 [Here](files/error_model.mconf) you can downlaod the error_model.mcon and [here](files/insert_size.txt) insert_size.txt tables needed for the simulation.
 
 
-Again, you can change the parameters used here if you consider other values would be more appropriate.
+Again, you can change the parameters if you consider other values would be more appropriate.
 
 
 ```
