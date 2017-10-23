@@ -407,7 +407,7 @@ done > ref_genomes_annot/cluster2bgc_class.tsv
 
 ```
 
-Now we will convert gbk to fasta, and edit header. We add the BGC class name in the header so that when we estimate the coverage, we can parse the coverage of each BGC class easily.
+Now we will convert gbk to fasta, and edit the header. We add the BGC class name in the header so that when we estimate the coverage, we can parse the coverage of each BGC class easily.
 Also, we will add a count number, just to keep the ids unique.
 
 ```
