@@ -21,7 +21,7 @@ First, we are going to download the [workable](https://github.com/MicroB3-IS/osd
 URL="https://owncloud.mpi-bremen.de/index.php/s/RDB4Jo0PAayg3qx/download?path=\
 %2F2014%2Fdatasets%2Fworkable%2Fmetagenomes%2F"
 BIN="$(greadlink -m .)"
-OUTPUT_DIR="$(greadlink -m example/OSD_data/)"
+OUTPUT_DIR="$(greadlink -m tutorial/OSD_data/)"
 mkdir -p "${OUTPUT_DIR}"
 SAMPLES=$(seq -s" " 2 4)
 
@@ -68,9 +68,9 @@ for i in $( echo "${SAMPLES}" ); do
   --sample "osd${i}"
   done
 ```
-After running the domain annotation you will have the results in **example/OSD_data/out_dom_annot_osd2*, **example/OSD_data/out_dom_annot_osd3** and **example/OSD_data/out_dom_annot_osd4**. Inside of each folder we will find the files **se_bgc_dom.gz**, **counts.tbl** and **class2domains2abund.tbl** that contains the domain annotations of the reads and the counts and their associated BGC classes. Let's have a look at the contents of the **class2domains2abund.tbl** file with _head_:
+After running the domain annotation you will have the results in **tutorial/OSD_data/out_dom_annot_osd2*, **tutorial/OSD_data/out_dom_annot_osd3** and **tutorial/OSD_data/out_dom_annot_osd4**. Inside of each folder we will find the files **se_bgc_dom.gz**, **counts.tbl** and **class2domains2abund.tbl** that contains the domain annotations of the reads and the counts and their associated BGC classes. Let's have a look at the contents of the **class2domains2abund.tbl** file with _head_:
 ```bash
-head example/OSD_data/out_dom_annot_osd2/counts.tbl
+head tutorial/OSD_data/out_dom_annot_osd2/counts.tbl
 ```
 First column is our sample, second column is the BGC class, third column the domain and the fourth column shows the counts:
 ```
@@ -134,7 +134,7 @@ for i in $( echo "${SAMPLES}" ); do
   --domains PKS_KS,PKS_AT
 done
 ```
-If you run the command `./run_bgc_dom_div.bash sample . . . --help` you will a brief explanation of all parameters used. To save your time here there are some of the most interesting parameters used in the command:
+If you run the command `./run_bgc_dom_div.bash sample . . . --help` you will have a brief explanation of all parameters used. To save your time here there are some of the most interesting parameters used in the command:
 - **--blast**: This will tell the module to blast the assembled domains against the references
 - **--identity**: The clustering minimum identity (default 0.7) used by MMseqs
 - **--plot_tree**: Place sequences in reference tree and plot the resulting tree
@@ -143,30 +143,30 @@ If you run the command `./run_bgc_dom_div.bash sample . . . --help` you will a b
 - **--domains**: Target domain names as a comma separated list
 - **--nslots**: Number of cores for metaSPAdes, FragGeneScan, hmmsearch, mmseqs cluster, bwa mem and samtools
 
-The workflow generates many files as output. The outputs are found under **example/OSD_data/out_dom_div_osd2**, **example/OSD_data/out_dom_div_osd3** and **example/OSD_data/out_dom_div_osd4**. Inside these folders there is also the output of the phylogenetic placement under **example/OSD_data/out_dom_div_osd2/PKS_AT_tree_data** for the PKS_AT domains or **example/OSD_data/out_dom_div_osd2/PKS_KS_tree_data** for the PKS_KS. We will use **example/OSD_data/out_dom_div_osd2** as example. Interesting files/folders to look inside this folder are:
+The workflow generates many files as output. The outputs are found under **tutorial/OSD_data/out_dom_div_osd2**, **tutorial/OSD_data/out_dom_div_osd3** and **tutorial/OSD_data/out_dom_div_osd4**. Inside these folders there is also the output of the phylogenetic placement under **tutorial/OSD_data/out_dom_div_osd2/PKS_AT_tree_data** for the PKS_AT domains or **tutorial/OSD_data/out_dom_div_osd2/PKS_KS_tree_data** for the PKS_KS. We will use **tutorial/OSD_data/out_dom_div_osd2** as example. Interesting files/folders to look inside this folder are:
 
 - **PKS_KS_cluster2abund.tsv**: This file contains the coverage calculated for each of assembled domains
 - **PKS_KS_summary_model_div_est.tsv**: This file contains the diversity estimates after running 100 iterations, in a real example use at least 500
 - **PKS_AT_violin_div_est.pdf**: The distribution of the values in the diversity estimation, this can give an idea of our randomizations and possible biases in the estimates.
 -**PKS_AT_tree_data/PKS_AT_placements_tree.pdf**: A plot with the placed assembled domains in the PKS_AT reference tree
 
-Estimated diversities:
+Let's explore some of the files... you can copy your files in the VM to your local machine with `scp` or `rsync`. To make your life easier here there is the output of some of them... Let's have a look to the estimated diversities file with:
+```bash
+cat tutorial/OSD_data/out_dom_div_osd2/PKS_KS_summary_model_div_est.tsv
+```
 
-Sample | PKS_KS | PKS_AT
----|---|---
-OSD1 | 2.352 | 2.627
-OSD2 | 1.908 | 2.102
-OSD3 | 0.995 | 2.579
-OSD4 | 0 | 2.049
+| |value|
+|:---:|:----:|
+|diversity|1.908|
+|mean|1.51|
+|sd|0.459|
 
-To visualize the sequence placements the Condensation_placements_tree.pdf and PKS_KS_placements_tree.pdf images are generated:
+And the plots of the placements look like:
+**Placed PKS_KS sequences from sample OSD2**
+![tree PKS_KS](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_KS_placements_tree_small_osd2.png)
 
-Placed PKS_KS sequences from sample OSD1
-![tree PKS_KS](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_KS_placements_osd1.png)
-
-
-Placed PKS_AT sequences from sample OSD1
-![tree PKS_AT](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_placements_osd1.png)
+**Placed PKS_AT sequences from sample OSD1**
+![tree PKS_AT](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_placements_tree_small_osd2.png)
 
 
 Based on the "bgc_dom_div sample" ouput, we run "bgc_dom_div merge" for the PKS_KS domain first and then for PKS_AT.
