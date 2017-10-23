@@ -5,7 +5,7 @@ Table of contents
   2. [Requirements](#requirements)
   3. [Prepare-environment](#Prepare-environment)
   4. [Downloading-complete-genomes](#Downloading-complete-genomes)
-  5. [Metagenome-simualtion](#Metagenome-simualtion)
+  5. [Metagenome-simulation](#Metagenome-simulation)
   6. [Domain-annotation](#Domain-annotation)
   7. [BGC-class-annotation](#BGC-class-annotation)
   8. [BGC-class-coverage-estimation](#BGC-class-coverage-estimation)
@@ -130,7 +130,7 @@ wget \
 
 ```
 
-## 5. Metagenome-simualtion
+## 5. Metagenome-simulation
 Before simulating the metagenomes, we have to define a community abundance profile for each metagenome. In this task, we will randomly select between 20 and 80 genomes from the reference database, and
 assign the genome abundances by sampling from a lognormal distribution with mean 1 and standard deviation of 0.5.
 
