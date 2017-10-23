@@ -156,7 +156,6 @@ Let's explore some of the files... you can copy your files in the VM to your loc
 ```bash
 cat tutorial/OSD_data/out_dom_div_osd2/PKS_KS_summary_model_div_est.tsv
 ```
-
 | |value|
 |:---:|:----:|
 |diversity|1.908|
@@ -175,6 +174,11 @@ And the plots of the placements look like:
 <img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_placements_tree_small_osd2.png">
 </p>
 
+We can explore our log files to gather extra information (we need to implement a better way), for example if we do:
+```bash 
+grep 'Not enough' bgc_dom_div_sample_osd*.log
+```
+we will learn that only a  
 Now the results are split by sample, this can be useful to answer certain questions, but being able the different samples will help us to get a better understanding of what's going on our set of metagenomes. We can use the generated output and merge our results with the wrapper of **bgc_dom_div** in **merge** mode as follows. First for the PKS_KS domain:
 
 ```bash
