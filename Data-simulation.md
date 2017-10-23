@@ -207,8 +207,10 @@ PROFILES=$(ls abundance_tables/*.mprf )
 ERROR_MODEL="tables/error_model.mconf"
 INSERT_SIZE="tables/insert_size.txt"
 
+# load reference sequences
 "${metasim}" cmd --add-files ref_genomes/*.fna
 
+# run simulations
 echo "${PROFILES}" | \
 while read P; do
 
@@ -225,7 +227,7 @@ while read P; do
 done
 
 ```
-Although metaSIM is quite convenient, we will have to add the quality values "manually".
+Although [MetaSim](https://ab.inf.uni-tuebingen.de/software/metasim) is quite convenient, we will have to add the quality values "manually".
 ```
 # compute quality scores from error probabilities
 QUAL_SCORE=$( awk 'NR > 2 { Q = -10*(log($1)/log(10));
