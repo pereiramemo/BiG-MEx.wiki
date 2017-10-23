@@ -150,24 +150,23 @@ The workflow generates many files as output. The outputs are found under **tutor
 - **PKS_AT_violin_div_est.pdf**: The distribution of the values in the diversity estimation, this can give an idea of our randomizations and possible biases in the estimates.
 -**PKS_AT_tree_data/PKS_AT_placements_tree.pdf**: A plot with the placed assembled domains in the PKS_AT reference tree
 
-Let's explore some of the files... you can copy your files in the VM to your local machine with `scp` or `rsync`. To make your life easier here there is the output of some of them... Let's have a look to the estimated diversities file with `cat tutorial/OSD_data/out_dom_div_osd2/PKS_KS_summary_model_div_est.tsv`:
-
-```
-index	value
-diversity	1.908
-mean	1.51
-sd	0.459
+Let's explore some of the files... you can copy your files in the VM to your local machine with `scp` or `rsync`. To make your life easier here there is the output of some of them... Let's have a look to the estimated diversities file with:
+```bash
+cat tutorial/OSD_data/out_dom_div_osd2/PKS_KS_summary_model_div_est.tsv
 ```
 
+| |value|
+|:---:|:----:|
+|diversity|1.908|
+|mean|1.51|
+|sd|0.459|
 
-To visualize the sequence placements the Condensation_placements_tree.pdf and PKS_KS_placements_tree.pdf images are generated:
+And the plots of the placements look like:
+**Placed PKS_KS sequences from sample OSD2**
+![tree PKS_KS](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_KS_placements_tree_small_osd2.png)
 
-Placed PKS_KS sequences from sample OSD1
-![tree PKS_KS](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_KS_placements_osd2.png)
-
-
-Placed PKS_AT sequences from sample OSD1
-![tree PKS_AT](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_placements_osd2.png)
+**Placed PKS_AT sequences from sample OSD1**
+![tree PKS_AT](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_placements_tree_small_osd2.png)
 
 
 Based on the "bgc_dom_div sample" ouput, we run "bgc_dom_div merge" for the PKS_KS domain first and then for PKS_AT.
