@@ -388,7 +388,7 @@ while read LINE; do
 done
 
 ```
-We will create the annotation table where we have the cluster id and the BGC class. Will use this table when we convert the gbk sequences into fasta in the next step.
+We will create the annotation table where we have the cluster id and the BGC class. Will use this table when we convert the gbk sequences into fasta format in the next step.
 
 ```
 ls -d ref_genomes_annot/*_genomic/ | \
@@ -420,6 +420,7 @@ while read LINE; do
   # convert to fasta
   seqret -sequence "${CLUSTER_GBK}" -outseq "${CLUSTER_FASTA}"
 
+  # edit header
   sed -i "s/^>/>${BGC_CLASS}-/" "${CLUSTER_FASTA}"
 
 done
@@ -458,11 +459,9 @@ done
 
 ```
 
-Now we will use the community_genome.tbl where we have all the BGC sequences that should be present in each metagenome. Then we will map the metagenome unmerged sequences on these sequences.
+Now we will use the community_genome.tbl where we have all the genome names from which we should have BGC sequences. Then, we will map the metagenome unmerged sequences on these BGC sequences found in these genomes.
 
 ```
-# map reads
-
 echo "${PROFILES}" | \
 while read P; do
 
@@ -472,7 +471,7 @@ while read P; do
   R2=metagenomes/"${SAMPLE}"_R2.fq
 
   # concat all community ref BGCs
-  cat "${PREFIX}"/community_genomes.list | \
+  cat "${PREFIX}"/community_genomes.tbl | \
   while read G; do
     cat ref_genomes_annot/"${G/.fna/}"/*cluster*.fasta | \
     awk '$1 ~ />/ {sub(">","",$0); n++; print ">"n"-"$0; next}; { print $0 }' \
@@ -517,7 +516,7 @@ done
 Now we can compute the coverage with the genomecoveragebed tool and the following awk script.
 
 ```
-echo "${PROFILES}" | \
+echo "${PROFILES}" | head -10 | \
 while read P; do
 
   PREFIX=ref_genomes_coverage/$( basename "${P}" .mprf );
@@ -546,10 +545,11 @@ done
 We concatenate all the *coverage.tables
 
 ```
-ls sim_meta_*/*-coverage.table | while read LINE; do
-  SAMPLE=$( dirname "${LINE}" );
-  sed 's/\_/\t/' "${LINE}" | sed "s/^/${SAMPLE}\t/";
-done | sed 's/[ ]\+/\t/g' > ref_genomes_class_cov.tsv
+ls ref_genomes_coverage/sim_meta_*/*-coverage.table | \
+while read LINE; do
+  SAMPLE=$( basename "${LINE}" -coverage.table );
+  sed "s/^/${SAMPLE}\t/" "${LINE}";
+done > ref_genomes_coverage/ref_genomes_class_cov.tsv
 
 ```
 
@@ -576,7 +576,6 @@ write.table(x = DOM_TABLE_WIDE, file ="metagenomes_annot/metagenomes_dom_annot_w
 RSCRIPT
 
 ```
-
 We are finished!!! Now you can import your metagenomes_dom_annot_wide.tsv and ref_genomes_class_cov_wide.tsv tables to [R](https://www.r-project.org/) and create your own models with [bgcpred](https://github.com/pereiramemo/bgcpred) as we show it
 [here](https://rawgit.com/pereiramemo/ufBGCtoolbox/master/machine_leaRning/bgcpred_workflow.html) Enejoy :)
 
