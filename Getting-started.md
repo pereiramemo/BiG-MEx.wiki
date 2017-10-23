@@ -178,13 +178,16 @@ We can explore our log files to gather extra information (we need to implement a
 ```bash 
 grep 'Not enough' bgc_dom_div_sample_osd*.log
 ```
-we will learn that only a  
-Now the results are split by sample, this can be useful to answer certain questions, but being able the different samples will help us to get a better understanding of what's going on our set of metagenomes. We can use the generated output and merge our results with the wrapper of **bgc_dom_div** in **merge** mode as follows. First for the PKS_KS domain:
+```
+bgc_dom_div_sample_osd4.log:Not enough PKS_KS sequences found: 1
+```
+we will learn that there are not enough PKS_KS sequences to perform the analysis.  
+
+Now the results are split by sample, this can be useful to answer certain questions, but being able the combine multiple samples will help us to get a better understanding of what's going on in our set of metagenomes. We can use the generated output by the __sample__ mode and merge our results with the wrapper of **bgc_dom_div** in **merge** mode as follows. First for the PKS_KS domain:
 
 ```bash
 sudo "${BIN}/run_bgc_dom_div.bash" merge \
-"${OUTPUT_DIR}/out_dom_div_osd1","${OUTPUT_DIR}/out_dom_div_osd2",\
-"${OUTPUT_DIR}/out_dom_div_osd3" \
+"${OUTPUT_DIR}/out_dom_div_osd2","${OUTPUT_DIR}/out_dom_div_osd3" \
 "${OUTPUT_DIR}/out_dom_merged_div_osd_PKS_KS" \
 --domain PKS_KS \
 --num_iter 50 \
@@ -193,13 +196,13 @@ sudo "${BIN}/run_bgc_dom_div.bash" merge \
 --plot_tree t \
 --only_rep t \
 --nslots 2 \
---verbose t
+--verbose t 2>&1 | tee bgc_dom_div_merge_PKS_KS.log
 ```
 And for the PKS_AT domain:
 ```bash
 sudo "${BIN}/run_bgc_dom_div.bash" merge \
-"${OUTPUT_DIR}/out_dom_div_osd1","${OUTPUT_DIR}/out_dom_div_osd2",\
-"${OUTPUT_DIR}/out_dom_div_osd3","${OUTPUT_DIR}/out_dom_div_osd4" \
+"${OUTPUT_DIR}/out_dom_div_osd2","${OUTPUT_DIR}/out_dom_div_osd3",\
+"${OUTPUT_DIR}/out_dom_div_osd4" \
 "${OUTPUT_DIR}/out_dom_merged_div_osd_PKS_AT" \
 --domain PKS_AT \
 --num_iter 50 \
@@ -208,9 +211,11 @@ sudo "${BIN}/run_bgc_dom_div.bash" merge \
 --plot_tree t \
 --only_rep t \
 --nslots 2 \
---verbose t
+--verbose t 2>&1 | tee bgc_dom_div_merge_PKS_AT.log
 ```
 
+
+If we explore the generated new figures for 
 
 Placed PKS_AT sequences
 ![tree PKS_AT](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_placements_osd.png)
