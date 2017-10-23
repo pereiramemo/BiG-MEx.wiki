@@ -3,20 +3,18 @@ Table of contents
 
   1. [Introduction](#introduction)
   2. [Requirements](#requirements)
-  3. [Prepare-folders](#Prepare-folders)
+  3. [Prepare-environment](#Prepare-environment)
   4. [Downloading-complete-genomes](#Downloading-complete-genomes)
-  5. [BGC-class-annotation](#BGC-class-annotation)
-  6. [Metagenome-simualtion](#Metagenome-simualtion)
-  7. [BGC-domain-annotation](#BGC-domain-annotation)
+  5. [Metagenome-simualtion](#Metagenome-simualtion)
+  6. [Domain-annotation](#Domain-annotation)
+  7. [BGC-class-annotation](#BGC-class-annotation)
+  8. [BGC-class-coverage-estimation](#BGC-class-coverage-estimation)
 
 
 ## 1. Introduction
-In this workflow we will generate the BGC class and domain abundance tables
-used to create the BGC class relative counts (RCs) models used in
-(Pereira-Flores et al., 2018). These models are based on the Complete genome
-sequences of the Ocean Microbial Reference Gene Catalogue (OM-RGC) (Sunagawa et
-al., 2015) and the Metagenome Assembled Genomes of TARA Oceans (MAGs) (Delmont,
-et al., 2017).
+In this workflow we will generate the BGC class and domain abundance tables used to create the BGC class relative counts (RCs) models used in
+in [bgcpred](https://github.com/pereiramemo/bgcpred). These models are based on the Complete genome sequences of the Ocean Microbial Reference Gene Catalogue (OM-RGC) (Sunagawa et al., 2015)
+and the Metagenome Assembled Genomes of TARA Oceans (MAGs) (Delmont, et al., 2017).
 
 
 ## 2. Requirements
@@ -68,13 +66,17 @@ samtools="/bioinf/home/epereira/bin/samtools-1.5/samtools"
 picard="/bioinf/software/picard/picard-1.133/picard.jar"
 ```
 
-
 ## 3. Downloading-complete-genomes
 We will follow an approach similar to
 [link](https://www.ncbi.nlm.nih.gov/genome/doc/ftpfaq/#allcomplete)
 
-First we download the [OM-RGC taxonomy table](files/OM_reference_genomes_proka.csv) and the
-[assembly_summary.txt](ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/assembly_summary.txt) table from NCBI and store these in the tables folder.
+
+To create a synthetic metagenome, it is first necessary to construct a database of reference genomes from which to sample and define a community abundance profile.
+To construct the reference database, we downloaded all complete genomes of the Ocean Microbial Reference Gene Catalogue (OM-RGC) (Sunagawa et al., 2015) from the GenBank database
+(Clark, et al., 2016).
+
+First we download the [OM-RGC taxonomy table](files/OM_reference_genomes_proka.csv) and the [assembly_summary.txt](ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/assembly_summary.txt)
+table from NCBI and store these in the tables folder.
 
 ```
 wget --directory-prefix=tables \
@@ -124,37 +126,16 @@ wget \
 
 ```
 
-## 4. BGC-class-annotation
-
-To annotate the complete genomes we will use antiSMASH and store the output in the ref_genomes_annot folder.
+## 5. Metagenome-simualtion
+Before simulating the metagenomes, we have to define the community abundance profile of each metagenome. In this task, we will randomly selected between 20 and 80 genomes from the reference database, and
+assigned the genome abundances by sampling from a lognormal distribution with mean 1 and standard deviation of 0.5. 
 
 ```
-# first, we uncompress the genome data
+REF_GENOMES_LIST="tables/ref_genome2headers.list"
+
+# uncompress
 gunzip ref_genomes/*.gz
 
-# and then run antiSMASH
-GENOMES=$(ls ref_genomes/*.fna )
-
-for FNA in $(echo "${GENOMES}"); do
-
-  "${run_antismash}" \
-  "${FNA}" \
-  ref_genomes_annot \
-  --cpus "${NSLOTS}" \
-  --input-type nucl \
-  --genefinding prodigal
-
-done
-
-```
-
-## Metagenome-simualtion
-
-We will use metaSIM to simulate the metagenomes (CITA). Although, there are several other tools that can be used (e.g. GemSim, ...) we found metSIM more reliable, faster, easy to use and easy to install than others tested. The first thing we have to do, is to create an abundance profile for each simulateded metagenome.
-
-```
-
-REF_GENOMES_LIST="tables/ref_genome2headers.list"
 egrep ">" ref_genomes/*.fna | \
 sed "s/^ref_genomes\/\(.*.fna\):>\(.*$\)/\1\t\2/" > "${REF_GENOMES_LIST}"
 
@@ -167,10 +148,10 @@ colnames(GENOME2HEADER) <- c("genomes","header")
 GENOMES <- unique(GENOME2HEADER[,1])
 
 TABLE <- list()
-for ( i in c(1:20) ) {
+for ( i in c(1:100) ) {
 
   set.seed(i)
-  RICH <- sample(x = 20:30, size = 1, replace = F)
+  RICH <- sample(x = 20:80, size = 1, replace = F)
 
   set.seed(i)
   GENOME_SUBSAMP_i <- sample(x = 1:length(GENOMES), size = RICH, replace = F)
@@ -190,7 +171,7 @@ for ( i in c(1:20) ) {
   cbind(name = "name") %>%
   select(abund2,name,header)
 
-  f <- paste( "abundance_tables/sim_meta_igd-", i, ".mprf", sep = "")
+  f <- paste( "abundance_tables/sim_meta_omgrc-", i, ".mprf", sep = "")
   write.table(file = f,x = HEADER2ABUND, quote = T, sep = "\t", row.names = F,
               col.names = F)
 
@@ -202,9 +183,13 @@ RSCRIPT
 sed -i "s/\"name\"/name/"  abundance_tables/*.mprf
 
 ```
+Once we have the reference database of complete genomes and the community abundance profiles, we can start the simulations.
+Each metagenome will be composed of two million mate pair reads of 101bp, with a substitution rate increasing constantly throughout the reads from 1x10-4 to 9.9x10-2.
+With this data, we aimed to simulate the short read sequences generated by Illumina HiSeq 2000.
 
-Once we have the abundance profiles, we can have to load the reference genomes in the metaSIM database.
-Here you can downlaod the [error_model.mcon](files/error_model.mconf) and [insert_size.txt](files/insert_size.txt) tables.
+We will use metaSIM to simulate the metagenomes (CITA). Although, there are several other tools that can be used (e.g. GemSim, ...) we found metSIM more reliable, faster, easy to use and easy to install than others tested.
+
+Here you can downlaod the [error_model.mcon](files/error_model.mconf) and [insert_size.txt](files/insert_size.txt) tables needed for the simulation.
 ```
 
 PROFILES=$(ls abundance_tables/*.mprf )
@@ -213,7 +198,7 @@ INSERT_SIZE="tables/insert_size.txt"
 
 "${metasim}" cmd --add-files ref_genomes/*.fna
 
-echo "${PROFILES}" | head -10 | \
+echo "${PROFILES}" | \
 while read P; do
 
   "${metasim}" cmd \
@@ -229,7 +214,7 @@ while read P; do
 done
 
 ```
-Although metaSIM was quite convenient, we will have to add the quality values.
+Although metaSIM was quite convenient, we will have to add the quality values "manually".
 ```
 # compute quality scores from error probabilities
 QUAL_SCORE=$( awk 'NR > 2 { Q = -10*(log($1)/log(10));
@@ -238,7 +223,7 @@ QUAL_SCORE=$( awk 'NR > 2 { Q = -10*(log($1)/log(10));
 
 
 
-echo "${PROFILES}" | head -10 | \
+echo "${PROFILES}" | \
 while read P; do
 
   PREFIX=metagenomes/$( basename "${P}" .mprf );
@@ -246,25 +231,25 @@ while read P; do
   # linearize fasta
   awk 'NR==1 {print ; next} \
   {printf /^>/ ? "\n"$0"\n" : $1} \
-  END {printf "\n"}' "${PREFIX}-Empirical.fna" >  "${PREFIX}_interleaved.fna"
+  END {printf "\n"}' "${PREFIX}"-Empirical.fna >  "${PREFIX}"_interleaved.fna
 
   # creat .qual file
   awk -v Q="${QUAL_SCORE}" \
   '$1 ~ />/ { printf "%s\n%s\n", $0,Q } ' \
-  "${PREFIX}_interleaved.fna" > "${PREFIX}.qual"
+  "${PREFIX}"_interleaved.fna > "${PREFIX}".qual
 
   # add quality scores
   "${reformat}" \
-  in="${PREFIX}_interleaved.fna" \
+  in="${PREFIX}"_interleaved.fna \
   int=t \
   overwrite=t \
-  qfin="${PREFIX}.qual" \
-  out="${PREFIX}.fq"
+  qfin="${PREFIX}".qual \
+  out="${PREFIX}".fq
 
   # clean
-#  rm "${PREFIX}_interleaved.fna" \
-#      "${PREFIX}-Empirical.fna" \
-#      "${PREFIX}.qual"
+  rm "${PREFIX}"_interleaved.fna \
+     "${PREFIX}"-Empirical.fna \
+     "${PREFIX}".qual
 done
 
 ```
@@ -273,62 +258,65 @@ Once we have the fastq files, we split them into R1 and R2 and merge these two.
 
 ```
 
-echo "${PROFILES}" | head -10 | \
+echo "${PROFILES}" | \
 while read P; do
 
   PREFIX=metagenomes/$( basename "${P}" .mprf );
 
   # split into R1 and R2
-  cat "${PREFIX}.fq" | paste - - - - - - - - | \
-  tee >(cut -f 1-4 | tr "\t" "\n" > "${PREFIX}_R1.fq" ) | \
+  cat "${PREFIX}".fq | paste - - - - - - - - | \
+  tee >(cut -f 1-4 | tr "\t" "\n" > "${PREFIX}"_R1.fq ) | \
   cut -f 5-8 | sed "s/^\(@r[0-9]\+\)\.2/\1.1/" | tr "\t" "\n" > \
-  "${PREFIX}_R2.fq"
+  "${PREFIX}"_R2.fq
 
   # merge 
   "${vsearch}" \
   --threads "${NSLOTS}" \
-  --fastq_mergepairs "${PREFIX}_R1.fq"  \
-  --reverse "${PREFIX}_R2.fq"  \
-  --fastaout "${PREFIX}_merged.fasta" \
-  --fastaout_notmerged_fwd "${PREFIX}_not_merged_R1.fasta" \
-  --fastaout_notmerged_rev "${PREFIX}_not_merged_R2.fasta"
+  --fastq_mergepairs "${PREFIX}"_R1.fq  \
+  --reverse "${PREFIX}"_R2.fq  \
+  --fastaout "${PREFIX}"_merged.fasta \
+  --fastaout_notmerged_fwd "${PREFIX}"_not_merged_R1.fasta \
+  --fastaout_notmerged_rev "${PREFIX}"_not_merged_R2.fasta
 
   # concat
-  cat "${PREFIX}_merged.fasta" \
-      "${PREFIX}_not_merged_R1.fasta" \
-      "${PREFIX}_not_merged_R2.fasta" > "${PREFIX}_workable.fasta"
+  cat "${PREFIX}"_merged.fasta \
+      "${PREFIX}"_not_merged_R1.fasta \
+      "${PREFIX}"_not_merged_R2.fasta > "${PREFIX}"_workable.fasta
 
   # clean
-  rm "${PREFIX}.fq" \
-     "${PREFIX}_merged.fasta" \
-     "${PREFIX}_not_merged_R1.fasta" \
-     "${PREFIX}_not_merged_R2.fasta"
+  rm "${PREFIX}".fq \
+     "${PREFIX}"_merged.fasta \
+     "${PREFIX}"_not_merged_R1.fasta \
+     "${PREFIX}"_not_merged_R2.fasta
 
 done
 
 ```
 
-## BGC domain annotation
+We have the simulations! For each metagenomes we have the R1 and R2 fastq files, and the workable fasta fila with the marged reads.
 
-For this task, we will run fraggenescan to predict the Open Reading Frames (ORFs) and then run_bgc_dom_annt, to annotate the domains.
+## 6. Domain-annotation
+
+To esimtate the domain abundance in each metagneome (remember, this will be our predictive variable later when training the models),
+we run fraggenescan to predict the Open Reading Frames (ORFs) and run_bgc_dom_annt to annotate the domains.
 
 ```
-echo "${PROFILES}" | head -10 | \
+echo "${PROFILES}" | \
 while read P; do
 
   PREFIX=metagenomes/$( basename "${P}" .mprf );
   OUT_PREFIX=metagenomes_annot/$( basename "${P}" .mprf );
   SAMPLE=$( basename "${PREFIX}" )
-  
+
   "${fraggenescan}" \
-  -genome="${PREFIX}_workable.fasta" \
+  -genome="${PREFIX}"_workable.fasta \
   -out="${PREFIX}" \
   -complete=0 \
   -train=illumina_5 \
-  -thread=64
+  -thread="${NSLOTS}"
 
   "${run_bgc_dom_annot}" \
-  --single_reads "${PREFIX}.faa" \
+  --single_reads "${PREFIX}".faa \
   --intype prot \
   --verbose t \
   --overwrite t \
@@ -345,9 +333,36 @@ Once we annotated the domains, we concat the output tables to create a long form
 cat metagenomes_annot/*/counts.tbl > metagenomes_annot/metagenomes_dom_annot.tsv
 
 ```
-## 5. BGC class coverage estimation
 
-Fist we will remove all genomes for which there was no BGC found.
+The BGC domain abundance matrix is finshed! :) 
+
+## 7. BGC-class-annotation
+
+Now we will have to create the BGC abundance abundace matrix (where we will get our response variables). Given that we have the complete genome sequences that were used to create each metagenome,
+we can annotate these genomes with antiSMASH, and then estimate the coverage of each BGC sequence. This will give us the something closer to the true number and abundance of BGC classes in each metagenome. 
+
+```
+# first, we uncompress the genome data
+gunzip ref_genomes/*.gz
+
+# and then run antiSMASH
+GENOMES=$(ls ref_genomes/*.fna )
+
+echo "${GENOMES}" | \
+while read FNA; do
+
+  "${run_antismash}" \
+  "${FNA}" \
+  ref_genomes_annot \
+  --cpus "${NSLOTS}" \
+  --input-type nucl \
+  --genefinding prodigal
+
+done
+
+```
+
+We will remove all genomes for which there was no BGC found. This will help us to have cleaner code later.
 
 ```
 mkdir ref_genomes_annot/no_bgc_found
@@ -364,7 +379,7 @@ while read LINE; do
 done
 
 ```
-Create the annotation table. This will make easer down stream analysis.
+We will create the annotation table where we have the cluster id and the BGC class. Will use this table when we convert the gbk sequences into fasta and edit the header.
 
 ```
 ls -d ref_genomes_annot/*_genomic/ | \
@@ -381,7 +396,8 @@ done > ref_genomes_annot/cluster2bgc_class.tsv
 
 ```
 
-Convert gbk to fasta
+Convert gbk to fasta, and edit header. We add the BGC class name in the header, so that when we estimate the coverage, we know that abundance of what is this, and do not have to go back an llok for it.
+Also, we will add an count number to keep the ids uniq.
 
 ```
 
@@ -401,27 +417,19 @@ done
 
 ```
 
-### map metagenomes to BGCs
+## 8. BGC-class-coverage-estimation
 
-First we will have to index all BGC fasta sequences and create a folder for each metagenome where we have all the BGG sequences from all the genomes that make up its community profile.
+Up to here we have the annotated BGC class sequences in fasta format, where we included the BGC class annotation in the header.
+The first thing, will be to create a comminity_genomes.list, where we have all the name of the complete genome sequences that were used to create the community.
 
 ```
-
-# index fasta
-
-ls -d ref_genomes_annot/*_genomic | \
-while read LINE; do
-  cat "${LINE}"/*cluster*.fasta > "${LINE}/all_bgc.fasta"
-  "${bwa}" index "${LINE}/all_bgc.fasta"
-done
 
 REF_GENOMES_LIST="tables/ref_genome2headers.list"
 PROFILES=$(ls abundance_tables/*.mprf )
 
-
 # create community genomes list
 
-echo "${PROFILES}" | head -5 | \
+echo "${PROFILES}" | \
 while read LINE; do
 
   PREFIX=ref_genomes_coverage/$( basename "${LINE}" .mprf );
@@ -435,14 +443,18 @@ while read LINE; do
    HEADER=$3
    gsub("\"","",HEADER)
    print array_header2genome[HEADER]
-  }' "${REF_GENOMES_LIST}" "${LINE}" | sort | uniq > "${PREFIX}/community_genomes.list"
+  }' "${REF_GENOMES_LIST}" "${LINE}" | sort | uniq > "${PREFIX}/"community_genomes.tbl
 
 done
 
+```
 
+Now we will use the community_genome.tbl to get all the BGC sequences that should be present in each metagenome, and map back the metagenome unmerged sequences on these.
+
+```
 # map reads
 
-echo "${PROFILES}" | head -1 | \
+echo "${PROFILES}" | \
 while read P; do
 
   PREFIX=ref_genomes_coverage/$( basename "${P}" .mprf );
@@ -453,12 +465,10 @@ while read P; do
   # concat all community ref BGCs
   cat "${PREFIX}"/community_genomes.list | \
   while read G; do
-    cat ref_genomes_annot/"${G/.fna/}"/all_bgc.fasta >> \
-        "${PREFIX}"/tmp.fasta
+    cat ref_genomes_annot/"${G/.fna/}"/*cluster*.fasta | \
+    awk '$1 ~ />/ {sub(">","",$0); n++; print ">"n"-"$0; next}; { print $0 }' \
+    >> "${PREFIX}"/all_bgc_ref.fasta
   done
-
-  awk ' $1 ~ />/ { sub(">","",$0); n++; print ">"n"-"$0; next }; { print $0 }' \
-  "${PREFIX}"/tmp.fasta > "${PREFIX}"/all_bgc_ref.fasta
 
   # index
   "${bwa}" index "${PREFIX}"/all_bgc_ref.fasta
@@ -495,11 +505,10 @@ while read P; do
 done
 
 ```
-Lastly, we compute the coverage with "${genomecoveragebed}" tool and the following awk script.
+Now we can compute the coverage with genomecoveragebed tool and the following awk script.
 
 ```
-
-echo "${PROFILES}" | head -1 | \
+echo "${PROFILES}" | \
 while read P; do
 
   PREFIX=ref_genomes_coverage/$( basename "${P}" .mprf );
@@ -523,5 +532,11 @@ while read P; do
   }' "${PREFIX}/${SAMPLE}"-coverage.hist > "${PREFIX}/${SAMPLE}"-coverage.table
 
 done
+
+```
+Lastly, we concat all the *coverage.tables
+
+```
+cat ...
 
 ```
