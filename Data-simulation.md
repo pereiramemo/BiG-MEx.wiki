@@ -80,7 +80,7 @@ picard="/bioinf/software/picard/picard-1.133/picard.jar"
 To create a synthetic metagenome, it is first necessary to construct a database of reference genomes from which to sample.
 To do this, we will download all complete genomes of OM-RGC from the [GenBank database](https://www.ncbi.nlm.nih.gov/genbank/), following an approach similar to [link](https://www.ncbi.nlm.nih.gov/genome/doc/ftpfaq/#allcomplete).
 
-[Here] (files/OM_reference_genomes_proka.csv) we have the OM-RGC taxonomy table and [here](ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/assembly_summary.txt) the assembly_summary.txt table from [NCBI](https://www.ncbi.nlm.nih.gov/). We will download these and store them in the tables folder. 
+[Here] (files/OM_reference_genomes_proka.csv) we have the OM-RGC taxonomy table and [here](ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/assembly_summary.txt) the assembly_summary.txt table from [NCBI](https://www.ncbi.nlm.nih.gov/). We will download these and store them in the tables folder.
 
 ```
 wget --directory-prefix=tables \
