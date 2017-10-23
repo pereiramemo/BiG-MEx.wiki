@@ -12,29 +12,31 @@ Table of contents
 
 
 ## 1. Introduction
-In this workflow we will generate the BGC class and domain abundance tables which can be later used to create the BGC class relative counts (RCs) models with
-[bgcpred](https://github.com/pereiramemo/bgcpred). Here we will simulate a series of metagenomes based on the Ocean Microbial Reference Gene Catalogue (OM-RGC) (Sunagawa et al., 2015) complete genomes sequences.
-And subsequently, compute the number of domain sequences in the metagenome samples and annotate and compute the coverage of the BGC classes in the complete genomes sequences. By using the OM-RGC complete genomes,
-we aim to construct BGC class RCs models sepecifically desgined for mining marine metagenomic samples. However, you can simulate metagenomes from any type of environment by selecting the species commonly found in this
-environment.
+In this workflow, we will generate the BGC class and domain abundance tables which can be later used to create the BGC class relative counts (RCs) models with
+[bgcpred](https://github.com/pereiramemo/bgcpred). For this, we will simulate a series of metagenomes based on the Ocean Microbial Reference Gene Catalogue (OM-RGC) (Sunagawa et al., 2015) complete genomes sequences.
+Subsequently, we will compute the number of domain sequences in the simulated metagenome and annotate and compute the coverage of the BGC classes in the complete genomes sequences.
+
+By using the OM-RGC complete genomes, we aim to construct BGC class RCs models specifically designed for mining marine metagenomic samples.
+However, you can simulate metagenomes from any type of environment by selecting species found in the taxonomic profile of your target environment (e.g. OTU table from previous studies).
 
 ## 2. Requirements
-These tools will be used:
+We will use the following tools:
 
 [SAMtools](http://samtools.sourceforge.net/)
 [BBMap](https://sourceforge.net/projects/bbmap/)
-[PEAR](https://sco.h-its.org/exelixis/web/software/pear/)
+[VSEARCH](https://github.com/torognes/vsearch)
 [EMBOSS](http://emboss.sourceforge.net/)
 [MetaSim](https://ab.inf.uni-tuebingen.de/software/metasim)
 [antiSMASH](http://docs.antismash.secondarymetabolites.org/)
 [UProC](http://uproc.gobics.de/)
 [FragGeneScan](https://sourceforge.net/projects/fraggenescan/)
 [Bedtools](http://bedtools.readthedocs.io/en/latest/)
-
+[ufBGCtoolbox](https://github.com/pereiramemo/ufBGCtoolbox)
 
 ## 3. Prepare environment
 
-We will create five folders where we will store the data preprocessing intermediate steps and final results.
+Let\'s, first of all, create the folders where we will store the data and results.
+
 ```
 # make folders
 mkdir -p data_simulation/tables
@@ -45,6 +47,12 @@ mkdir data_simulation/ref_genomes
 mkdir data_simulation/ref_genomes_annot
 mkdir data_simulation/ref_genomes_coverage
 
+```
+
+And then define the variables to store the path to the programs we will use.
+Notice that you will have to substitute \"path_to\" with the actual path.
+
+```
 # define tools variables
 NSLOTS="40"
 run_antismash="/home/epereira/bin/run_antismash"
@@ -68,16 +76,11 @@ picard="/bioinf/software/picard/picard-1.133/picard.jar"
 ```
 
 ## 3. Downloading-complete-genomes
-We will follow an approach similar to
-[link](https://www.ncbi.nlm.nih.gov/genome/doc/ftpfaq/#allcomplete)
 
+To create a synthetic metagenome, it is first necessary to construct a database of reference genomes from which to sample.
+To do this, we will download all complete genomes of OM-RGC from the [GenBank database](https://www.ncbi.nlm.nih.gov/genbank/), following an approach similar to [link](https://www.ncbi.nlm.nih.gov/genome/doc/ftpfaq/#allcomplete).
 
-To create a synthetic metagenome, it is first necessary to construct a database of reference genomes from which to sample and define a community abundance profile.
-To construct the reference database, we downloaded all complete genomes of the Ocean Microbial Reference Gene Catalogue (OM-RGC) (Sunagawa et al., 2015) from the GenBank database
-(Clark, et al., 2016).
-
-First we download the [OM-RGC taxonomy table](files/OM_reference_genomes_proka.csv) and the [assembly_summary.txt](ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/assembly_summary.txt)
-table from NCBI and store these in the tables folder.
+[Here] (files/OM_reference_genomes_proka.csv) we have the OM-RGC taxonomy table and [here](ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/assembly_summary.txt) the assembly_summary.txt table from [NCBI](https://www.ncbi.nlm.nih.gov/). We will download these and store them in the tables folder. 
 
 ```
 wget --directory-prefix=tables \
