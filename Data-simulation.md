@@ -47,7 +47,7 @@ mkdir data_simulation/ref_genomes_annot
 mkdir data_simulation/ref_genomes_coverage
 
 # define tools variables
-NSLOTS="8"
+NSLOTS="40"
 run_antismash="/home/epereira/bin/run_antismash"
 r_interpreter="/bioinf/home/epereira/bin/R-3.4.1/bin/R"
 metasim="/bioinf/home/epereira/bin/MetaSim"
@@ -61,10 +61,11 @@ bgc_dom_annot.bash"
 bwa="/bioinf/software/bwa/bwa-0.7.12/bwa"
 genomecoveragebed="/bioinf/software/bedtools/bedtools-2.23.0/\
 bin/genomeCoverageBed"
+bamToBed="/bioinf/software/bedtools/bedtools-2.23.0/bin/bamToBed"
+bedtools="/bioinf/software/bedtools/bedtools-2.23.0/bin/bedtools"
 samtools_version="1.5"
 samtools="/bioinf/home/epereira/bin/samtools-1.5/samtools"
 picard="/bioinf/software/picard/picard-1.133/picard.jar"
-
 ```
 
 
@@ -298,10 +299,10 @@ while read P; do
       "${PREFIX}_not_merged_R2.fasta" > "${PREFIX}_workable.fasta"
 
   # clean
-#  rm "${PREFIX}.fq" \
-#     "${PREFIX}_merged.fasta" \
-#     "${PREFIX}_not_merged_R1.fasta" \
-#     "${PREFIX}_not_merged_R2.fasta" 
+  rm "${PREFIX}.fq" \
+     "${PREFIX}_merged.fasta" \
+     "${PREFIX}_not_merged_R1.fasta" \
+     "${PREFIX}_not_merged_R2.fasta"
 
 done
 
@@ -446,43 +447,41 @@ while read P; do
 
   PREFIX=ref_genomes_coverage/$( basename "${P}" .mprf );
   SAMPLE=$( basename "${P}" .mprf );
-  R1=metagenomes/"${SAMPLE}_R1.fq"
-  R2=metagenomes/"${SAMPLE}_R2.fq"
+  R1=metagenomes/"${SAMPLE}"_R1.fq
+  R2=metagenomes/"${SAMPLE}"_R2.fq
 
   # concat all community ref BGCs
   cat "${PREFIX}"/community_genomes.list | \
   while read G; do
     cat ref_genomes_annot/"${G/.fna/}"/all_bgc.fasta >> \
-        "${PREFIX}/tmp.fasta"
+        "${PREFIX}"/tmp.fasta
   done
 
   awk ' $1 ~ />/ { sub(">","",$0); n++; print ">"n"-"$0; next }; { print $0 }' \
-  "${PREFIX}/tmp.fasta" > "${PREFIX}/all_bgc_ref.fasta"
+  "${PREFIX}"/tmp.fasta > "${PREFIX}"/all_bgc_ref.fasta
 
   # index
-  "${bwa}" index "${PREFIX}/all_bgc_ref.fasta"
+  "${bwa}" index "${PREFIX}"/all_bgc_ref.fasta
 
    # map
   "${bwa}" mem \
   -M \
   -t "${NSLOTS}" \
-  "${PREFIX}/all_bgc_ref.fasta" "${R1}" "${R2}" > \
-  "${PREFIX}/${SAMPLE}.sam"
-
-done
+  "${PREFIX}"/all_bgc_ref.fasta "${R1}" "${R2}" > \
+  "${PREFIX}/${SAMPLE}".sam
 
 
   # convert to bam
-  "${samtools}" view -@ "${NSLOTS}" -q 20 -F 4 -b \
-  "${PREFIX}/${SAMPLE}".sam > "${PREFIX}/${SAMPLE}.bam"
+  "${samtools}" view -@ "${NSLOTS}" -q 10 -F 4 -b \
+  "${PREFIX}/${SAMPLE}".sam > "${PREFIX}/${SAMPLE}".bam
 
   # sort 
   "${samtools}" sort  -@ "${NSLOTS}" \
-  "${PREFIX}/${SAMPLE}.bam" > "${PREFIX}/${SAMPLE}.sorted.bam"
+  "${PREFIX}/${SAMPLE}".bam > "${PREFIX}/${SAMPLE}".sorted.bam
 
   # clean
-    rm "${PREFIX}/${SAMPLE}.sam"
-    rm "${PREFIX}/tmp.fasta"
+  rm "${PREFIX}/${SAMPLE}".sam
+  rm "${PREFIX}"/tmp.fasta
 
   # remove duplicates
   java -jar "${picard}" MarkDuplicates \
@@ -495,48 +494,34 @@ done
 
 done
 
-################
-compute coverage
-################
+```
+Lastly, we compute the coverage with "${genomecoveragebed}" tool and the following awk script.
 
-"${genomecoveragebed}" -d \
--ibam "${SAM_FILE_NAME}".sorted.markdup.bam \
--g  "${FGS_ORFS}"_subseqs.ffn > "${SAM_FILE_NAME}"-coverage.list
+```
 
-awk  '{ if ( Gp==$1 ) {
-      Gp=$1;
-      tot = $3 + tot;
-      n = n + 1;
+echo "${PROFILES}" | head -1 | \
+while read P; do
 
-      if ($3!=0) {
-        C = C + 1
-        }
+  PREFIX=ref_genomes_coverage/$( basename "${P}" .mprf );
+  SAMPLE=$( basename "${P}" .mprf );
 
-      } else {
+  "${genomecoveragebed}" -ibam "${PREFIX}/${SAMPLE}".sorted.markdup.bam > \
+  "${PREFIX}/${SAMPLE}"-coverage.hist
 
-      if (NR >=2 ) {
-        mean= tot/n ;
-        breadth=C/n;
-        print Gp, mean, breadth, n ,C;
-        tot="";
-        mean="";
-        breadth="";
-        n="";
-        C="";
-        Gp=$1;
-        }
+  awk 'BEGIN { FS="\t"; OFS="\t" } {
+    if ( $1 != BGC  && NR > 1) {
+      print BGC,COV
+      COV=0
+    }
+    BGC=$1
+    DEPTH=$2
+    FRAC=$5
+    COV=DEPTH*FRAC + COV
 
-        if (NR == 1 ) {
-          Gp=$1;
-          tot = $3 + tot;
-          n = n + 1;
-          if ($3!=0) { C = C + 1 }
-        }
-      }
-    } END {
-           mean= tot/n ;
-           breadth=C/n;
-           print Gp, mean, breadth, n ,C
-           };' \
-"${SAM_FILE_NAME}"-coverage.list > "${SAM_FILE_NAME}"-coverage.table
+  } END {
+    print BGC,COV
+  }' "${PREFIX}/${SAMPLE}"-coverage.hist > "${PREFIX}/${SAMPLE}"-coverage.table
 
+done
+
+```
