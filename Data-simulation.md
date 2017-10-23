@@ -548,7 +548,6 @@ Finally we will convert the metagenomes_dom_annot.tsv and the ef_genomes_class_c
 
 ```
 
-
 "${r_interpreter}" --vanilla --slave <<RSCRIPT
 library("dplyr")
 library("tidyr")
@@ -567,8 +566,11 @@ write.table(x = DOM_TABLE_WIDE, file ="metagenomes_annot/metagenomes_dom_annot_w
 
 RSCRIPT
 
+```
 
-                  
+We are finished!!! Now you can import your metagenomes_dom_annot_wide.tsv and ref_genomes_class_cov_wide.tsv table to [R](https://www.r-project.org/) in create your own models with [bgcpred](https://github.com/pereiramemo/bgcpred) as we show it
+[here](https://rawgit.com/pereiramemo/ufBGCtoolbox/master/machine_leaRning/bgcpred_workflow.html) :)
+
 
 
 
