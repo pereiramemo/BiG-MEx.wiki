@@ -598,7 +598,7 @@ RSCRIPT
 
 ```
 We are finished!!! Now you can import your metagenomes_dom_annot_wide.tsv and ref_genomes_class_cov_wide.tsv tables to [R](https://www.r-project.org/) and create your own models with [bgcpred](https://github.com/pereiramemo/bgcpred) as we show it
-[here](https://rawgit.com/pereiramemo/ufBGCtoolbox/master/machine_leaRning/bgcpred_workflow.html) Enejoy :)
+[here](https://rawgit.com/pereiramemo/ufBGCtoolbox/master/machine_leaRning/bgcpred_workflow.html). Enjoy :)
 
 
 
