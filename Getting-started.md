@@ -76,13 +76,13 @@ head OSD_data/out_dom_annot_osd2/counts.tbl
 ```
 First column is our sample, second column is the BGC class, third column the domain and the fourth column shows the counts:
 ```
-osd2	bacteriocin	DUF692	8
-osd2	bacteriocin	TIGR03798	1
-osd2	cf_fatty_acid	fabH	289
-osd2	cf_fatty_acid	ft1fas	1
-osd2	cf_fatty_acid	t2fas	718
-osd2	cf_saccharide	Glycos_transf_1	905
-osd2	cf_saccharide	Glycos_transf_2	1492
+osd2  bacteriocin DUF692  8
+osd2  bacteriocin TIGR03798 1
+osd2  cf_fatty_acid fabH  289
+osd2  cf_fatty_acid ft1fas  1
+osd2  cf_fatty_acid t2fas 718
+osd2  cf_saccharide Glycos_transf_1 905
+osd2  cf_saccharide Glycos_transf_2 1492
 ```
 
 ## 3. Assessing domain diversity in our samples
@@ -243,7 +243,7 @@ Diversity modelling PKS_AT
 
 
 
-## 4. run the BCG class model predictions: bgc_model_class	
+## 4. run the BCG class model predictions: bgc_model_class  
 
 Note: The predictions are based on the bgc domain annotation
 ```bash
