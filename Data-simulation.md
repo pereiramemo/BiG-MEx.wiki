@@ -61,7 +61,7 @@ samtools="/bioinf/home/epereira/bin/samtools-1.5/samtools"
 picard="/bioinf/software/picard/picard-1.133/picard.jar"
 ```
 
-## 3. Download complete genomes
+## 4. Download complete genomes
 
 To create a synthetic metagenome, it is first necessary to construct a database of reference genomes from which to sample. To do this, we will download all complete genomes of the OM-RGC from the [GenBank database](https://www.ncbi.nlm.nih.gov/genbank/), following an approach similar to [this](https://www.ncbi.nlm.nih.gov/genome/doc/ftpfaq/#allcomplete).
 
@@ -430,7 +430,7 @@ done
 
 ```
 
-## 8. BGC class coverage estimation
+## 9. BGC class coverage estimation
 
 Up to here, we have the annotated BGC class sequences in the complete genomes in fasta format. In this part, we will create a comminity_genomes.tbl table for each metagenome, where we have the names of the complete genome sequences that were selected when defining the community abundance profiles (.mprf files). Remember, this information is not in the .mprf files. These only have the chromosome and plasmid sequence headers specified (not the genome name). We will need this comminity_genomes.tbl table in the next step when we estimate the BGC class sequence coverage.
 
