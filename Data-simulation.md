@@ -136,12 +136,17 @@ wget \
 ```
 
 ## 5. Metagenome-simulation
-Before simulating the metagenomes, we have to define a community abundance profile for each metagenome. In this task, we will randomly select between 20 and 80 genomes from the reference database, and
-assign the genome abundances by sampling from a lognormal distribution with mean 1 and standard deviation of 0.5.
+Before simulating the metagenomes, we have to define a community abundance profile for each metagenome (.mprf files). In this task, we will randomly select between 20 and 80 genomes from the reference database, and assign the genome abundances by sampling from a lognormal distribution with mean 1 and standard deviation of 0.5. It should be noted, that the abundance profiles for  MetaSim must specify the abundance for each sequence present in a genome, whether its a chromosome or a plasmid. We will define the abundance of the chromosome and plasmid sequences as their corresponding genome abundance divided the number of sequences present in it.
+
+
 
 You can change the parameters used here if you consider other values would be more appropriate in your case.
 
 ```
+
+# we will create a table mapping the genomes names to the sequences headers
+# and use it in the R script to assign the abundance to each sequence
+
 REF_GENOMES_LIST="tables/ref_genome2headers.list"
 
 # uncompress
@@ -150,6 +155,8 @@ gunzip ref_genomes/*.gz
 egrep ">" ref_genomes/*.fna | \
 sed "s/^ref_genomes\/\(.*.fna\):>\(.*$\)/\1\t\2/" > "${REF_GENOMES_LIST}"
 
+
+# randomly define abundances
 "${r_interpreter}" --vanilla --slave <<RSCRIPT
 
 library("dplyr")
