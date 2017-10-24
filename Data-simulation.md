@@ -220,7 +220,7 @@ while read P; do
     --empirical \
     --empirical-cfg "${ERROR_MODEL}" \
     --empirical-clones "${INSERT_SIZE}" \
-    --reads 200000 \
+    --reads 2000000 \
     --threads "${NSLOTS}" \
     --empirical-pe-probability 1 \
     --output-dir metagenomes \
