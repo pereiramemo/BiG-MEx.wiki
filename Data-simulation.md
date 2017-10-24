@@ -229,7 +229,7 @@ while read P; do
 done
 
 ```
-Although [MetaSim](https://ab.inf.uni-tuebingen.de/software/metasim) is quite convenient, we will have to add the quality values "manually".
+Although [MetaSim](https://ab.inf.uni-tuebingen.de/software/metasim) is quite convenient, we will have to add the sequence quality scores "manually".
 ```
 # compute quality scores from error probabilities
 QUAL_SCORE=$( awk 'NR > 2 { Q = -10*(log($1)/log(10));
@@ -269,7 +269,7 @@ done
 
 ```
 
-Once we have the fastq files, we split them into R1 and R2 and merge these two.
+Once we have the fastq files, we split them into the R1 and R2 files and merge these two.
 
 ```
 
@@ -308,11 +308,12 @@ done
 
 ```
 
-We have the simulations!!! For each metagenome, we have the R1 and R2 fastq files, and the workable fasta file with the merged reads, and the reads that failed to merged (these should represent a very low percentage).
+We have the simulations!!! For each metagenome, we have the R1 and R2 fastq files, and the workable fasta file with the merged reads plus the reads that failed get merged (these should represent a very low percentage).
 
 ## 6. Domain-annotation
 
-Now we can estimate the domain abundance in each metagenome. In the following code, we will run fraggenescan to predict the Open Reading Frames (ORFs) and then run_bgc_dom_annt to annotate the domains.
+Now we can estimate the domain abundance in each metagenome. In the following code, we will run [FragGeneScan](https://sourceforge.net/projects/fraggenescan/) to predict the Open Reading Frames (ORFs) and then [run_bgc_dom_annt](https://github.com/pereiramemo/ufBGCtoolbox) to annotate the domains.
+
 
 ```
 echo "${PROFILES}" | \
@@ -341,7 +342,7 @@ while read P; do
 done
 
 ```
-Just concatenating the outputs and reformatting the abundace table.
+Just concatenating and reformatting the annotation outputs to have the standard sample x domain abundance matrix.
 
 ```
 cat metagenomes_annot/*/counts.tbl > metagenomes_annot/metagenomes_dom_annot.tsv
@@ -362,12 +363,11 @@ write.table(x = DOM_TABLE_WIDE, file ="metagenomes_annot/metagenomes_dom_annot_w
 RSCRIPT
 
 ```
-
-And the BGC domain abundance matrix is finished!!! :) (remember, these will be our predictive variables later when training the models)
+And the BGC domain abundance matrix is finished!!! :) (Remember, these will be our predictive variables later when training the models).
 
 ## 7. BGC-class-annotation
 
-From here on, we will work on the BGC abundance matrix. Given that we have the complete genome sequences that were used to simulate the metagenomes, we can annotate these genomes with [antiSMASH](http://docs.antismash.secondarymetabolites.org/), and then estimate the coverage of each BGC sequence. This should give us something close to the true number and abundance of BGC classes in each metagenome.
+From here on, we will work on the BGC abundance matrix. Given that we have the complete genome sequences that were used to simulate the metagenomes, we can annotate these with [antiSMASH](http://docs.antismash.secondarymetabolites.org/), and then estimate the coverage of each BGC sequence. This should give us something close to the true number and abundance of BGC classes in each metagenome.
 
 ```
 # we uncompress the genome data
@@ -389,9 +389,7 @@ while read FNA; do
 done
 
 ```
-
-We will remove all genomes for which there was no BGC found. This will help us to have cleaner code later in the workflow.
-
+We will remove all genomes for which there was no BGC found. This will help us to have a cleaner code later in the workflow.
 ```
 mkdir ref_genomes_annot/no_bgc_found
 
@@ -407,7 +405,7 @@ while read LINE; do
 done
 
 ```
-We will create an annotation table where we have the cluster id and the BGC class. We will use this table in the next step.
+We will create an annotation table where we have the cluster id mapped to the BGC class. We will use this table in the next step.
 
 ```
 ls -d ref_genomes_annot/*_genomic/ | \
@@ -424,7 +422,7 @@ done > ref_genomes_annot/cluster2bgc_class.tsv
 
 ```
 
-Here we will convert gbk to fasta, and edit the header. We will add the BGC class name in the header so that after we estimate the coverage, we can parse each BGC class easily. This is why we needed the annotation table cluster2bgc_class.tsv. Also, we will add a count number, just to keep the ids unique.
+Here we will convert gbk to fasta, and edit the header. We will add the BGC class name in the header and file name, so that after estimating the sequence coverage, we can parse each BGC class easily. This is why we needed the annotation table cluster2bgc_class.tsv. Also, we will add a count number, just to keep the ids unique.
 
 ```
 
@@ -447,15 +445,14 @@ done
 
 ## 8. BGC-class-coverage-estimation
 
-Up to here, we have the annotated BGC class sequences in the complete genomes in fasta format.
-In this step, we will create a comminity_genomes.tbl, where we have all the name of the complete genome sequences that were used to create the community. Remember that this information is not in the community abundance tables (.mprf files). These only have the chromosome and plasmid sequence headers specified (not the genome name). We will need this comminity_genomes.tbl in the next step when we estimate the BGC class sequence coverage.
+Up to here, we have the annotated BGC class sequences in the complete genomes in fasta format. In this part, we will create a comminity_genomes.tbl table for each metagenome, where we have the names of the complete genome sequences that were selected when defining the community abundance profiles (.mprf files). Remember, this information is not in the .mprf files. These only have the chromosome and plasmid sequence headers specified (not the genome name). We will need this comminity_genomes.tbl table in the next step when we estimate the BGC class sequence coverage.
 
 ```
 
 REF_GENOMES_LIST="tables/ref_genome2headers.list"
 PROFILES=$(ls abundance_tables/*.mprf )
 
-# create community genomes list
+# create community genomes table
 
 echo "${PROFILES}" | \
 while read LINE; do
@@ -476,7 +473,7 @@ while read LINE; do
 done
 
 ```
-Now we will map the simulated metagenome pair read sequences on the BGC sequences annotated in the genomes that make-up the simulated community. We will use the community_genomes.tbl to gather all the BGC sequences that should be present in each metagenome.
+Now we will map the simulated metagenome pair read sequences on the BGC sequences. We will use the community_genomes.tbl table to gather all the BGC sequences that should be present in each metagenome.
 
 ```
 echo "${PROFILES}" | \
@@ -505,7 +502,6 @@ while read P; do
   "${PREFIX}"/all_bgc_ref.fasta "${R1}" "${R2}" > \
   "${PREFIX}/${SAMPLE}".sam
 
-
   # convert to bam
   "${samtools}" view -@ "${NSLOTS}" -q 10 -F 4 -b \
   "${PREFIX}/${SAMPLE}".sam > "${PREFIX}/${SAMPLE}".bam
@@ -513,10 +509,6 @@ while read P; do
   # sort 
   "${samtools}" sort  -@ "${NSLOTS}" \
   "${PREFIX}/${SAMPLE}".bam > "${PREFIX}/${SAMPLE}".sorted.bam
-
-  # clean
-  rm "${PREFIX}/${SAMPLE}".sam
-  rm "${PREFIX}"/tmp.fasta
 
   # remove duplicates
   java -jar "${picard}" MarkDuplicates \
@@ -527,10 +519,16 @@ while read P; do
         ASSUME_SORTED=TRUE \
         MAX_FILE_HANDLES_FOR_READ_ENDS_MAP=900
 
+  # clean
+  rm "${PREFIX}/${SAMPLE}".sam \
+     "${PREFIX}/${SAMPLE}".bam \
+     "${PREFIX}/${SAMPLE}".sorted.bam
+
+
 done
 
 ```
-Now we can compute the coverage of the BGC classes with the genomecoveragebed tool and the following awk script.
+Now we can compute the coverage of the BGC classes with the [genomecoveragebed](http://bedtools.readthedocs.io/en/latest/) tool and the following awk script.
 
 ```
 echo "${PROFILES}" | head -10 | \
