@@ -95,7 +95,7 @@ ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/assembly_summary.txt
 
 ```
 
-In the following code, we will parse the assembly_summary.txt table to extract the URLs of the OMRGC complete genomes using awk and egrep. Then we download the genomes with wget.
+In the following code, we will parse the assembly_summary.txt table to extract the URLs of the OMRGC complete genomes using awk and egrep. Then we use wget once again to download the sequence data.
 
 ```
 
