@@ -12,17 +12,14 @@ Table of contents
 
 
 ## 1. Introduction
-In this workflow, we will generate the BGC class and domain abundance tables which are needed to create the BGC class relative counts (RCs) models with
-[bgcpred](https://github.com/pereiramemo/bgcpred). For this, we will simulate a series of metagenomes based on the Ocean Microbial Reference Gene Catalogue (OM-RGC) (Sunagawa et al., 2015) complete genomes sequences. Subsequently, we will compute the number of domain sequences in the simulated metagenome and annotate and compute the coverage of the BGC classes in the complete genomes sequences (see Figure 1).
+In this workflow, we will generate the BGC domain and class abundance tables, which are needed to create the BGC class relative counts (RCs) models with [bgcpred](https://github.com/pereiramemo/bgcpred). For this, we will simulate a series of metagenomes based on the Ocean Microbial Reference Gene Catalogue (OM-RGC) (Sunagawa et al., 2015) complete genome sequences. Subsequently, we will compute the number of domain sequences in the simulated metagenomes, and annotate and compute the coverage of the BGC classes in the complete genome sequences (see Figure 1).
 
 
 [[https://raw.githubusercontent.com/wiki/pereiramemo/ufBGCtoolbox/files/simulation_workflow.png|alt=octocat]]
 
-Figure 1. Workflow to create the BGC domain and class abundance matrix based on simulated data.
+Figure 1. Workflow to create the BGC domain and class abundance matrices based on simulated data.
 
-
-By using the OM-RGC complete genomes, we aim to construct BGC class RCs models specifically designed for mining marine metagenomic samples.
-However, you can simulate metagenomes from any type of environment by selecting species found in the taxonomic profile of your target environment (e.g. OTU table from previous studies).
+By using the OM-RGC complete genomes, we aim to construct BGC class RCs models specifically designed for mining marine metagenomic samples. However, you can simulate metagenomes from any type of environment by selecting the appropriate taxonomic profile (e.g. based on OTU tables from previous studies).
 
 ## 2. Requirements
 We will use the following tools:
@@ -41,7 +38,6 @@ We will use the following tools:
 ## 3. Prepare environment
 
 Let\'s, first of all, create the folders where we will store the data and results.
-
 ```
 # make folders
 mkdir -p data_simulation/tables
@@ -53,9 +49,7 @@ mkdir data_simulation/ref_genomes_annot
 mkdir data_simulation/ref_genomes_coverage
 
 ```
-
-And then define the variables to store the path to the programs we will use.
-Notice that you will have to substitute \"path_to\" with the actual path.
+And then define the variables with path to the programs we will use. Notice that you will have to substitute \"path_to\" with your actual path.
 
 ```
 # define tools variables
@@ -82,8 +76,7 @@ picard="/bioinf/software/picard/picard-1.133/picard.jar"
 
 ## 3. Downloading-complete-genomes
 
-To create a synthetic metagenome, it is first necessary to construct a database of reference genomes from which to sample.
-To do this, we will download all complete genomes of OM-RGC from the [GenBank database](https://www.ncbi.nlm.nih.gov/genbank/), following an approach similar to [link](https://www.ncbi.nlm.nih.gov/genome/doc/ftpfaq/#allcomplete).
+To create a synthetic metagenome, it is first necessary to construct a database of reference genomes from which to sample. To do this, we will download all complete genomes of the OM-RGC from the [GenBank database](https://www.ncbi.nlm.nih.gov/genbank/), following an approach similar to [this](https://www.ncbi.nlm.nih.gov/genome/doc/ftpfaq/#allcomplete).
 
 [Here](files/OM_reference_genomes_proka.csv) we have the OM-RGC taxonomy table and [here](ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/assembly_summary.txt) the assembly_summary.txt table from [NCBI](https://www.ncbi.nlm.nih.gov/). We will download these with wget and store them in the tables folder.
 
@@ -94,8 +87,7 @@ wget --directory-prefix=tables \
 ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/assembly_summary.txt
 
 ```
-
-In the following code, we will parse the assembly_summary.txt table to extract the URLs of the OMRGC complete genomes using awk and egrep. Then, we will use wget once again to download the sequence data.
+In the following code, we will parse the assembly_summary.txt table to extract the URLs of the OM-RGC complete genomes using awk and egrep. Then, we will use wget once again to download the sequence data.
 
 ```
 
@@ -136,15 +128,14 @@ wget \
 ```
 
 ## 5. Metagenome-simulation
-Before simulating the metagenomes, we have to define a community abundance profile for each metagenome (.mprf files). In this task, we will randomly select between 20 and 80 genomes from the reference database, and assign the genome abundances by sampling from a lognormal distribution with mean 1 and standard deviation of 0.5. It should be noted, that the abundance profiles for  MetaSim must specify the abundance for each sequence present in a genome, whether its a chromosome or a plasmid. We will define the abundance of the chromosome and plasmid sequences as their corresponding genome abundance divided the number of sequences present in it.
 
+Before simulating the metagenomes, we have to define a community abundance profile for each metagenome (.mprf files). In this task, we will randomly select between 20 and 80 genomes from the reference database, and assign the genome abundances by sampling from a lognormal distribution with mean 1 and standard deviation of 0.5. It should be noted, that the abundance profiles for MetaSim must specify the abundance of the sequences present in the genomes (i.e. chromosomes and plasmids). For this, we will equally divide a genome abundance into their constituent sequences.
 
-
-You can change the parameters used here if you consider other values would be more appropriate in your case.
+You can change the parameters used here, if you consider other values would be more appropriate in your case.
 
 ```
 
-# we will create a table mapping the genomes names to the sequences headers
+# we will create a table mapping the genome names to the sequence headers
 # and use it in the R script to assign the abundance to each sequence
 
 REF_GENOMES_LIST="tables/ref_genome2headers.list"
@@ -201,17 +192,16 @@ RSCRIPT
 sed -i "s/\"name\"/name/"  abundance_tables/*.mprf
 
 ```
-Once we have the reference database of complete genomes and the community abundance profiles, we can start the simulations.
-Each metagenome will be composed of two million mate pair reads of 101bp, with a substitution rate increasing constantly throughout the reads from 1x10-4 to 9.9x10-2.
-With this parameters, we aim to simulate the short read sequences generated by Illumina HiSeq 2000.
 
-We will use [MetaSim](https://ab.inf.uni-tuebingen.de/software/metasim) to simulate the metagenomes. Although, there are other tools that could be used for this (i.e. [GemSim](https://sourceforge.net/projects/gemsim/),  [BEAR](https://github.com/sej917/BEAR) and [NeSSM](cbb.sjtu.edu.cn/~ccwei/pub/software/NeSSM.php)) we found that MetaSim was the most reliable, faster, easy to use and easy to install.
-
-[Here](files/error_model.mconf) you can downlaod the error_model.mcon and [here](files/insert_size.txt) insert_size.txt tables needed for the simulation.
+Once we have the reference database of complete genomes and the community abundance profiles, we can start the simulations. Each metagenome will be composed of two million mate pair reads of 101bp, with a substitution rate increasing constantly throughout the reads from 1x10-4 to 9.9x10-2. With these parameters, we aim to simulate the short read sequences generated by Illumina HiSeq 2000.
 
 
-Again, you can change the parameters if you consider other values would be more appropriate.
+We will use [MetaSim](https://ab.inf.uni-tuebingen.de/software/metasim) to simulate the metagenomes. Although, there are other tools that could be used for this (i.e. [GemSim](https://sourceforge.net/projects/gemsim/), [BEAR](https://github.com/sej917/BEAR) and [NeSSM](cbb.sjtu.edu.cn/~ccwei/pub/software/NeSSM.php)) we found MetaSim was the most reliable, faster, easy to use and easy to install.
 
+[Here](files/error_model.mconf) you can download the error_model.mcon and [here](files/insert_size.txt) insert_size.txt tables needed for the simulation.
+
+
+Again, feel free to change the parameters if you consider other values would be more appropriate.
 
 ```
 
