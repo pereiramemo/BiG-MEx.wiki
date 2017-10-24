@@ -1,4 +1,4 @@
-# Getting started: Looking for BGCs on the OSD2014
+# Getting started
 ## 0. Installing the toolbox
 In case you haven't installed the toolbox yet, in GNU/Linux you can clone the repository in your place of choice, here we will suppose you are on the folder _Projects_ you already created on the first day. First we will create a folder where we will run the tutorial:
 ```bash
@@ -20,9 +20,13 @@ First, we are going to download the [workable](https://github.com/MicroB3-IS/osd
 ```bash
 URL="https://owncloud.mpi-bremen.de/index.php/s/RDB4Jo0PAayg3qx/download?path=\
 %2F2014%2Fdatasets%2Fworkable%2Fmetagenomes%2F"
-BIN="$(greadlink -m .)"
-OUTPUT_DIR="$(greadlink -m tutorial/OSD_data/)"
+
+BIN="$(greadlink -m ~/Projects/ufbgc_yourgroup/ufBGCtoolbox)"
+
+OUTPUT_DIR="$(greadlink -m ~/Projects/ufbgc_yourgroup/ufBGCtoolbox/tutorial/OSD_data/)"
+
 mkdir -p "${OUTPUT_DIR}"
+
 SAMPLES=$(seq -s" " 2 4)
 
 for i in $( echo "${SAMPLES}" ); do  
@@ -43,14 +47,12 @@ Once we have the data, we concatenate the unmerged (SE) and the merged (ME) sequ
 
 ```bash
 for i in $( echo "${SAMPLES}" ); do
-
   cat "${OUTPUT_DIR}/OSD${i}_ME_shotgun_workable_merged.fastq.gz" \
   "${OUTPUT_DIR}/OSD${i}_SE_shotgun_workable_merged.fastq.gz" > \
   "${OUTPUT_DIR}/OSD${i}_ME_n_SE_shotgun_workable_merged.fastq.gz"
 
   rm "${OUTPUT_DIR}/OSD${i}_ME_shotgun_workable_merged.fastq.gz" \
   "${OUTPUT_DIR}/OSD${i}_SE_shotgun_workable_merged.fastq.gz"
-
 done
 ```
 
@@ -70,7 +72,7 @@ for i in $( echo "${SAMPLES}" ); do
 ```
 After running the domain annotation you will have the results in **tutorial/OSD_data/out_dom_annot_osd2*, **tutorial/OSD_data/out_dom_annot_osd3** and **tutorial/OSD_data/out_dom_annot_osd4**. Inside of each folder we will find the files **se_bgc_dom.gz**, **counts.tbl** and **class2domains2abund.tbl** that contains the domain annotations of the reads and the counts and their associated BGC classes. Let's have a look at the contents of the **class2domains2abund.tbl** file with _head_:
 ```bash
-head tutorial/OSD_data/out_dom_annot_osd2/counts.tbl
+head OSD_data/out_dom_annot_osd2/counts.tbl
 ```
 First column is our sample, second column is the BGC class, third column the domain and the fourth column shows the counts:
 ```
@@ -110,7 +112,7 @@ We will add the sample name to the  **se_bgc_dom.gz** (Uproc output) file from e
 
 ```bash
 for i in $( echo "${SAMPLES}" ); do
-  sudo mv "${OUTPUT_DIR}/out_dom_annot_osd${i}"/se_bgc_dom.gz \
+  mv "${OUTPUT_DIR}/out_dom_annot_osd${i}"/se_bgc_dom.gz \
   "${OUTPUT_DIR}/se_bgc_dom_osd${i}".gz
 done
 ```
@@ -154,7 +156,7 @@ The workflow generates many files as output. The outputs are found under **tutor
 
 Let's explore some of the files... you can copy your files in the VM to your local machine with `scp` or `rsync`. To make your life easier here there is the output of some of them... Let's have a look to the estimated diversities file with:
 ```bash
-cat tutorial/OSD_data/out_dom_div_osd2/PKS_KS_summary_model_div_est.tsv
+cat OSD_data/out_dom_div_osd2/PKS_KS_summary_model_div_est.tsv
 ```
 | |value|
 |:---:|:----:|
@@ -178,10 +180,8 @@ We can explore our log files to gather extra information (we need to implement a
 ```bash 
 grep 'Not enough' bgc_dom_div_sample_osd*.log
 ```
-```
-bgc_dom_div_sample_osd4.log:Not enough PKS_KS sequences found: 1
-```
 we will learn that there are not enough PKS_KS sequences to perform the analysis.  
+> bgc_dom_div_sample_osd4.log:Not enough PKS_KS sequences found: 1
 
 Now the results are split by sample, this can be useful to answer certain questions, but being able the combine multiple samples will help us to get a better understanding of what's going on in our set of metagenomes. We can use the generated output by the __sample__ mode and merge our results with the wrapper of **bgc_dom_div** in **merge** mode as follows. First for the PKS_KS domain:
 
@@ -214,8 +214,21 @@ sudo "${BIN}/run_bgc_dom_div.bash" merge \
 --verbose t 2>&1 | tee bgc_dom_div_merge_PKS_AT.log
 ```
 
+Let's have a look to the generated new files by the **merge** module for the PKS_AT domain. Now the estimated diversities file contains:
+```bash
+cat OSD_DATA/out_dom_merged_div_osd_PKS_KS/PKS_KS_summary_div_est.tsv
+```
+| |value|
+|:---:|:----:|
+|diversity|1.908|
+|mean|1.51|
+|sd|0.459|
 
-If we explore the generated new figures for 
+|sample_id|mean|sd|
+|:=======:|:=======:|:=:|
+|out_dom_div_osd2|2.0477940473022|0.585468577794853|
+|out_dom_div_osd3|1.18783775067123|0.38183943588709|
+
 
 Placed PKS_AT sequences
 ![tree PKS_AT](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_placements_osd.png)
