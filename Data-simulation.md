@@ -16,7 +16,7 @@ In this workflow, we will generate the BGC class and domain abundance tables whi
 [bgcpred](https://github.com/pereiramemo/bgcpred). For this, we will simulate a series of metagenomes based on the Ocean Microbial Reference Gene Catalogue (OM-RGC) (Sunagawa et al., 2015) complete genomes sequences. Subsequently, we will compute the number of domain sequences in the simulated metagenome and annotate and compute the coverage of the BGC classes in the complete genomes sequences (see Figure 1).
 
 
-[[/files/simulation_workflow.pdf|alt=octocat]]
+[[/files/simulation_workflow.png|alt=octocat]]
 
 Figure 1. Workflow to create the BGC domain and class abundance matrix based on simulated data.
 
