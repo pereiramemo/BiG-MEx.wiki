@@ -12,9 +12,13 @@ Table of contents
 
 
 ## 1. Introduction
-In this workflow, we will generate the BGC class and domain abundance tables which can be later used to create the BGC class relative counts (RCs) models with
-[bgcpred](https://github.com/pereiramemo/bgcpred). For this, we will simulate a series of metagenomes based on the Ocean Microbial Reference Gene Catalogue (OM-RGC) (Sunagawa et al., 2015) complete genomes sequences.
-Subsequently, we will compute the number of domain sequences in the simulated metagenome and annotate and compute the coverage of the BGC classes in the complete genomes sequences.
+In this workflow, we will generate the BGC class and domain abundance tables which are needed to create the BGC class relative counts (RCs) models with
+[bgcpred](https://github.com/pereiramemo/bgcpred). For this, we will simulate a series of metagenomes based on the Ocean Microbial Reference Gene Catalogue (OM-RGC) (Sunagawa et al., 2015) complete genomes sequences. Subsequently, we will compute the number of domain sequences in the simulated metagenome and annotate and compute the coverage of the BGC classes in the complete genomes sequences (see Figure 1).
+
+
+[workflow](files/simulation_workflow.png)
+Figure 1. Workflow to create the BGC domain and class abundance matrix based on simulated data.
+
 
 By using the OM-RGC complete genomes, we aim to construct BGC class RCs models specifically designed for mining marine metagenomic samples.
 However, you can simulate metagenomes from any type of environment by selecting species found in the taxonomic profile of your target environment (e.g. OTU table from previous studies).
