@@ -70,7 +70,7 @@ for i in $( echo "${SAMPLES}" ); do
   --sample "osd${i}"
   done
 ```
-After running the domain annotation you will have the results in **tutorial/OSD_data/out_dom_annot_osd2*, **tutorial/OSD_data/out_dom_annot_osd3** and **tutorial/OSD_data/out_dom_annot_osd4**. Inside of each folder we will find the files **se_bgc_dom.gz**, **counts.tbl** and **class2domains2abund.tbl** that contains the domain annotations of the reads and the counts and their associated BGC classes. Let's have a look at the contents of the **class2domains2abund.tbl** file with _head_:
+After running the domain annotation you will have the results in **tutorial/OSD_data/out_dom_annot_osd2**, **tutorial/OSD_data/out_dom_annot_osd3** and **tutorial/OSD_data/out_dom_annot_osd4**. Inside of each folder we will find the files **se_bgc_dom.gz**, **counts.tbl** and **class2domains2abund.tbl** that contains the domain annotations of the reads and the counts and their associated BGC classes. Let's have a look at the contents of the **class2domains2abund.tbl** file with _head_:
 ```bash
 head OSD_data/out_dom_annot_osd2/counts.tbl
 ```
