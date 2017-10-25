@@ -354,7 +354,7 @@ And the BGC domain abundance matrix is finished!!! :) (Remember, these will be o
 
 ## 8. BGC class annotation
 
-From here on, we will work on the BGC abundance matrix. Given that we have the complete genome sequences that were used to simulate the metagenomes, we can annotate these with [antiSMASH](http://docs.antismash.secondarymetabolites.org/), and then estimate the coverage of each BGC sequence. This should give us something close to the true number and abundance of BGC classes in each metagenome.
+From here on, we will work on the BGC class abundance matrix. Given that we have the complete genome sequences that were used to simulate the metagenomes, we can annotate these with [antiSMASH](http://docs.antismash.secondarymetabolites.org/), and then estimate the coverage of each BGC sequence. This should give us something close to the true number and abundance of BGC classes in each metagenome.
 
 ```
 # we uncompress the genome data
