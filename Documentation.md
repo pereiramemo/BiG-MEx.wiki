@@ -203,6 +203,8 @@ out_class_models \
 ```
 
 #### Output
+The output folder `out_class_models` will contain:
+
 - **out_class_models/bgc_class_pred.pdf**: Prediction output. BGC class RCs barplot.  
 - **out_class_models/bgc_class_pred.tsv**: Prediction output. BGC class RCs table.  
 
