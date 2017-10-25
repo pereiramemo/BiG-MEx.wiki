@@ -72,7 +72,7 @@ for i in $( echo "${SAMPLES}" ); do
 ```
 After running the domain annotation you will have the results in **tutorial/OSD_data/out_dom_annot_osd2**, **tutorial/OSD_data/out_dom_annot_osd3** and **tutorial/OSD_data/out_dom_annot_osd4**. Inside of each folder we will find the files **se_bgc_dom.gz**, **counts.tbl** and **class2domains2abund.tbl** that contain the domain annotations of the reads and the counts and their associated BGC classes. Let's have a look at the contents of the **class2domains2abund.tbl** file with _head_:
 ```bash
-head OSD_data/out_dom_annot_osd2/counts.tbl
+head OSD_data/out_dom_annot_osd2/class2domains2abund.tbl
 ```
 First column is our sample, second column is the BGC class, third column the domain and the fourth column shows the counts:
 ```
@@ -87,19 +87,17 @@ osd2  cf_saccharide Glycos_transf_2 1492
 
 ## 3. Assessing domain diversity in our samples
 One interesting question to answer is to know which is the diversity of our domains of interest in our samples. Samples with a higher diversity might harbour interesting variants with slightly different properties of the BGC classes we are interested. The toolbox includes a module to compute the domain-specific diversity, based on the domain annotation. The analysis consists of the following steps: 
-1. Annotated reads are used to construct a targeted assembly of the domains using metaSPAdes 3.11 (Nurk et al., 2013) with default parameters
-2. Open Reading Frames (ORFs) are predicted on the resulting contigs with FragGeneScan 1.19 (Rho, Tang, & Ye, 2010)
-3. Domain sequences are identified within the ORF amino acid sequences with hmmsearch from HMMER v3 (Eddy, 2011)
+1. Annotated reads are used to construct a targeted assembly of the domains using metaSPAdes 3.11 (Nurk et al., 2013) with default parameters.
+2. Open Reading Frames (ORFs) are predicted on the resulting contigs with FragGeneScan 1.19 (Rho, Tang, & Ye, 2010).
+3. Domain sequences are identified within the ORF amino acid sequences with hmmsearch from HMMER v3 (Eddy, 2011).
 4. Domain nucleotide and amino acid sequences (hereafter DNS and DAAS, respectively) are extracted.
-5. DAAS are clustered using MMseqs2 (Hauser, Steinegger, & Söding, 2016) with an identity threshold of 0.7, the cascaded clustering option and the sensitivity parameter set to 7.5. We will refer to these clusters as operational domain units (ODUs)
+5. DAAS are clustered using MMseqs2 (Hauser, Steinegger, & Söding, 2016) with an identity threshold of 0.7, the cascaded clustering option and the sensitivity parameter set to 7.5. We will refer to these clusters as operational domain units (ODUs).
 6. Annotated unassembled reads are mapped on the DNS with BWA-MEM 0.7.12 (Li, 2013) and the sequence coverage is estimated. 
 7. Based on this information, the abundance of the ODUs is computed and used to calculate the Shannon diversity index.
 
 In addition to the diversity of the domains, we also would like to know how different are the domains identified in comparison to the reference domains present in the [MIBiG](https://mibig.secondarymetabolites.org/) database. To answer this question, the toolbox includes a workflow where the assembled domains are placed in reference trees based on 65 reference domains. The pipeline does:
 1. Phylogenetic placements are performed by aligning a target metagenomic assembled domain to its reference MSA with MAFFT (using --add option). 
-2. Subsequently, this extended MSA together with its corresponding reference tree, are used as the input to run pplacer (F. A. Matsen, Kodner, & Armbrust, 2010), which generates the phylogenetic placements. 
-3. Text output from the pplacer, extended tree in newick and jplace format (Matsen et al., 2012), and a table with statistics and information about the placement of each sequence (i.e. likelihood, posterior probability, expected distance between placement locations (EDPL), pendant length, and edge number). 
-4. Figure of the phylogenetic placement using the ggtree R package (G. Yu et al., 2017). 
+2. Subsequently, this extended MSA together with its corresponding reference tree, are used as the input to run pplacer (F. A. Matsen, Kodner, & Armbrust, 2010), which generates the phylogenetic placements.
 
 As a example for the tutorial we will explore the **acyltransferase** (PKS_AT) and the keto-synthase (PKS_KS) domains from the [**Polyketide synthase**](https://en.wikipedia.org/wiki/Polyketide_synthase) BGC class. From wikipedia (not the best source though):
 > Polyketide synthases are an important source of naturally occurring small molecules used for chemotherapy.[3] For example, many of the commonly used antibiotics, such as tetracycline and macrolides, are produced by polyketide synthases. Other industrially important polyketides are sirolimus (immunosuppressant), erythromycin (antibiotic), lovastatin (anticholesterol drug), and epothilone B (anticancer drug).
