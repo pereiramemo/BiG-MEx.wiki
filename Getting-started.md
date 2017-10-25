@@ -238,7 +238,7 @@ To compare the domain diversity between samples, we have the rarefaction plot `O
 We also have the modeled diversity plot `OSD_DATA/out_dom_merged_div_osd_PKS_AT/PKS_AT_model_div_est.pdf`  
 
 <p align="center">
-<b>Shannon diversity rarefaction <img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_model_div_est.png">
+<b>Shannon diversity model plot <img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_model_div_est.png">
 </p>
 
 
