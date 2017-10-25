@@ -232,7 +232,7 @@ out_dom_div_osd4|2.61976370188556|0.489710021233121
 To compare the domain diversity between samples, we have the rarefaction plot `OSD_DATA/out_dom_merged_div_osd_PKS_AT/PKS_AT_rare_div_est.pdf`  
 
 <p align="center">
-<b>Shannon diversity rarefaction <img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_rare_div_est.png">
+<b>Shannon diversity rarefaction plot <img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_rare_div_est.png">
 </p>
 
 We also have the modeled diversity plot `OSD_DATA/out_dom_merged_div_osd_PKS_AT/PKS_AT_model_div_est.pdf`  
@@ -282,4 +282,10 @@ You will find the predicted RC table an plots under `OSD_DATA/out_class_pred_osd
 <p align="center">
 <b>OSD4 <img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/bgc_class_pred_osd4.png">
 </p>
+
+
+
+## 5. Bibliography
+
+
 
