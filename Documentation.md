@@ -35,7 +35,7 @@ out_dom_annot \
 ```
 
 #### Output
-The files are found in `**out_dom_annot**` folder:
+The files are found in `out_dom_annot` folder:
 
 - **class2domains2abund.tbl**: Annotation counts table. Columns are sample name, BGC class, domain, and domain abundance.  
 - **counts.tbl**: Annotation counts table. Columns are sample name, domain, and domain abundance.  
