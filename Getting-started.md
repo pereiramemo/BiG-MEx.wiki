@@ -228,6 +228,12 @@ cat OSD_DATA/out_dom_merged_div_osd_PKS_KS/out_dom_merged_div_osd_PKS_KS/PKS_KS_
 |out_dom_div_osd3|1.18783775067123|0.38183943588709|
 
 
+<p align="center">
+<b>Placed PKS_AT sequences from all samples </b><a href="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_placements_tree.pdf"> [Large image]</a> 
+<img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_placements_tree.png">
+</p>
+
+
 
 ## 4. run the BCG class model predictions: bgc_model_class  
 
