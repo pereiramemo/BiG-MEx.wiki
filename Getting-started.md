@@ -219,14 +219,24 @@ sudo "${BIN}/run_bgc_dom_div.bash" merge \
 
 Let's have a look at the generated new files by the **merge** module for the PKS_AT domain. Now the estimated diversities file contains:
 ```bash
-cat OSD_DATA/out_dom_merged_div_osd_PKS_KS/out_dom_merged_div_osd_PKS_KS/PKS_KS_summary_model_div_est.tsv
+cat OSD_DATA/out_dom_merged_div_osd_PKS_AT/out_dom_merged_div_osd_PKS_AT/PKS_AT_summary_model_div_est.tsv
 ```
 
 |sample_id|mean|sd|
 |:----:|:----:|:----:|
-|out_dom_div_osd2|2.0477940473022|0.585468577794853|
-|out_dom_div_osd3|1.18783775067123|0.38183943588709|
+out_dom_div_osd2|2.85108486443565|0.469641314300697
+out_dom_div_osd3|2.66396614956598|0.502680334561416
+out_dom_div_osd4|2.61976370188556|0.489710021233121
 
+
+To compare the domain diversity between samples, we have the rarefaction plot `OSD_DATA/out_dom_merged_div_osd_PKS_AT/PKS_AT_rare_div_est.pdf`  
+
+<p align="center">
+<b>Diversity rarefaction plot <img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_placements_tree.png">
+</p>
+
+
+It may be useful to analyze the phylogenteic placement of all the samples togehter. You can find the integrated placement under `OSD_DATA/out_dom_merged_div_osd_PKS_AT/PKS_AT_tree_data/`, including the tree plot.
 
 <p align="center">
 <b>Placed PKS_AT sequences from all samples </b><a href="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_placements_tree.pdf"> [Large image]</a> 
