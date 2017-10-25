@@ -72,7 +72,7 @@ Usage: run_bgc_dom_div.bash sample <input file> <R1> <R2> <SR> <output directory
 -pw, --plot_width        tree plot width (default 3). R parameter
 -pth, --plot_tree_height        plot height (default 12). R parameter
 -ptw, --plot_tree_width plot width (default 14). R parameter
--t, --nslots    number of slots (default 2). metaSPAdes, FragGeneScan, hmmsearch, mmseqs cluster, bwa mem and samtools parameter.
+-t, --nslots    number of slots (default 2). metaSPAdes, FragGeneScan, hmmsearch, mmseqs cluster, bwa mem and samtools parameter
 -v, --verbose   t or f, run verbosely (default f)
 -w, --overwrite t or f, overwrite current directory (default f)
 
