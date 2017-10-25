@@ -110,7 +110,7 @@ As an example for the tutorial we will explore the **acyltransferase** (PKS_AT) 
 
 Polyketide synthases look like a nice target to look in our metagenomes. The module from the toolbox to calculate the diversity and perform the phylogenetic placement is **bgc_dom_div** nicely wrapped in the docker image under the script **run_bgc_dom_div.bash**
 
-We will add the sample name to the  **se_bgc_dom.gz** (Uproc output) file from each study (it will result as **se_bgc_dom_osd1.gz**), and we will move it to the working directory, given that we are using Docker, all input files must be in the same directory.
+We will add the sample name to the  **se_bgc_dom.gz** (UProC output) file from each study (it will result as **se_bgc_dom_osd1.gz**), and we will move it to the working directory, given that we are using Docker, all input files must be in the same directory.
 
 ```bash
 for i in $( echo "${SAMPLES}" ); do
@@ -287,5 +287,20 @@ You will find the predicted RC table an plots under `OSD_DATA/out_class_pred_osd
 
 ## 5. Bibliography
 
+Eddy, S. R. (2011). Accelerated profile HMM searches. PLoS Computational Biology, 7(10), e1002195. http://doi.org/10.1371/journal.pcbi.1002195
 
+Hauser, M., Steinegger, M., & Söding, J. (2016). MMseqs software suite for fast and deep clustering and searching of large protein sequence sets. Bioinformatics, 32(9), 1323–1330. http://doi.org/10.1093/bioinformatics/btw006
 
+Li, H. (2013). Aligning sequence reads, clone sequences and assembly contigs with BWA-MEM, 0(0), 1–3. http://doi.org/arXiv:1303.3997 [q-bio.GN]
+
+Matsen, F. A., Kodner, R. B., & Armbrust, E. V. (2010). pplacer: linear time maximum-likelihood and Bayesian phylogenetic placement of sequences onto a fixed reference tree. BMC Bioinformatics, 11(1), 538. http://doi.org/10.1186/1471-2105-11-538
+
+Meinicke, P. (2014). UProC: tools for ultra-fast protein domain classification. Bioinformatics, (December 2014), 1–7. http://doi.org/10.1093/bioinformatics/btu843
+
+Nurk, S., Bankevich, A., Antipov, D., Gurevich, A., Korobeynikov, A., Lapidus, A., … Pevzner, P. A. (2013). Assembling genomes and mini-metagenomes from highly chimeric reads. In Lecture Notes in Computer Science (including subseries Lecture Notes in Artificial Intelligence and Lecture Notes in Bioinformatics) (Vol. 7821 LNBI, pp. 158–170). Springer, Berlin, Heidelberg. http://doi.org/10.1007/978-3-642-37195-0_13
+
+Rho, M., Tang, H., & Ye, Y. (2010). FragGeneScan: Predicting genes in short and error-prone reads. Nucleic Acids Research, 38(20), e191. http://doi.org/10.1093/nar/gkq747
+
+Weber, T., Blin, K., Duddela, S., Krug, D., Kim, H. U., Bruccoleri, R., … Medema, M. H. (2015). antiSMASH 3 . 0 –– a comprehensive resource for the genome mining of biosynthetic gene clusters, 1–7. http://doi.org/10.1093/nar/gkv437
+
+Yamada, K. D., Tomii, K., & Katoh, K. (2016). Application of the MAFFT sequence alignment program to large data - Reexamination of the usefulness of chained guide trees. Bioinformatics, 32(21), 3246–3251. http://doi.org/10.1093/bioinformatics/btw412
