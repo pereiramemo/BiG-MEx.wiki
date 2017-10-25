@@ -392,7 +392,6 @@ while read LINE; do
 done > ref_genomes_annot/cluster2bgc_class.tsv
 
 ```
-
 Here we will convert gbk to fasta, and edit the header. We will add the BGC class name in the header and file name, so that after estimating the sequence coverage, we can parse each BGC class easily. This is why we needed the annotation table cluster2bgc_class.tsv. Also, we will add a count number, just to keep the ids unique.
 
 ```
@@ -501,7 +500,7 @@ done
 Now we can compute the coverage of the BGC classes with the [genomecoveragebed](http://bedtools.readthedocs.io/en/latest/) tool and the following awk script.
 
 ```
-echo "${PROFILES}" | head -1 | \
+echo "${PROFILES}" | \
 while read P; do
 
   PREFIX=ref_genomes_coverage/$( basename "${P}" .mprf );
