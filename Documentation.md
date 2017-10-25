@@ -4,7 +4,7 @@
 2. [bgc_dom_div](#bgc_dom_div)
 3. [bgc_class_models](#bgc_class_models)
 
-The run_bgc_\*.bash scripts run docker images, which include all the code, dependencies and data used in the analysis. Given that we are using [docker](https://www.docker.com/), if your user is not in the [docker group](https://docs.docker.com/engine/installation/linux/linux-postinstall/#manage-docker-as-a-non-root-user) in Linux or Mac OS, the run_bgc_\*.bash scripts have to be executed with sudo.
+The run_bgc_\*.bash scripts run docker images, which include all the code, dependencies and data used in the analyses. Given that we are using [docker](https://www.docker.com/), if your user is not in the [docker group](https://docs.docker.com/engine/installation/linux/linux-postinstall/#manage-docker-as-a-non-root-user) in Linux or Mac OS, the run_bgc_\*.bash scripts have to be executed with sudo.
     
 ### 1. bgc-dom-annot
 This first module runs [UProC](http://uproc.gobics.de/) using a BGC domain profile database. It takes as an input metagenomic unassembled data and outputs an abundance BGC domain profile table.
@@ -22,7 +22,7 @@ Usage: run_bgc_dom_annot.bash <R1> <R2> <SR> <output directory> <options>
 -i, --intype    type of input data (i.e. prot or dna)
 -s, --sample    sample name (default "metagenomeX")
 -t, --nslots    number of slots (default 2). UProC parameter
--v, --verbose   run verbosely (default f)
+-v, --verbose   t or f, run verbosely (default f)
 -w, --overwrite t or f, overwrite current directory (default f)
 
 ```
@@ -43,12 +43,12 @@ out_dom_annot \
 #### Output
 The files are found in `**out_dom_annot**` folder:
 
-- **class2domains2abund.tbl**: Annotation counts table. Colums are sample name, BGC class, domain, and domain abundance.  
-- **counts.tbl**: Annotation counts table. Colums are sample name, domain, and domain abundance.  
+- **class2domains2abund.tbl**: Annotation counts table. Columns are sample name, BGC class, domain, and domain abundance.  
+- **counts.tbl**: Annotation counts table. Columns are sample name, domain, and domain abundance.  
 - **pe_bgc_dom.gz**: [UProC](http://uproc.gobics.de/) domain annotation output.  
 
 ### 2. bgc_dom_div
-The **bgc_dom_div** has two different modes: sample and merge. The sample mode takes as an input metagenomic unassembled data and generates a targeted assembly of the domains. Subsequently, it clusters the assembled sequences, computes the Shannon diversity index, and places the sequences on pre-computed reference trees. The merge mode integrates the sample mode results to compute the diversity based on rarefied subsamples and performs the phylogenetic placement.  
+The **bgc_dom_div** has two different modes: sample and merge.  In the sample mode, it takes as an input metagenomic unassembled data and generates a targeted assembly of the domains. Subsequently, it clusters the assembled sequences, computes the Shannon diversity index, and places the sequences on pre-computed reference trees. The merge mode integrates the sample mode results to compute the diversity based on rarefied subsamples and performs the phylogenetic placement.  
 
 #### See help: sample mode
 ```
@@ -72,8 +72,8 @@ Usage: run_bgc_dom_div.bash sample <input file> <R1> <R2> <SR> <output directory
 -fts, --font_tree_size  tree plot font size (default 1). R parameter
 -id, --identity clustering minimum identity (default 0.7). mmseqs cluster parameter
 -n, --num_iter  number of iterations to estimate diversity distribution (default 100)
--or, --only_rep t or f, use only representative sequences in tree placement (default t)
--p, --plot_tree t or f, place sequences in reference tree and plot (default f)
+-or, --only_rep t or f, use only representative cluster sequences in tree placement (default t)
+-p, --plot_tree t or f, place sequences in reference tree and generate plot (default f)
 -ph --plot_height       tree plot height (default 3). R parameter
 -pw --plot_width        tree plot width (default 3). R parameter
 -pth, --plot_tree_height        plot height (default 12). R parameter
@@ -105,7 +105,7 @@ out_dom_div \
 ####  Output
 For each domain we get the following files found in `out_dom_div`:
 
-- **PKS_AT_cluster2abund.tsv**: Clustering output. Columnas are cluster name, sequence id and coverage.  
+- **PKS_AT_cluster2abund.tsv**: Clustering output. Columns are cluster name, sequence id and coverage.  
 - **PKS_AT_div_est.tsv**: Shannon diversity estimate for each iteration. Columns are domain name and diversity estimate.  
 - **PKS_AT_div_est.pdf**: Shannon diversity estimate violin plot.  
 - **PKS_AT_subseqs.blout**: BLASTN output in tabular format [(-outfmt 6)](https://www.ncbi.nlm.nih.gov/books/NBK279684/#appendices.Options_for_the_commandline_a).  
