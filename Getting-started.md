@@ -271,16 +271,16 @@ done
 
 You will find the predicted RC table an plots under `OSD_DATA/out_class_pred_osdx/`:
 
-OSD2
 
-https://raw.githubusercontent.com/wiki/pereiramemo/ufBGCtoolbox/
+<p align="center">
+<b> OSD2  <img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/bgc_class_pred_osd2.png">
+</p>
 
-![barplot2](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/bgc_class_pred_osd2.png)
+<p align="center">
+<b> OSD3  <img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/bgc_class_pred_osd3.png">
+</p>
 
-OSD3
+<p align="center">
+<b> OSD3  <img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/bgc_class_pred_osd4.png">
+</p>
 
-![barplot3](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/bgc_class_pred_osd3.png)
-
-OSD4
-
-![barplot4](https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/bgc_class_pred_osd4.png)
