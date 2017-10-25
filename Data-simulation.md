@@ -511,7 +511,7 @@ while read P; do
   "${PREFIX}/${SAMPLE}"-coverage.hist
 
   # Compute BGC class coverage as sum( frec*cov )
-  # There is no borber condition (i.e. END ) becouse the last coverage estimate
+  # There is no border condition (i.e. END ) becouse the last coverage estimate
   # is always "genome".
   # The coverage of double classifications (e.g. "terpene-otherks") is repeated
   # for each class.
