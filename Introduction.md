@@ -4,7 +4,7 @@ Although, the identification of BGCs in sequenced genomes has been an active are
 
 To overcome this limitation, we developed the ultra-fast BGC toolbox (ufBGCtoolbox) for the mining of BGC domains and classes in unassembled metagenomic data. ufBGCtoolbox consists of three modules: 
 1. fast identification of BGC protein domains 
-2. BGC domain-specific diversity estimation 
+2. BGC domain-specific diversity analysis 
 3. BGC class relative count (RC) predictions 
 
 We used a machine learning approach to create prediction models which exploit conserved patterns in the domain architecture of BGC classes. Currently, ufBGCtoolbox includes 150 BGC domains and RC prediction models for 24 BGC classes designed for the analysis of marine metagenomic data.
