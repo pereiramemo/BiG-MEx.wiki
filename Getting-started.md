@@ -228,16 +228,9 @@ cat OSD_DATA/out_dom_merged_div_osd_PKS_KS/PKS_KS_summary_div_est.tsv
 |sd|0.459|
 
 |sample_id|mean|sd|
-|:=======:|:=======:|:=:|
+|:----:|:----:|:----:|
 |out_dom_div_osd2|2.0477940473022|0.585468577794853|
 |out_dom_div_osd3|1.18783775067123|0.38183943588709|
-
-
-
-<p align="center">
-<b>Placed PKS_AT sequences from all samples</b><a href="https://github.com/pereiramemo/ufBGCtoolbox/files/PKS_AT_placements_tree.pdf"> [Large image]</a>
-<img src="https://github.com/pereiramemo/ufBGCtoolbox/files/PKS_AT_placements_tree.png">
-</p>
 
 
 
