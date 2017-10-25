@@ -254,7 +254,9 @@ It may be useful to analyze the phylogenteic placement of all the samples togeht
 
 ## 4. run the BCG class model predictions: bgc_model_class  
 
-Note: The predictions are based on the bgc domain annotation
+Lastly, we will run the bgc_class_models image. Using the BGC domains previously annotated as an input, this image generates a RC prediction of 24 BGC classes using the [bgcpred](https://github.com/pereiramemo/bgcpred) R package.
+
+
 ```bash
 for i in $( echo "${SAMPLES}" ); do
 
@@ -267,7 +269,7 @@ done
 
 ```
 
-Predicted abundances :
+You will find the predicted RC table an plots under `OSD_DATA/out_class_pred_osdx/`:
 
 OSD2
 
