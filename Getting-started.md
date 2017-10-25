@@ -232,11 +232,12 @@ out_dom_div_osd4|2.61976370188556|0.489710021233121
 To compare the domain diversity between samples, we have the rarefaction plot `OSD_DATA/out_dom_merged_div_osd_PKS_AT/PKS_AT_rare_div_est.pdf`  
 
 <p align="center">
-<b>Diversity rarefaction plot <img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_placements_tree.png">
+<b>Diversity rarefaction plot <img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_rare_div_est.png">
 </p>
 
 
-It may be useful to analyze the phylogenteic placement of all the samples togehter. You can find the integrated placement under `OSD_DATA/out_dom_merged_div_osd_PKS_AT/PKS_AT_tree_data/`, including the tree plot.
+It may be useful to analyze the phylogenteic placement of all the samples togehter. You can find the integrated placement under `OSD_DATA/out_dom_merged_div_osd_PKS_AT/PKS_AT_tree_data/`, including the tree plot.  
+
 
 <p align="center">
 <b>Placed PKS_AT sequences from all samples </b><a href="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_placements_tree.pdf"> [Large image]</a> 
