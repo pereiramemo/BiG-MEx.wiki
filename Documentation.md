@@ -1,9 +1,3 @@
-# Documentation
-## Table of Contents
-1. [bgc_dom_annot](#bgc_dom_annot)
-2. [bgc_dom_div](#bgc_dom_div)
-3. [bgc_class_models](#bgc_class_models)
-
 The run_bgc_\*.bash scripts run docker images, which include all the code, dependencies and data used in the analyses. Given that we are using [docker](https://www.docker.com/), if your user is not in the [docker group](https://docs.docker.com/engine/installation/linux/linux-postinstall/#manage-docker-as-a-non-root-user) in Linux or Mac OS, the run_bgc_\*.bash scripts have to be executed with sudo.
     
 ### 1. bgc-dom-annot
