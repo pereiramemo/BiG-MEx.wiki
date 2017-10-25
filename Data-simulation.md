@@ -540,7 +540,7 @@ while read P; do
 done
 
 ```
-Finally, we concatenate all the *-coverage.tables and do some formatting, so that we have the standard samples x BGC classes abundance matrix.
+Finally, we concatenate all the *-coverage.tables and do the same formatting as with the domains matrix, so that we have the samples x BGC classes abundance matrix.
 
 ```
 ls ref_genomes_coverage/sim_meta_*/*-coverage.table | \
