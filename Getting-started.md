@@ -1,19 +1,19 @@
 # Getting started
 ## 0. Installing the toolbox
-In case you haven't installed the toolbox yet, in GNU/Linux you can clone the repository in your place of choice, here we will suppose you are on the folder _Projects_ you already created on the first day. First we will create a folder where we will run the tutorial:
+In case you haven't installed the toolbox yet, in GNU/Linux you can clone the repository in your place of choice, here we will suppose you are on the folder _Projects_ you already created on the first day. First, we will create a folder where we will run the tutorial:
 ```bash
 mkdir -p ~/Projects/ufbgc_yourgroup/
 cd ~/Projects/ufbgc_yourgroup
 ```
 > Change **ufbgc_yourgroup** for the groups assigned on Sunday
 
-Once we moved inside the newly created folder we can clone the repository. This will download the necessary scripts to run the toolbox
+Once we moved into the newly created folder we can clone the repository. This will download the necessary scripts to run the toolbox.
 ```bash
 git clone git@github.com:pereiramemo/ufBGCtoolbox.git
 cd ufBGCtoolbox
 ```
 ## 1. Gathering the data
-In this example we will run the ufBGCtoolbox to analize three different metagenomic samples of the [Ocean Sampling Day campaign 2014](https://mb3is.megx.net/osd-registry): OSD2, 3 and 4.
+In this example, we will run the ufBGCtoolbox to analyze three different metagenomic samples of the [Ocean Sampling Day campaign 2014](https://mb3is.megx.net/osd-registry): OSD2, 3 and 4.
 
 First, we are going to download the [workable](https://github.com/MicroB3-IS/osd-analysis/wiki/Guide-to-OSD-2014-data) merged and unmerged sequence data from the OSD2014.
 
@@ -104,7 +104,7 @@ As a example for the tutorial we will explore the **acyltransferase** (PKS_AT) a
 
 > Only about 1% of all known molecules are natural products, yet it has been recognized that almost two thirds of all drugs currently in use are at least in part derived from a natural source. This bias is commonly explained with the argument that natural products have co-evolved in the environment for long time periods and have therefore been pre-selected for active structures. Polyketide synthase products include lipids with antibiotic, antifungal, antitumor, and predator-defense properties; however, many of the polyketide synthase pathways that bacteria, fungi and plants commonly use have not yet been characterized. Methods for the detection of novel polyketide synthase pathways in the environment have therefore been developed. Molecular evidence supports the notion that many novel polyketides remain to be discovered from bacterial sources.  
 
-Polyketide synthases looks like a nice target to look in our metagenomes. The module from the toolbox to calculate the diversity and perform the phylogenetic placement is **bgc_dom_div** nicely wrapped in the docker image under the script **run_bgc_dom_div.bash**
+Polyketide synthases look like a nice target to look in our metagenomes. The module from the toolbox to calculate the diversity and perform the phylogenetic placement is **bgc_dom_div** nicely wrapped in the docker image under the script **run_bgc_dom_div.bash**
 
 We will add the sample name to the  **se_bgc_dom.gz** (Uproc output) file from each study, it will result as **se_bgc_dom_osd1.gz**, and we will move to the working directory, given that we are using Docker, all input files must be in the same directory
 
