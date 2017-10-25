@@ -254,7 +254,7 @@ It may be useful to analyze the phylogenteic placement of all the samples togeht
 
 ## 4. run the BCG class model predictions: bgc_model_class  
 
-Lastly, we will run the bgc_class_models image. Using the BGC domains previously annotated as an input, this image generates a RC prediction of 24 BGC classes using the [bgcpred](https://github.com/pereiramemo/bgcpred) R package.
+Lastly, we will run the bgc_class_models image. Using the BGC domains previously annotated as an input, this image generates a RC prediction for 24 BGC classes using the [bgcpred](https://github.com/pereiramemo/bgcpred) R package.
 
 
 ```bash
@@ -269,18 +269,17 @@ done
 
 ```
 
-You will find the predicted RC table an plots under `OSD_DATA/out_class_pred_osdx/`:
-
+You will find the predicted RC table an plots under `OSD_DATA/out_class_pred_osdx/`:  
 
 <p align="center">
-<b> OSD2  <img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/bgc_class_pred_osd2.png">
+<b>OSD2<img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/bgc_class_pred_osd2.png">
 </p>
 
 <p align="center">
-<b> OSD3  <img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/bgc_class_pred_osd3.png">
+<b>OSD3<img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/bgc_class_pred_osd3.png">
 </p>
 
 <p align="center">
-<b> OSD3  <img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/bgc_class_pred_osd4.png">
+<b>OSD4<img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/bgc_class_pred_osd4.png">
 </p>
 
