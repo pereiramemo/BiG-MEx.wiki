@@ -286,10 +286,10 @@ while read P; do
       "${PREFIX}"_not_merged_R2.fasta > "${PREFIX}"_workable.fasta
 
   # clean
-  rm "${PREFIX}".fq \
-     "${PREFIX}"_merged.fasta \
-     "${PREFIX}"_not_merged_R1.fasta \
-     "${PREFIX}"_not_merged_R2.fasta
+   rm "${PREFIX}".fq \
+      "${PREFIX}"_merged.fasta \
+      "${PREFIX}"_not_merged_R1.fasta \
+      "${PREFIX}"_not_merged_R2.fasta
 
 done
 
@@ -376,22 +376,6 @@ while read FNA; do
 done
 
 ```
-We will remove all genomes for which there was no BGC found. This will help us to have a cleaner code later in the workflow.
-```
-mkdir ref_genomes_annot/no_bgc_found
-
-ls -d ref_genomes_annot/*_genomic | \
-while read LINE; do
-
-  BGC001=$( ls "${LINE}"/*.cluster001.gbk )
-
-  if [[ ! -f "${BGC001}" ]]; then
-    mv "${LINE}" ref_genomes_annot/no_bgc_found
-  fi
-
-done
-
-```
 We will create an annotation table where we have the cluster id mapped to the BGC class. We will use this table in the next step.
 
 ```
@@ -424,7 +408,7 @@ while read LINE; do
   seqret -sequence "${CLUSTER_GBK}" -outseq "${CLUSTER_FASTA}"
 
   # edit header
-  sed -i "s/^>/>${BGC_CLASS}-/" "${CLUSTER_FASTA}"
+  sed -i "s/^>/>cl:${BGC_CLASS}:/" "${CLUSTER_FASTA}"
 
 done
 
@@ -511,36 +495,49 @@ while read P; do
      "${PREFIX}/${SAMPLE}".bam \
      "${PREFIX}/${SAMPLE}".sorted.bam
 
-
 done
 
 ```
 Now we can compute the coverage of the BGC classes with the [genomecoveragebed](http://bedtools.readthedocs.io/en/latest/) tool and the following awk script.
 
 ```
-echo "${PROFILES}" | head -10 | \
+echo "${PROFILES}" | head -1 | \
 while read P; do
 
   PREFIX=ref_genomes_coverage/$( basename "${P}" .mprf );
   SAMPLE=$( basename "${P}" .mprf );
 
+  # get coverage histogram
   "${genomecoveragebed}" -ibam "${PREFIX}/${SAMPLE}".sorted.markdup.bam > \
   "${PREFIX}/${SAMPLE}"-coverage.hist
 
+  # Compute BGC class coverage as sum( frec*cov )
+  # There is no borber condition (i.e. END ) becouse the last coverage estimate
+  # is always "genome".
+  # The coverage of double classifications (e.g. "terpene-otherks") is repeated
+  # for each class.
   awk 'BEGIN { FS="\t"; OFS="\t" } {
-    if ( $1 != BGC  && NR > 1) {
-      print BGC,COV
-      COV=0
+    if ($1 != "genome" ) {
+      if ( $1 != BGC  && NR > 1) {
+        BGC_name_only=BGC
+        BGC_name_only=gensub(/^[0-9]+-cl:(.*):.*/,"\\1",BGC_name_only)
+
+        if (BGC_name_only ~ "-" ) {
+          split(BGC_name_only,BGC_array,"-")
+          for (b in BGC_array) {
+            print BGC_array[b],COV
+          }
+        } else {
+          print BGC_name_only,COV
+          COV=0
+        }
+      }
+      BGC=$1
+      DEPTH=$2
+      FRAC=$5
+      COV=DEPTH*FRAC + COV
     }
-    BGC=$1
-    DEPTH=$2
-    FRAC=$5
-    COV=DEPTH*FRAC + COV
-
-  } END {
-    print BGC,COV
   }' "${PREFIX}/${SAMPLE}"-coverage.hist > "${PREFIX}/${SAMPLE}"-coverage.table
-
 done
 
 ```
