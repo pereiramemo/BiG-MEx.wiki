@@ -269,7 +269,7 @@ done
 
 ```
 
-You will find the predicted RC table an plots under `OSD_DATA/out_class_pred_osdx/`:  
+You will find the predicted RC table an plots under `OSD_DATA/out_class_pred_osdx/`   
 
 <p align="center">
 <b>OSD2<img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/bgc_class_pred_osd2.png">
