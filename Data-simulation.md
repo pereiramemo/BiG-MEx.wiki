@@ -511,10 +511,10 @@ while read P; do
   "${PREFIX}/${SAMPLE}"-coverage.hist
 
   # Compute BGC class coverage as sum( frec*cov )
-  # There is no border condition (i.e. END ) becouse the last coverage estimate
+  # There is no border condition (i.e. END ) because the last coverage
   # is always "genome".
-  # The coverage of double classifications (e.g. "terpene-otherks") is repeated
-  # for each class.
+  # The coverage of sequences with double classifications
+  # (e.g. "terpene-otherks") is repeated for each class.
   awk 'BEGIN { FS="\t"; OFS="\t" } {
     if ($1 != "genome" ) {
       if ( $1 != BGC  && NR > 1) {
