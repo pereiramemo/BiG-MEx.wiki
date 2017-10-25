@@ -219,13 +219,8 @@ sudo "${BIN}/run_bgc_dom_div.bash" merge \
 
 Let's have a look at the generated new files by the **merge** module for the PKS_AT domain. Now the estimated diversities file contains:
 ```bash
-cat OSD_DATA/out_dom_merged_div_osd_PKS_KS/PKS_KS_summary_div_est.tsv
+cat OSD_DATA/out_dom_merged_div_osd_PKS_KS/out_dom_merged_div_osd_PKS_KS/PKS_KS_summary_model_div_est.tsv
 ```
-| |value|
-|:---:|:----:|
-|diversity|1.908|
-|mean|1.51|
-|sd|0.459|
 
 |sample_id|mean|sd|
 |:----:|:----:|:----:|
