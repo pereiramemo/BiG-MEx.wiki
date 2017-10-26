@@ -301,7 +301,6 @@ We have the simulations!!! For each metagenome, we have the R1 and R2 fastq file
 
 Now we can estimate the domain abundance in each metagenome. In the following code, we will run [FragGeneScan](https://sourceforge.net/projects/fraggenescan/) to predict the Open Reading Frames (ORFs) and then [run_bgc_dom_annt](https://github.com/pereiramemo/ufBGCtoolbox) to annotate the domains.
 
-
 ```
 echo "${PROFILES}" | \
 while read P; do
@@ -555,14 +554,16 @@ library("tidyr")
 
 CLASS_TABLE <- read.table("ref_genomes_coverage/ref_genomes_class_cov.tsv", sep = "\t", header = F)
 
-colnames(CLASS_TABLE) <- c("sample","class","count")
+colnames(CLASS_TABLE) <- c("sample","class","coverage")
 
 
 CLASS_TABLE_WIDE <- CLASS_TABLE %>%
-                     spread( key = "class", value = "count", fill = 0)
+                     group_by(sample, class) %>%
+                     summarize( total_coverage = sum(coverage) ) %>%
+                     spread( key = "class", value = "total_coverage", fill = 0) %>%
+                     ungroup()
 
-
-write.table(x = DOM_TABLE_WIDE, file ="ref_genomes_annot/ref_genomes_class_annot_wide.tsv",
+write.table(x = CLASS_TABLE_WIDE, file ="ref_genomes_coverage/ref_genomes_class_cov_wide.tsv",
             quote = F, row.names = F, sep = "\t")
 
 RSCRIPT
