@@ -11,16 +11,16 @@ By using the OM-RGC complete genomes, we aim to construct BGC class RCs models s
 ## 2. Requirements
 We will use the following tools:
 
-[SAMtools](http://samtools.sourceforge.net/)
-[BBMap](https://sourceforge.net/projects/bbmap/)
-[VSEARCH](https://github.com/torognes/vsearch)
-[EMBOSS](http://emboss.sourceforge.net/)
-[MetaSim](https://ab.inf.uni-tuebingen.de/software/metasim)
-[antiSMASH](http://docs.antismash.secondarymetabolites.org/)
-[UProC](http://uproc.gobics.de/)
-[FragGeneScan](https://sourceforge.net/projects/fraggenescan/)
-[Bedtools](http://bedtools.readthedocs.io/en/latest/)
-[ufBGCtoolbox](https://github.com/pereiramemo/ufBGCtoolbox)
+[SAMtools](http://samtools.sourceforge.net/)  
+[BBMap](https://sourceforge.net/projects/bbmap/)  
+[VSEARCH](https://github.com/torognes/vsearch)  
+[EMBOSS](http://emboss.sourceforge.net/)  
+[MetaSim](https://ab.inf.uni-tuebingen.de/software/metasim)  
+[antiSMASH](http://docs.antismash.secondarymetabolites.org/)  
+[UProC](http://uproc.gobics.de/)  
+[FragGeneScan](https://sourceforge.net/projects/fraggenescan/)  
+[Bedtools](http://bedtools.readthedocs.io/en/latest/)  
+[ufBGCtoolbox](https://github.com/pereiramemo/ufBGCtoolbox)  
 
 ## 3. Prepare environment
 
