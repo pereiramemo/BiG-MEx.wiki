@@ -41,24 +41,19 @@ And then define the variables with path to the programs we will use. Notice that
 ```
 # define tools variables
 NSLOTS="40"
-run_antismash="/home/epereira/bin/run_antismash"
-r_interpreter="/bioinf/home/epereira/bin/R-3.4.1/bin/R"
-metasim="/bioinf/home/epereira/bin/MetaSim"
-reformat="/bioinf/software/bbmap/bbmap-35.14/reformat.sh"
-vsearch="/bioinf/software/vsearch/vsearch-2.4.2/bin/vsearch"
-fraggenescan="/bioinf/software/fraggenescan/fraggenescan-1.19/\
-run_FragGeneScan.pl"
-run_bgc_dom_annot="/bioinf/projects/megx/domain2class_predictions/\
-diversity_estimates/phylogenetic_pipeline/analysis/scripts/bgc_dom_annot/\
-bgc_dom_annot.bash"
-bwa="/bioinf/software/bwa/bwa-0.7.12/bwa"
-genomecoveragebed="/bioinf/software/bedtools/bedtools-2.23.0/\
-bin/genomeCoverageBed"
-bamToBed="/bioinf/software/bedtools/bedtools-2.23.0/bin/bamToBed"
-bedtools="/bioinf/software/bedtools/bedtools-2.23.0/bin/bedtools"
-samtools_version="1.5"
-samtools="/bioinf/home/epereira/bin/samtools-1.5/samtools"
-picard="/bioinf/software/picard/picard-1.133/picard.jar"
+run_antismash="/path_to/run_antismash"
+r_interpreter="/path_to/R"
+metasim="/path_to/MetaSim"
+reformat="/path_to/bbmap/reformat.sh"
+vsearch="/path_to/vsearch"
+fraggenescan="/path_to/run_FragGeneScan.pl"
+run_bgc_dom_annot="/path_to/bgc_dom_annot.bash"
+bwa="/path_to/bwa"
+genomecoveragebed="/path_to/genomeCoverageBed"
+bamToBed="/path_to/bamToBed"
+bedtools="/path_to/bedtools"
+samtools="/path_to/samtools"
+picard="/path_to/picard.jar"
 ```
 
 ## 4. Download complete genomes
