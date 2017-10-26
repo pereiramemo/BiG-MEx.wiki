@@ -22,9 +22,9 @@ First, we are going to download the [workable](https://github.com/MicroB3-IS/osd
 URL="https://owncloud.mpi-bremen.de/index.php/s/RDB4Jo0PAayg3qx/download?path=\
 %2F2014%2Fdatasets%2Fworkable%2Fmetagenomes%2F"
 
-BIN="$(greadlink -m ~/Projects/ufbgc_${GROUP}/ufBGCtoolbox)"
+BIN="$(readlink -m ~/Projects/ufbgc_${GROUP}/ufBGCtoolbox)"
 
-OUTPUT_DIR="$(greadlink -m ~/Projects/ufbgc_${GROUP}/ufBGCtoolbox/tutorial/OSD_data/)"
+OUTPUT_DIR="$(readlink -m ~/Projects/ufbgc_${GROUP}/ufBGCtoolbox/tutorial/OSD_data/)"
 
 mkdir -p "${OUTPUT_DIR}"
 
