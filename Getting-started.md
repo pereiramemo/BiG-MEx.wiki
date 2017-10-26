@@ -2,14 +2,15 @@
 ## 0. Installing the toolbox
 In case you haven't installed the toolbox yet, in GNU/Linux you can clone the repository in your place of choice, here we will suppose you are on the folder _Projects_ you already created on the first day. First, we will create a folder where we will run the tutorial:
 ```bash
-mkdir -p ~/Projects/ufbgc_yourgroup/
-cd ~/Projects/ufbgc_yourgroup
+GROUP=group1
+mkdir -p ~/Projects/ufbgc_${GROUP}/
+cd ~/Projects/ufbgc_${GROUP}
 ```
-> Change **ufbgc_yourgroup** for the groups assigned on Sunday
+> Change **group1** for the groups assigned on Sunday
 
 Once we moved into the newly created folder we can clone the repository. This will download the necessary scripts to run the toolbox.
 ```bash
-git clone git clone https://github.com/pereiramemo/ufBGCtoolbox.git
+git clone https://github.com/pereiramemo/ufBGCtoolbox.git
 cd ufBGCtoolbox
 ```
 ## 1. Gathering the data
@@ -21,9 +22,9 @@ First, we are going to download the [workable](https://github.com/MicroB3-IS/osd
 URL="https://owncloud.mpi-bremen.de/index.php/s/RDB4Jo0PAayg3qx/download?path=\
 %2F2014%2Fdatasets%2Fworkable%2Fmetagenomes%2F"
 
-BIN="$(greadlink -m ~/Projects/ufbgc_yourgroup/ufBGCtoolbox)"
+BIN="$(greadlink -m ~/Projects/ufbgc_${GROUP}/ufBGCtoolbox)"
 
-OUTPUT_DIR="$(greadlink -m ~/Projects/ufbgc_yourgroup/ufBGCtoolbox/tutorial/OSD_data/)"
+OUTPUT_DIR="$(greadlink -m ~/Projects/ufbgc_${GROUP}/ufBGCtoolbox/tutorial/OSD_data/)"
 
 mkdir -p "${OUTPUT_DIR}"
 
