@@ -9,7 +9,7 @@ cd ~/Projects/ufbgc_yourgroup
 
 Once we moved into the newly created folder we can clone the repository. This will download the necessary scripts to run the toolbox.
 ```bash
-git clone git@github.com:pereiramemo/ufBGCtoolbox.git
+git clone git clone https://github.com/pereiramemo/ufBGCtoolbox.git
 cd ufBGCtoolbox
 ```
 ## 1. Gathering the data
