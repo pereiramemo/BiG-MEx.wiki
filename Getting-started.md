@@ -19,8 +19,7 @@ In this example, we will run the ufBGCtoolbox to analyze three different metagen
 First, we are going to download the [workable](https://github.com/MicroB3-IS/osd-analysis/wiki/Guide-to-OSD-2014-data) merged and unmerged sequence data from the OSD2014.
 
 ```bash
-URL="https://owncloud.mpi-bremen.de/index.php/s/RDB4Jo0PAayg3qx/download?path=\
-%2F2014%2Fdatasets%2Fworkable%2Fmetagenomes%2F"
+URL="http://metagenomics.eu/files/"
 
 BIN="$(readlink -m ~/Projects/ufbgc_${GROUP}/ufBGCtoolbox)"
 
@@ -28,20 +27,22 @@ OUTPUT_DIR="$(readlink -m ~/Projects/ufbgc_${GROUP}/ufBGCtoolbox/tutorial/OSD_da
 
 mkdir -p "${OUTPUT_DIR}"
 
+cd "${OUTPUT_DIR}"
+
 SAMPLES=$(seq -s" " 2 4)
 
 for i in $( echo "${SAMPLES}" ); do  
  curl -o "${OUTPUT_DIR}/OSD${i}_ME_shotgun_workable_merged.fastq.gz" \
- "${URL}merged&files=OSD${i}_ME_shotgun_workable_merged.fastq.gz"
+ "${URL}/OSD${i}_ME_shotgun_workable_merged.fastq.gz"
 
   curl -o "${OUTPUT_DIR}/OSD${i}_SE_shotgun_workable_merged.fastq.gz" \
-  "${URL}merged&files=OSD${i}_SE_shotgun_workable_merged.fastq.gz"
+  "${URL}/OSD${i}_SE_shotgun_workable_merged.fastq.gz"
   
   curl -o "${OUTPUT_DIR}/OSD${i}_R1_shotgun_workable.fastq.gz" \
-  "${URL}non-merged&files=OSD${i}_R1_shotgun_workable.fastq.gz"  
+  "${URL}/OSD${i}_R1_shotgun_workable.fastq.gz"  
 
   curl -o "${OUTPUT_DIR}/OSD${i}_R2_shotgun_workable.fastq.gz" \
-  "${URL}non-merged&files=OSD${i}_R2_shotgun_workable.fastq.gz"
+  "${URL}/OSD${i}_R2_shotgun_workable.fastq.gz"
 done
 ```
 Once we have the data, we concatenate the unmerged (SE) and the merged (ME) sequences.
@@ -63,17 +64,18 @@ To identify the BGC forming domains, the uf-BGC-toolbox, uses [UProC](http://upr
 ```bash
 for i in $( echo "${SAMPLES}" ); do
   printf "Detecting domains in OSD${i}...\n"
-  sudo "${BIN}/run_bgc_dom_annot.bash" \
+  "${BIN}/run_bgc_dom_annot.bash" \
   "${OUTPUT_DIR}/OSD${i}_ME_n_SE_shotgun_workable_merged.fastq.gz" \
   "${OUTPUT_DIR}/out_dom_annot_osd${i}" \
   --intype dna \
   --nslots 8 \
-  --sample "osd${i}"
+  --sample "osd${i}" \
+  --verbose t
   done
 ```
 After running the domain annotation you will have the results in **tutorial/OSD_data/out_dom_annot_osd2**, **tutorial/OSD_data/out_dom_annot_osd3** and **tutorial/OSD_data/out_dom_annot_osd4**. Inside of each folder, we will find the files **se_bgc_dom.gz**, **counts.tbl** and **class2domains2abund.tbl** that contain the domain annotations of the reads and the counts and their associated BGC classes. Let's have a look at the contents of the **class2domains2abund.tbl** file with _head_:
 ```bash
-head OSD_data/out_dom_annot_osd2/class2domains2abund.tbl
+head out_dom_annot_osd2/class2domains2abund.tbl
 ```
 First column is our sample, second column is the BGC class, third column the domain and the fourth column shows the counts:
 ```
@@ -124,7 +126,7 @@ Now we can run the wrapper of **bgc_dom_div** in **sample** mode as follows:
 
 ```bash
 for i in $( echo "${SAMPLES}" ); do
-  sudo "${BIN}/run_bgc_dom_div.bash" sample \
+  "${BIN}/run_bgc_dom_div.bash" sample \
   "${OUTPUT_DIR}/se_bgc_dom_osd${i}".gz \
   "${OUTPUT_DIR}/OSD${i}_R1_shotgun_workable.fastq.gz" \
   "${OUTPUT_DIR}/OSD${i}_R2_shotgun_workable.fastq.gz" \
