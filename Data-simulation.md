@@ -338,6 +338,9 @@ colnames(DOM_TABLE) <- c("sample","domain","count")
 DOM_TABLE_WIDE <- DOM_TABLE %>%
                   spread( key = "domain", value = "count", fill = 0)
 
+colnames(DOM_TABLE_WIDE) <- colnames(DOM_TABLE_WIDE) %>%
+                            gsub(pattern ="-", replacement = ".")
+
 write.table(x = DOM_TABLE_WIDE, file ="metagenomes_annot/metagenomes_dom_annot_wide.tsv",
             quote = F, row.names = F, sep = "\t")
 
@@ -373,17 +376,29 @@ done
 We will create an annotation table where we have the cluster id mapped to the BGC class. We will use this table in the next step.
 
 ```
-ls -d ref_genomes_annot/*_genomic/ | \
-while read LINE; do
+ls -d ref_genomes_annot/*_asout | \
+while read DIR; do
 
-  awk -v D="${LINE}" 'BEGIN {FS="\t"} {
-    if (NR  == 1 ) {
-      NAME=D$1".cluster";
-    }
-    printf "%s%03d%s\t%s\n",  NAME,NR,".gbk",$3
-  }' "${LINE}/geneclusters.txt"
+  if [[ -f $(ls "${DIR}"/*.cluster001.gbk) ]]; then
 
+    ls "${DIR}"/*.cluster*.gbk | \
+    while read GBK; do
+      ACC=$( egrep "LOCUS" "${GBK}" | awk '{print $2}')
+      CLUSTER_NUM=$(basename "${GBK}" | sed "s/.*.cluster\([0-9]\+\).gbk/\1/")
+      BGC_CLASS=$( egrep "/product=" "${GBK}" | \
+                   sed "s/.*\/product=\"\(.*\)\"/\1/")
+
+      GBK_RELAB="${DIR}"/"${ACC}"_"${BGC_CLASS}".cluster"${CLUSTER_NUM}".gbk
+      if [[ ! -f "${GBK_RELAB}" ]]; then
+        mv "${GBK}" "${GBK_RELAB}"
+      fi
+
+      echo -e "${GBK_RELAB}\t${BGC_CLASS}"
+
+    done
+  fi
 done > ref_genomes_annot/cluster2bgc_class.tsv
+
 
 ```
 Here we will convert gbk to fasta, and edit the header. We will add the BGC class name in the header and file name, so that after estimating the sequence coverage, we can parse each BGC class easily. This is why we needed the annotation table cluster2bgc_class.tsv. Also, we will add a count number, just to keep the ids unique.
@@ -451,10 +466,13 @@ while read P; do
   # gather all BGC sequences
   cat "${PREFIX}"/community_genomes.tbl | \
   while read G; do
-    cat ref_genomes_annot/"${G/.fna/}"/*cluster*.fasta | \
-    awk '$1 ~ />/ {sub(">","",$0); n++; print ">"n"-"$0; next}; { print $0 }' \
-    >> "${PREFIX}"/all_bgc_ref.fasta
-  done
+    cat ref_genomes_annot/"${G/.fna/_asout}"/*cluster*.fasta
+  done > "${PREFIX}"/all_bgc_ref.fasta
+
+  # make ids unique
+  awk '$1 ~ />/ {sub(">","",$0); n++; print ">"n":"$0; next}; { print $0 }' \
+  "${PREFIX}"/all_bgc_ref.fasta > "${PREFIX}"/all_bgc_ref_uids.fasta
+  rm  "${PREFIX}"/all_bgc_ref.fasta
 
   # index
   "${bwa}" index "${PREFIX}"/all_bgc_ref.fasta
@@ -516,7 +534,7 @@ while read P; do
         BGC_name_only=gensub(/^[0-9]+-cl:(.*):.*/,"\\1",BGC_name_only)
 
         if (BGC_name_only ~ "-" ) {
-          split(BGC_name_only,BGC_array,"-")
+          N = split(BGC_name_only,BGC_array,"-")
           for (b in BGC_array) {
             print BGC_array[b],COV
           }
@@ -551,12 +569,14 @@ CLASS_TABLE <- read.table("ref_genomes_coverage/ref_genomes_class_cov.tsv", sep 
 
 colnames(CLASS_TABLE) <- c("sample","class","coverage")
 
-
 CLASS_TABLE_WIDE <- CLASS_TABLE %>%
                      group_by(sample, class) %>%
                      summarize( total_coverage = sum(coverage) ) %>%
                      spread( key = "class", value = "total_coverage", fill = 0) %>%
                      ungroup()
+
+colnames(CLASS_TABLE_WIDE) <- colnames(CLASS_TABLE_WIDE) %>%
+                              gsub(pattern ="-", replacement = ".")
 
 write.table(x = CLASS_TABLE_WIDE, file ="ref_genomes_coverage/ref_genomes_class_cov_wide.tsv",
             quote = F, row.names = F, sep = "\t")
@@ -566,10 +586,4 @@ RSCRIPT
 ```
 We are finished!!! Now you can import your metagenomes_dom_annot_wide.tsv and ref_genomes_class_cov_wide.tsv tables to [R](https://www.r-project.org/) and create your own models with [bgcpred](https://github.com/pereiramemo/bgcpred) as we show it
 [here](https://rawgit.com/pereiramemo/ufBGCtoolbox/master/machine_leaRning/bgcpred_workflow.html). Enjoy :)
-
-
-
-
-
-
 
