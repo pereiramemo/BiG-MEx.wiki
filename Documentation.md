@@ -50,14 +50,14 @@ The **bgc_dom_div** has two different modes: sample and merge.  In the sample mo
 
 Usage: run_bgc_dom_div.bash sample <input file> <R1> <R2> <SR> <output directory> <options>
 
-  [-h|--help] [-b|--blast t|f] [-c|--coverage t|f] [-d|--domains CHAR]
-  [-f|--font_size NUM] [-fts|--font_tree_size NUM] [-id|--identity NUM]
-  [-n|--num_iter NUM] [-or|--only_rep t|f] [-p|--plot_tree t|f]
-  [-ph|--plot_height NUM] [-pw|--plot_width NUM] [-pth|--plot_tree_height NUM]
-  [-ptw|--plot_tree_width NUM] [-t|--nslots NUM] [-v|--verbose t|f]
-  [-w|--overwrite t|f]
+  [-h|--help] [-b|--blast t|f] [-c|--coverage t|f] [-d|--domains CHAR] 
+  [-f|--font_size NUM] [-fts|--font_tree_size NUM] [-id|--identity NUM] 
+  [-n|--num_iter NUM] [-oa|--output_assembly t|f] [-or|--only_rep t|f] 
+  [-p|--plot_tree t|f]  [-ph|--plot_height NUM] [-pw|--plot_width NUM] 
+  [-pth|--plot_tree_height NUM] [-ptw|--plot_tree_width NUM] [-t|--nslots NUM] 
+  [-v|--verbose t|f] [-w|--overwrite t|f]
 
-
+  
 -h, --help      print this help
 -b, --blast     t or f, run blast against reference database (default f)
 -c, --coverage  t or f, use coverage to compute diversity (default f)
@@ -66,6 +66,7 @@ Usage: run_bgc_dom_div.bash sample <input file> <R1> <R2> <SR> <output directory
 -fts, --font_tree_size  tree plot font size (default 1). R parameter
 -id, --identity clustering minimum identity (default 0.7). mmseqs cluster parameter
 -n, --num_iter  number of iterations to estimate diversity distribution (default 100)
+-oa, --output_assembly	t or f, keep all assembly output directory in output (default f)
 -or, --only_rep t or f, use only representative cluster sequences in tree placement (default t)
 -p, --plot_tree t or f, place sequences in reference tree and generate plot (default f)
 -ph, --plot_height       tree plot height (default 3). R parameter
@@ -182,7 +183,7 @@ This module is based on the [bgcpred](https://github.com/pereiramemo/bgcpred) R 
 ```
 ./run_bgc_class_models.bash . . --help
 
-Usage: run_bgc_class_models.bash <input file> <output directory> <options>
+Usage: run_bgc_class_models.bash <input file> <input models> <output directory> <options>
   
   [-h|--help] [-nc|--no-convert t|f] [-v|--verbose t|f] [-w|--overwrite t|f]
  
