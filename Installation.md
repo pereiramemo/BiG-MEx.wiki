@@ -13,3 +13,9 @@ git clone git@github.com:pereiramemo/ufBGCtoolbox.git
 ```
 
 All four images are in [dockerhub](https://hub.docker.com/). These will be downloaded automatically the first time you run the scripts. The download may take a few minutes, since the images contain a considerable amount of data.
+
+If you are updating a previous version, it is recommended to remove the old images and do a fresh download:
+```
+docker rmi $(docker  images -q  epereira/ufbgctoolbox)
+```
+Then, just run the run_bgc_*.bash scripts, and the images will be downloaded from scratch :)
