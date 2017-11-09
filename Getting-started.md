@@ -255,15 +255,15 @@ It may be useful to analyze the phylogenteic placement of all the samples togeht
 
 
 
-## 4. run the BCG class model predictions: bgc_model_class  
+## 4. run the BCG class model predictions 
 
-Lastly, we will run the bgc_class_models image. Using the BGC domains previously annotated as an input, this image generates a RC prediction for 24 BGC classes using the [bgcpred](https://github.com/pereiramemo/bgcpred) R package.
+Lastly, we will run the bgc_class_pred image. Using the BGC domains previously annotated as an input, this image generates a RC prediction for 24 BGC classes using the [bgcpred](https://github.com/pereiramemo/bgcpred) R package.
 
 
 ```bash
 for i in $( echo "${SAMPLES}" ); do
 
-sudo "${BIN}/run_bgc_class_models.bash" \
+sudo "${BIN}/run_bgc_class_pred.bash" \
   "${OUTPUT_DIR}/out_dom_annot_osd${i}/counts.tbl" \
    "${OUTPUT_DIR}/out_class_pred_osd${i}" \
    --verbose t

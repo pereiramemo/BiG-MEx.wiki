@@ -181,7 +181,7 @@ This module is based on the [bgcpred](https://github.com/pereiramemo/bgcpred) R 
 
 #### See help
 ```
-./run_bgc_class_models.bash . . --help
+./run_bgc_class_pred.bash . . --help
 
 Usage: run_bgc_class_models.bash <input file> <input models> <output directory> <options>
   
@@ -196,15 +196,15 @@ Usage: run_bgc_class_models.bash <input file> <input models> <output directory> 
 
 #### Example
 ```
-./run_bgc_class_models.bash \
+./run_bgc_class_pred.bash \
 out_dom_annot/counts.tbl \
-out_class_models \
+out_class_pred \
 --overwrite t \
 --verbose t
 ```
 
 #### Output
-The output folder `out_class_models` will contain:
+The output folder `out_class_pred` will contain:
 
 - **out_class_models/bgc_class_pred.pdf**: Prediction output. BGC class RCs barplot.  
 - **out_class_models/bgc_class_pred.tsv**: Prediction output. BGC class RCs table.  
