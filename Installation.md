@@ -15,6 +15,9 @@ All four images are in [dockerhub](https://hub.docker.com/). These will be downl
 
 If you are updating a previous version, it is recommended to remove the old images and do a fresh download:
 ```
-docker rmi $(docker  images -q  epereira/ufbgctoolbox)
+docker rmi $(docker  images -q  epereira/bgc_dom_annot)
+docker rmi $(docker  images -q  epereira/bgc_dom_div)
+docker rmi $(docker  images -q  epereira/bgc_dom_merge_div)
+docker rmi $(docker  images -q  epereira/bgc_class_pred)
 ```
 Then, just run the run_bgc_*.bash scripts, and the images will be downloaded from scratch :)
