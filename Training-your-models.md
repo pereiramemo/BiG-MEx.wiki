@@ -15,7 +15,7 @@ Note: You can use any of these models with run_bgc_class_pred with a command lik
 ```
 ./run_bgc_class_pred.bash \
 out_dom_annot/counts.tbl \
-General.RData out_class_pred \
+General_model.RData out_class_pred \
 --overwrite t \
 --verbose t
 
