@@ -11,7 +11,7 @@ Although, we currently only provide BGC class RCs models designed for the mining
 2) Ocean models (OMRGC + TARA MAGs): [Download](https://github.com/pereiramemo/ufBGCtoolbox/wiki/files/OMs_model.RData) and [evaluation](https://rawgit.com/pereiramemo/ufBGCtoolbox/master/machine_leaRning/BGC_class_RC_models_OMs_CV.htm)
 3) Infunt gut microbiome models (IGD): [Download](https://github.com/pereiramemo/ufBGCtoolbox/wiki/) and [evaluation](https://github.com/pereiramemo/ufBGCtoolbox/wiki/)
 
-Note: You can use any of these models with run_bgc_class_pred with a command like the following (assuming you already created the out_dom_annot/counts.tbl file):
+Note: You can use any of these models with run_bgc_class_pred. Assuming you already created the out_dom_annot/counts.tbl file:
 ```
 ./run_bgc_class_pred.bash \
 out_dom_annot/counts.tbl \
