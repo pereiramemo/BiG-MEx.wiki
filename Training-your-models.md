@@ -7,9 +7,9 @@ Although, we currently only provide BGC class RCs models designed for the mining
 * [**Here**](https://rawgit.com/pereiramemo/ufBGCtoolbox/master/machine_leaRning/bgcpred_workflow.html) there is a step-by-step tutorial of how to train your models with [**bgcpred**](https://github.com/pereiramemo/bgcpred).
 
 #### Current models:
-1) General models. [Download](https://github.com/pereiramemo/ufBGCtoolbox/wiki/files/General_model.RData) and [evaluation](https://rawgit.com/pereiramemo/ufBGCtoolbox/master/machine_leaRning/BGC_class_RC_models_General_CV.html)
-2) Ocean models (OMRGC + TARA MAGs). [Download](https://github.com/pereiramemo/ufBGCtoolbox/wiki/files/OMs_model.RData) and [evaluation](https://rawgit.com/pereiramemo/ufBGCtoolbox/master/machine_leaRning/BGC_class_RC_models_OMs_CV.html)
-3) Infunt gut microbiome models (IGD). [Download](https://github.com/pereiramemo/ufBGCtoolbox/wiki/) and [evaluation](https://github.com/pereiramemo/ufBGCtoolbox/wiki/)
+1) General models: [Download](https://github.com/pereiramemo/ufBGCtoolbox/wiki/files/General_model.RData) and [evaluation](https://rawgit.com/pereiramemo/ufBGCtoolbox/master/machine_leaRning/BGC_class_RC_models_General_CV.html)
+2) Ocean models (OMRGC + TARA MAGs): [Download](https://github.com/pereiramemo/ufBGCtoolbox/wiki/files/OMs_model.RData) and [evaluation](https://rawgit.com/pereiramemo/ufBGCtoolbox/master/machine_leaRning/BGC_class_RC_models_OMs_CV.htm)
+3) Infunt gut microbiome models (IGD): [Download](https://github.com/pereiramemo/ufBGCtoolbox/wiki/) and [evaluation](https://github.com/pereiramemo/ufBGCtoolbox/wiki/)
 
 Note: You can use any of these models with run_bgc_class_pred with a command like the following (assuming you already created the out_dom_annot/counts.tbl file):
 ```
