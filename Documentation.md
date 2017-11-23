@@ -131,7 +131,7 @@ Usage: run_bgc_dom_div.bash merge <input directory 1>,<input directory 2>,<input
 -fs, --font_size        plot font size in rarefaction plot (default 10). R parameter
 -fts, --font_tree_size  plot font size in tree plot (default 2). R parameter
 -id, --identity clustering minimum identity (default 0.7). mmseqs cluster parameter
--n, --num_iter  number of iterations in each random subsampling
+-n, --num_iter  number of iterations in each random subsampling (default 100)
 -or, --only_rep t or f, use only representative cluster sequences in tree placement (default t)
 -pr, --plot_rare_curve  t or f, make rare curve plot (default f)
 -ph, --plot_height      plot height (default 4). R parameter
@@ -139,7 +139,7 @@ Usage: run_bgc_dom_div.bash merge <input directory 1>,<input directory 2>,<input
 -pt, --plot_tree        t or f, make tree plot (default f)
 -pth, --plot_tree_height        plot height (default 12). R parameter
 -ptw, --plot_tree_width plot width (default 14). R parameter
--s, --sample_increment  increment in rarefaction
+-s, --sample_increment  increment in rarefaction (default 50)
 -t, --nslots    number of slots (default 2). mmseqs cluster parameter
 -v, --verbose   t or f, run verbosely (default f)
 -w, --overwrite t or f, overwrite current directory (default f)
