@@ -11,7 +11,7 @@ General_model.RData out_class_pred \
 ```
 
 #### Models:
-1) General models: [Download](https://github.com/pereiramemo/ufBGCtoolbox/wiki/files/General_model.RData) and [cross validatoin analysis](https://pereiramemo.shinyapps.io/shiny_app_oms_cv/)
-2) Ocean models (OMRGC + TARA MAGs): [Download](https://github.com/pereiramemo/ufBGCtoolbox/wiki/files/OMs_model.RData) and [cross validatoin analysis](https://pereiramemo.shinyapps.io/shiny_app_general_cv/)
-3) Infunt gut microbiome models (IGD): [Download](https://github.com/pereiramemo/ufBGCtoolbox/wiki/) and [cross validatoin analysis]()
+1) General models: [Download](https://github.com/pereiramemo/ufBGCtoolbox/wiki/files/General_model.RData) and [cross validation analysis](https://pereiramemo.shinyapps.io/shiny_app_general_cv/)
+2) Ocean models (OMRGC + TARA MAGs): [Download](https://github.com/pereiramemo/ufBGCtoolbox/wiki/files/OMs_model.RData) and [cross validation analysis](https://pereiramemo.shinyapps.io/shiny_app_oms_cv/)
+3) Infunt gut microbiome models (IGD): [Download](https://github.com/pereiramemo/ufBGCtoolbox/wiki/) and [cross validation analysis]()
 
