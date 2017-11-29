@@ -145,6 +145,7 @@ Usage: run_bgc_dom_div.bash merge <input directory 1>,<input directory 2>,<input
 -w, --overwrite t or f, overwrite current directory (default f)
 
 ```
+Note: the clustering minimum identity is only used for the rarefaction and diversity modeling. The representative sequences placed in the tree, are obtained from the "run_bgc_dom_div.bash sample" clustering. This way all ODUs are composed of sequences from the same sample.
 
 #### Example
 ```
