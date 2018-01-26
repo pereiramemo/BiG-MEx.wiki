@@ -1,7 +1,7 @@
 ## 1. Introduction
 In this workflow, we will generate the BGC domain and class abundance tables, which are needed to create the BGC class relative counts (RCs) models with [bgcpred](https://github.com/pereiramemo/bgcpred). For this, we will simulate a series of metagenomes based on the Ocean Microbial Reference Gene Catalogue (OM-RGC) (Sunagawa et al., 2015) complete genome sequences. Subsequently, we will compute the number of domain sequences in the simulated metagenomes, and annotate and compute the coverage of the BGC classes in the complete genome sequences (see Figure 1).
 
-[[https://raw.githubusercontent.com/wiki/pereiramemo/ufBGCtoolbox/files/Simulation_workflow_lc.png|alt=octocat]]
+[[https://raw.githubusercontent.com/wiki/pereiramemo/BiGMEx/files/Simulation_workflow_lc.png|alt=octocat]]
 Figure 1. Workflow to create the BGC domain and class abundance matrices based on simulated data.
 
 By using the OM-RGC complete genomes, we aim to construct BGC class RCs models specifically designed for mining marine metagenomic samples. However, you can simulate metagenomes from any type of environment by selecting the appropriate taxonomic profile (e.g. based on OTU tables from previous studies).
@@ -18,7 +18,7 @@ We will use the following tools:
 [UProC](http://uproc.gobics.de/)  
 [FragGeneScan](https://sourceforge.net/projects/fraggenescan/)  
 [Bedtools](http://bedtools.readthedocs.io/en/latest/)  
-[ufBGCtoolbox](https://github.com/pereiramemo/ufBGCtoolbox)  
+[BiG-MEx](https://github.com/pereiramemo/BiGMEx)  
 
 ## 3. Prepare environment
 
@@ -62,7 +62,7 @@ To create a synthetic metagenome, it is first necessary to construct a database 
 
 ```
 wget --directory-prefix=tables \
-https://github.com/pereiramemo/ufBGCtoolbox/wiki/files/OM_reference_genomes_proka.csv
+https://github.com/pereiramemo/BiGMEx/wiki/files/OM_reference_genomes_proka.csv
 wget --directory-prefix=tables \
 ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/assembly_summary.txt
 
@@ -292,7 +292,7 @@ We have the simulations!!! For each metagenome, we have the R1 and R2 fastq file
 
 ## 7. BGC domain annotation
 
-Now we can estimate the domain abundance in each metagenome. In the following code, we will run [FragGeneScan](https://sourceforge.net/projects/fraggenescan/) to predict the Open Reading Frames (ORFs) and then [run_bgc_dom_annt](https://github.com/pereiramemo/ufBGCtoolbox) to annotate the domains.
+Now we can estimate the domain abundance in each metagenome. In the following code, we will run [FragGeneScan](https://sourceforge.net/projects/fraggenescan/) to predict the Open Reading Frames (ORFs) and then [run_bgc_dom_annt](https://github.com/pereiramemo/BiGMEx) to annotate the domains.
 
 ```
 echo "${PROFILES}" | \
@@ -583,5 +583,5 @@ RSCRIPT
 
 ```
 We are finished!!! Now you can import your metagenomes_dom_annot_wide.tsv and ref_genomes_class_cov_wide.tsv tables to [R](https://www.r-project.org/) and create your own models with [bgcpred](https://github.com/pereiramemo/bgcpred) as we show it
-[here](https://rawgit.com/pereiramemo/ufBGCtoolbox/master/machine_leaRning/bgcpred_workflow.html). Enjoy :)
+[here](https://rawgit.com/pereiramemo/BiGMEx/master/machine_leaRning/bgcpred_workflow.html). Enjoy :)
 

@@ -1,29 +1,29 @@
 # Getting started
-## 0. Installing the toolbox
-In case you haven't installed the toolbox yet, in GNU/Linux you can clone the repository in your place of choice, here we will suppose you are on the folder _Projects_ you already created on the first day. First, we will create a folder where we will run the tutorial:
+## 0. Installing BiG-MEx
+In case you haven't installed the tool yet, in GNU/Linux you can clone the repository in your place of choice, here we will suppose you are on the folder _Projects_ you already created on the first day. First, we will create a folder where we will run the tutorial:
 ```bash
 GROUP=group1
-mkdir -p ~/Projects/ufbgc_${GROUP}/
+mkdir -p ~/Projects/bigmex_${GROUP}/
 cd ~/Projects/ufbgc_${GROUP}
 ```
 > Change **group1** for the groups assigned on Sunday
 
-Once we moved into the newly created folder we can clone the repository. This will download the necessary scripts to run the toolbox.
+Once we moved into the newly created folder we can clone the repository. This will download the necessary scripts to run the tool.
 ```bash
-git clone https://github.com/pereiramemo/ufBGCtoolbox.git
-cd ufBGCtoolbox
+git clone https://github.com/pereiramemo/BiGMEx.git
+cd BiGMEx
 ```
 ## 1. Gathering the data
-In this example, we will run the ufBGCtoolbox to analyze three different metagenomic samples of the [Ocean Sampling Day campaign 2014](https://mb3is.megx.net/osd-registry): OSD2, 3 and 4.
+In this example, we will run the BiG-MEx to analyze three different metagenomic samples of the [Ocean Sampling Day campaign 2014](https://mb3is.megx.net/osd-registry): OSD2, 3 and 4.
 
 First, we are going to download the [workable](https://github.com/MicroB3-IS/osd-analysis/wiki/Guide-to-OSD-2014-data) merged and unmerged sequence data from the OSD2014.
 
 ```bash
 URL="http://metagenomics.eu/files/"
 
-BIN="$(readlink -m ~/Projects/ufbgc_${GROUP}/ufBGCtoolbox)"
+BIN="$(readlink -m ~/Projects/ufbgc_${GROUP}/BiGMEx)"
 
-OUTPUT_DIR="$(readlink -m ~/Projects/ufbgc_${GROUP}/ufBGCtoolbox/tutorial/OSD_data/)"
+OUTPUT_DIR="$(readlink -m ~/Projects/ufbgc_${GROUP}/BiGMEx/tutorial/OSD_data/)"
 
 mkdir -p "${OUTPUT_DIR}"
 
@@ -59,7 +59,7 @@ done
 ```
 
 ## 2. Indentifying the BGC domains
-To identify the BGC forming domains, the uf-BGC-toolbox, uses [UProC](http://uproc.gobics.de/) 1.2.0 software (Meinicke, 2014) to classify short-read sequences into BGC domains. UProC has been trained with a manually curated amino acid sequences of 150 antiSMASH hidden Markov model profiles (HMMs) (Weber et al., 2015). The module in ufBGCtoolbox in charge to the domain identification is the **bgc_dom_annot**. The toolbox has a convenient wrapper (**run_bgc_dom_annot.bash**) to call this module through the docker image:
+To identify the BGC forming domains, BiG-MEx, uses [UProC](http://uproc.gobics.de/) 1.2.0 software (Meinicke, 2014) to classify short-read sequences into BGC domains. UProC has been trained with a manually curated amino acid sequences of 150 antiSMASH hidden Markov model profiles (HMMs) (Weber et al., 2015). The module in BiG-MEx in charge to the domain identification is the **bgc_dom_annot**. BiG-MEx has a convenient wrapper (**run_bgc_dom_annot.bash**) to call this module through the docker image:
 
 ```bash
 for i in $( echo "${SAMPLES}" ); do
@@ -90,7 +90,7 @@ osd2  cf_saccharide Glycos_transf_2 1492
 
 ## 3. Assessing domain diversity in our samples
 
-One interesting question to address when analyzing BGCs, is what is the domain diversity in our samples. Samples with a higher diversity might harbor interesting variants with slightly different properties of the BGC classes we are interested. The toolbox includes a module to compute the domain-specific diversity, based on the domain annotation. The analysis consists of the following steps: 
+One interesting question to address when analyzing BGCs, is what is the domain diversity in our samples. Samples with a higher diversity might harbor interesting variants with slightly different properties of the BGC classes we are interested. BiG-MEx includes a module to compute the domain-specific diversity, based on the domain annotation. The analysis consists of the following steps: 
 
 1. Annotated reads are used to construct a targeted assembly of the domains using metaSPAdes 3.11 (Nurk et al., 2013) with default parameters.
 2. Open Reading Frames (ORFs) are predicted on the resulting contigs with FragGeneScan 1.19 (Rho, Tang, & Ye, 2010).
@@ -100,7 +100,7 @@ One interesting question to address when analyzing BGCs, is what is the domain d
 6. Annotated unassembled reads are mapped on the DNS with BWA-MEM 0.7.12 (Li, 2013) and the sequence coverage is estimated. 
 7. Based on this information, the abundance of the ODUs is computed and used to calculate the Shannon diversity index.
 
-In addition to the diversity of the domains, we would also like to know how different are the domains identified in comparison to the reference domains present in the [MIBiG](https://mibig.secondarymetabolites.org/) database. To answer this question, the toolbox includes a workflow where the assembled domains are placed in reference trees based on 65 reference domains. The pipeline does:
+In addition to the diversity of the domains, we would also like to know how different are the domains identified in comparison to the reference domains present in the [MIBiG](https://mibig.secondarymetabolites.org/) database. To answer this question, BiG-MEx includes a workflow where the assembled domains are placed in reference trees based on 65 reference domains. The pipeline does:
 
 1. Phylogenetic placements are performed by aligning a target metagenomic assembled domain to its reference MSA with MAFFT (using --add option)(Yamada, Tomii, & Katoh, 2016).
 2. Subsequently, this extended MSA together with its corresponding reference tree, are used as the input to run pplacer (F. A. Matsen, Kodner, & Armbrust, 2010), which generates the phylogenetic placements.
@@ -111,7 +111,7 @@ As an example for the tutorial we will explore the **acyltransferase** (PKS_AT) 
 
 > Only about 1% of all known molecules are natural products, yet it has been recognized that almost two thirds of all drugs currently in use are at least in part derived from a natural source. This bias is commonly explained with the argument that natural products have co-evolved in the environment for long time periods and have therefore been pre-selected for active structures. Polyketide synthase products include lipids with antibiotic, antifungal, antitumor, and predator-defense properties; however, many of the polyketide synthase pathways that bacteria, fungi and plants commonly use have not yet been characterized. Methods for the detection of novel polyketide synthase pathways in the environment have therefore been developed. Molecular evidence supports the notion that many novel polyketides remain to be discovered from bacterial sources.  
 
-Polyketide synthases look like a nice target to look in our metagenomes. The module from the toolbox to calculate the diversity and perform the phylogenetic placement is **bgc_dom_div** nicely wrapped in the docker image under the script **run_bgc_dom_div.bash**
+Polyketide synthases look like a nice target to look in our metagenomes. The module from BiG-MEx to calculate the diversity and perform the phylogenetic placement is **bgc_dom_div** nicely wrapped in the docker image under the script **run_bgc_dom_div.bash**
 
 We will add the sample name to the  **se_bgc_dom.gz** (UProC output) file from each study (it will result as **se_bgc_dom_osd1.gz**), and we will move it to the working directory, given that we are using Docker, all input files must be in the same directory.
 
@@ -173,13 +173,13 @@ cat OSD_data/out_dom_div_osd2/PKS_KS_summary_model_div_est.tsv
 And the plots of the placements look like:  
 
 <p align="center">
-<b>Placed PKS_KS sequences from sample OSD2</b><a href="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_KS_placements_tree_large_osd2.png"> [Large image]</a> 
-<img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_KS_placements_tree_small_osd2.png">
+<b>Placed PKS_KS sequences from sample OSD2</b><a href="https://github.com/pereiramemo/BiGMEx/blob/master/example/PKS_KS_placements_tree_large_osd2.png"> [Large image]</a> 
+<img src="https://github.com/pereiramemo/BiGMEx/blob/master/example/PKS_KS_placements_tree_small_osd2.png">
 </p>
 
 <p align="center">
-<b>Placed PKS_AT sequences from sample OSD2</b><a href="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_placements_tree_large_osd2.png"> [Large image]</a> 
-<img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_placements_tree_small_osd2.png">
+<b>Placed PKS_AT sequences from sample OSD2</b><a href="https://github.com/pereiramemo/BiGMEx/blob/master/example/PKS_AT_placements_tree_large_osd2.png"> [Large image]</a> 
+<img src="https://github.com/pereiramemo/BiGMEx/blob/master/example/PKS_AT_placements_tree_small_osd2.png">
 </p>
 
 We can explore our log files to gather extra information (we need to implement a better way), for example if we do:
@@ -235,13 +235,13 @@ out_dom_div_osd4|2.61976370188556|0.489710021233121
 To compare the domain diversity between samples, we have the rarefaction plot `OSD_DATA/out_dom_merged_div_osd_PKS_AT/PKS_AT_rare_div_est.pdf`  
 
 <p align="center">
-<b>Shannon diversity rarefaction plot <img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_rare_div_est.png">
+<b>Shannon diversity rarefaction plot <img src="https://github.com/pereiramemo/BiGMEx/blob/master/example/PKS_AT_rare_div_est.png">
 </p>
 
 We also have the modeled diversity plot `OSD_DATA/out_dom_merged_div_osd_PKS_AT/PKS_AT_model_div_est.pdf`  
 
 <p align="center">
-<b>Shannon diversity model plot <img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_model_div_est.png">
+<b>Shannon diversity model plot <img src="https://github.com/pereiramemo/BiGMEx/blob/master/example/PKS_AT_model_div_est.png">
 </p>
 
 
@@ -249,8 +249,8 @@ It may be useful to analyze the phylogenteic placement of all the samples togeht
 
 
 <p align="center">
-<b>Placed PKS_AT sequences from all samples </b><a href="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_placements_tree.pdf"> [Large image]</a> 
-<img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/PKS_AT_placements_tree.png">
+<b>Placed PKS_AT sequences from all samples </b><a href="https://github.com/pereiramemo/BiGMEx/blob/master/example/PKS_AT_placements_tree.pdf"> [Large image]</a> 
+<img src="https://github.com/pereiramemo/BiGMEx/blob/master/example/PKS_AT_placements_tree.png">
 </p>
 
 
@@ -275,15 +275,15 @@ done
 You will find the predicted RC table an plots under `OSD_DATA/out_class_pred_osdx/`   
 
 <p align="center">
-<b>OSD2 <img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/bgc_class_pred_osd2.png">
+<b>OSD2 <img src="https://github.com/pereiramemo/BiGMEx/blob/master/example/bgc_class_pred_osd2.png">
 </p>
 
 <p align="center">
-<b>OSD3 <img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/bgc_class_pred_osd3.png">
+<b>OSD3 <img src="https://github.com/pereiramemo/BiGMEx/blob/master/example/bgc_class_pred_osd3.png">
 </p>
 
 <p align="center">
-<b>OSD4 <img src="https://github.com/pereiramemo/ufBGCtoolbox/blob/master/example/bgc_class_pred_osd4.png">
+<b>OSD4 <img src="https://github.com/pereiramemo/BiGMEx/blob/master/example/bgc_class_pred_osd4.png">
 </p>
 
 
