@@ -513,23 +513,28 @@ Now we can compute the coverage of the BGC classes with the [genomecoveragebed](
 echo "${PROFILES}" | \
 while read P; do
 
-  PREFIX=ref_genomes_coverage/$( basename "${P}" .mprf );
   SAMPLE=$( basename "${P}" .mprf );
+  PREFIX="${OUTPUT_DIR}"/ref_genomes_coverage/"${SAMPLE}";
 
   # get coverage histogram
   "${genomecoveragebed}" -ibam "${PREFIX}/${SAMPLE}".sorted.markdup.bam > \
   "${PREFIX}/${SAMPLE}"-coverage.hist
 
+  #############################################################################
   # Compute BGC class coverage as sum( frec*cov )
   # There is no border condition (i.e. END) because the last coverage
   # is always "genome".
   # The coverage of sequences with double classifications
   # (e.g. "terpene-otherks") is repeated for each class.
+  #############################################################################
+
+
   awk 'BEGIN { FS="\t"; OFS="\t" } {
-    if ($1 != "genome" ) {
+
       if ( $1 != BGC  && NR > 1) {
         BGC_name_only=BGC
-        BGC_name_only=gensub(/^[0-9]+-cl:(.*):.*/,"\\1",BGC_name_only)
+
+        BGC_name_only = gensub(/^[0-9]+:cl:(.*):.*/,"\\\1","",BGC_name_only)
 
         if (BGC_name_only ~ "-" ) {
           N = split(BGC_name_only,BGC_array,"-")
@@ -538,15 +543,17 @@ while read P; do
           }
         } else {
           print BGC_name_only,COV
-          COV=0
         }
+        COV=0
       }
+
       BGC=$1
       DEPTH=$2
       FRAC=$5
       COV=DEPTH*FRAC + COV
-    }
-  }' "${PREFIX}/${SAMPLE}"-coverage.hist > "${PREFIX}/${SAMPLE}"-coverage.table
+
+    }'  "${PREFIX}/${SAMPLE}"-coverage.hist > "${PREFIX}/${SAMPLE}"-coverage.table
+
 done
 
 ```
