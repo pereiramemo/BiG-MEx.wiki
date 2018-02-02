@@ -13,7 +13,7 @@ General_model.RData out_class_pred \
 #### Environment-specific models:
 1) General models: [Download](https://github.com/pereiramemo/BiGMEx/wiki/files/General_model.RData) and [cross validation analysis](https://pereiramemo.shinyapps.io/shiny_app_general_cv/)
 2) Ocean models (OMRGC): [Download](https://github.com/pereiramemo/BiGMEx/wiki/files/OMs_model.RData) and [cross validation analysis](https://pereiramemo.shinyapps.io/shiny_app_oms_cv/)
-3) Infunt gut microbiome models (IGD): [Download](https://github.com/pereiramemo/BiGMEx/wiki/) and [cross validation analysis]()
+3) Infunt gut microbiome models (IGD): [Download](https://github.com/pereiramemo/BiGMEx/wiki/files/IGD_model.RData) and [cross validation analysis](https://pereiramemo.shinyapps.io/shiny_app_igd_cv/)
 
 #### Taxon-specific models:
 1) Streptomyces models: [Download](https://github.com/pereiramemo/BiGMEx/wiki/files/Streptomyces_model.RData) and [cross validation analysis](https://pereiramemo.shinyapps.io/shiny_app_streptomyces_cv/)
