@@ -285,7 +285,7 @@ You will find the predicted RC table an plots under `OSD_DATA/out_class_pred_osd
 </p>
 
 <p align="center">
-<b>OSD4</b>
+<b>OSD4 lala</b>
 <img src="https://github.com/pereiramemo/BiGMEx/blob/master/example/bgc_class_pred_osd4.png">
 </p>
 
