@@ -2,15 +2,12 @@ The secondary metabolism (SM) of microorganisms comprises a large diversity of f
 
 Although, the identification of BGCs in sequenced genomes has been an active area of research (e.g. Cimermancic et al., 2014; Weber et al., 2015; Blin et al., 2016) there is a huge reservoir of microbial functional diversity in the environment that is not represented in sequenced genome databases (Wilson & Piel, 2013). Metagenomics offers a unique opportunity to mine microbial taxa from a wide range of environments for novel BGCs (Medema & Fischbach, 2015). However, our ability to exploit this data is hindered by computational limitations. Mainly, this derives from the complexity and high volume of metagenomic data, and the fact that current sequencing technologies produce sequence reads orders of magnitude shorter in length compared to full-length BGC nucleotide sequences (Wilson & Piel, 2013). 
 
-To overcome this limitation, we developed BiG-MEx: an ultra-fast biosynthetic gene cluster metagenomic exploration tool. BiG-MEx consists of three modules: 
-1. fast identification of BGC protein domains 
-2. BGC domain-specific diversity analysis 
-3. BGC class relative count (RC) predictions 
+To address such limitations, we developed the ultra-fast biosynthetic gene cluster metagenomic exploration tool (BiG-MEx). BiG-MEx consists of three modules for the mining of domain and full-length BGCs sequences:
 
-Currently, BiG-MEx includes: 
-. 150 BGC domains representing 44 different BGC classes 
-. The reference phylogeny for 54 BGC domains to generate the phylogenetic placement
-. Four environment and taxon-specific BGCs class RC prediction models
+1. Fast identification of  150 biosynthetic protein domains (representing 44 BGC classes) from short-read sequence data; 
+2. Domain-based phylogenomic analysis of biosynthetic diversity; In this module, we included the reference phylogenies of 54 different domains to perform the phylogenetic placement.
+3. Machine-learning prediction models of relative counts (RCs) of BGC classes and subclasses; To generate these models, we exploit the conserved patterns in the domain architecture of BGCs. We provide environment and taxon-specific BGCs class RC prediction models.
+
 
 ### Bibliography
 
