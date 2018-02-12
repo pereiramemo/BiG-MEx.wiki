@@ -7,7 +7,10 @@ To overcome this limitation, we developed BiG-MEx: an ultra-fast biosynthetic ge
 2. BGC domain-specific diversity analysis 
 3. BGC class relative count (RC) predictions 
 
-We used a machine learning approach to create prediction models which exploit conserved patterns in the domain architecture of BGC classes. Currently, BiG-MEx includes 150 BGC domains and RC prediction models for 24 BGC classes designed for the analysis of marine metagenomic data.
+Currently, BiG-MEx includes: 
+. 150 BGC domains representing 44 different BGC classes 
+. The reference phylogeny for 54 BGC domains to generate the phylogenetic placement
+. Four environment and taxon-specific BGCs class RC prediction models
 
 ### Bibliography
 
