@@ -8,7 +8,7 @@ Before running BiG-MEx it is necessary to install [docker](https://www.docker.co
 
 Then just clone the github repository:
 ```
-git clone git@github.com:pereiramemo/BiGMEx.git
+git clone git@github.com:pereiramemo/BiG-MEx.git
 ```
 
 All four images are in [dockerhub](https://hub.docker.com/). These will be downloaded automatically the first time you run the scripts. The download may take a few minutes, since the images contain a considerable amount of data.
