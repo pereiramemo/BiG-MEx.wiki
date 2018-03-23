@@ -10,8 +10,8 @@ cd ~/Projects/ufbgc_${GROUP}
 
 Once we moved into the newly created folder we can clone the repository. This will download the necessary scripts to run the tool.
 ```bash
-git clone https://github.com/pereiramemo/BiGMEx.git
-cd BiGMEx
+git clone https://github.com/pereiramemo/BiG-MEx.git
+cd BiG-MEx
 ```
 ## 1. Gathering the data
 In this example, we will run the BiG-MEx to analyze three different metagenomic samples of the [Ocean Sampling Day campaign 2014](https://mb3is.megx.net/osd-registry): OSD2, 3 and 4.
@@ -21,9 +21,9 @@ First, we are going to download the [workable](https://github.com/MicroB3-IS/osd
 ```bash
 URL="http://metagenomics.eu/files/"
 
-BIN="$(readlink -m ~/Projects/ufbgc_${GROUP}/BiGMEx)"
+BIN="$(readlink -m ~/Projects/ufbgc_${GROUP}/BiG-MEx)"
 
-OUTPUT_DIR="$(readlink -m ~/Projects/ufbgc_${GROUP}/BiGMEx/tutorial/OSD_data/)"
+OUTPUT_DIR="$(readlink -m ~/Projects/ufbgc_${GROUP}/BiG-MEx/tutorial/OSD_data/)"
 
 mkdir -p "${OUTPUT_DIR}"
 
@@ -173,13 +173,13 @@ cat OSD_data/out_dom_div_osd2/PKS_KS_summary_model_div_est.tsv
 And the plots of the placements look like:  
 
 <p align="center">
-<b>Placed PKS_KS sequences from sample OSD2</b><a href="https://github.com/pereiramemo/BiGMEx/blob/master/example/PKS_KS_placements_tree_large_osd2.png"> [Large image]</a> 
-<img src="https://github.com/pereiramemo/BiGMEx/blob/master/example/PKS_KS_placements_tree_small_osd2.png">
+<b>Placed PKS_KS sequences from sample OSD2</b><a href="https://github.com/pereiramemo/BiG-MEx/blob/master/example/PKS_KS_placements_tree_large_osd2.png"> [Large image]</a> 
+<img src="https://github.com/pereiramemo/BiG-MEx/blob/master/example/PKS_KS_placements_tree_small_osd2.png">
 </p>
 
 <p align="center">
-<b>Placed PKS_AT sequences from sample OSD2</b><a href="https://github.com/pereiramemo/BiGMEx/blob/master/example/PKS_AT_placements_tree_large_osd2.png"> [Large image]</a> 
-<img src="https://github.com/pereiramemo/BiGMEx/blob/master/example/PKS_AT_placements_tree_small_osd2.png">
+<b>Placed PKS_AT sequences from sample OSD2</b><a href="https://github.com/pereiramemo/BiG-MEx/blob/master/example/PKS_AT_placements_tree_large_osd2.png"> [Large image]</a> 
+<img src="https://github.com/pereiramemo/BiG-MEx/blob/master/example/PKS_AT_placements_tree_small_osd2.png">
 </p>
 
 We can explore our log files to gather extra information (we need to implement a better way), for example if we do:
@@ -235,13 +235,13 @@ out_dom_div_osd4|2.61976370188556|0.489710021233121
 To compare the domain diversity between samples, we have the rarefaction plot `OSD_DATA/out_dom_merged_div_osd_PKS_AT/PKS_AT_rare_div_est.pdf`  
 
 <p align="center">
-<b>Shannon diversity rarefaction plot <img src="https://github.com/pereiramemo/BiGMEx/blob/master/example/PKS_AT_rare_div_est.png">
+<b>Shannon diversity rarefaction plot <img src="https://github.com/pereiramemo/BiG-MEx/blob/master/example/PKS_AT_rare_div_est.png">
 </p>
 
 We also have the modeled diversity plot `OSD_DATA/out_dom_merged_div_osd_PKS_AT/PKS_AT_model_div_est.pdf`  
 
 <p align="center">
-<b>Shannon diversity model plot <img src="https://github.com/pereiramemo/BiGMEx/blob/master/example/PKS_AT_model_div_est.png">
+<b>Shannon diversity model plot <img src="https://github.com/pereiramemo/BiG-MEx/blob/master/example/PKS_AT_model_div_est.png">
 </p>
 
 
@@ -249,8 +249,8 @@ It may be useful to analyze the phylogenteic placement of all the samples togeht
 
 
 <p align="center">
-<b>Placed PKS_AT sequences from all samples </b><a href="https://github.com/pereiramemo/BiGMEx/blob/master/example/PKS_AT_placements_tree.pdf"> [Large image]</a> 
-<img src="https://github.com/pereiramemo/BiGMEx/blob/master/example/PKS_AT_placements_tree.png">
+<b>Placed PKS_AT sequences from all samples </b><a href="https://github.com/pereiramemo/BiG-MEx/blob/master/example/PKS_AT_placements_tree.pdf"> [Large image]</a> 
+<img src="https://github.com/pereiramemo/BiG-MEx/blob/master/example/PKS_AT_placements_tree.png">
 </p>
 
 
@@ -276,17 +276,17 @@ You will find the predicted RC table an plots under `OSD_DATA/out_class_pred_osd
 
 **OSD2**
 <p align="center">
-  <img src="https://github.com/pereiramemo/BiGMEx/blob/master/example/bgc_class_pred_osd2.png">
+  <img src="https://github.com/pereiramemo/BiG-MEx/blob/master/example/bgc_class_pred_osd2.png">
 </p>
 
 **OSD3**
 <p align="center">
-  <img src="https://github.com/pereiramemo/BiGMEx/blob/master/example/bgc_class_pred_osd3.png">
+  <img src="https://github.com/pereiramemo/BiG-MEx/blob/master/example/bgc_class_pred_osd3.png">
 </p>
 
 **OSD4**
 <p align="center">
-  <img src="https://github.com/pereiramemo/BiGMEx/blob/master/example/bgc_class_pred_osd4.png">
+  <img src="https://github.com/pereiramemo/BiG-MEx/blob/master/example/bgc_class_pred_osd4.png">
 </p>
 
 
