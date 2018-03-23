@@ -1,14 +1,17 @@
 Currently, we provide a general model and two environment-specific models (more to come in the future).
 
-Note: You can use any of these models with run_bgc_class_pred. Assuming you already created the out_dom_annot/counts.tbl file:
+Note: You can use any of these models with **run_bgc_class_pred**. Assuming you already created the **counts.tbl** file:
 ```
 ./run_bgc_class_pred.bash \
-out_dom_annot/counts.tbl \
-General_model.RData out_class_pred \
+  counts.tbl \
+  General_model.RData \
+  out_class_pred \
 --overwrite t \
 --verbose t
 
 ```
+
+Note2: Since we are using Docker, make sure **counts.tbl** and **General_model.RData** are in the same folder.
 
 #### Environment-specific models:
 1) General models. Reference taxonomy: random sampling from [RefSeq database](https://www.ncbi.nlm.nih.gov/refseq/). [Download](https://github.com/pereiramemo/BiG-MEx/wiki/files/General_model.RData) and [cross validation analysis](https://pereiramemo.shinyapps.io/shiny_app_general_cv/)
