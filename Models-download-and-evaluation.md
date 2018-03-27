@@ -14,12 +14,18 @@ Note: You can use any of these models with **run_bgc_class_pred**. Assuming you 
 Note2: Since we are using Docker, make sure **counts.tbl** and **General_model.RData** are in the same folder.
 
 #### Environment-specific models:
-1) **General**. Reference taxonomy: random sampling from [RefSeq database](https://www.ncbi.nlm.nih.gov/refseq/). Models [download](https://github.com/pereiramemo/BiG-MEx/wiki/files/General_model.RData) and [cross validation (CV)](https://pereiramemo.shinyapps.io/shiny_app_general_cv/).
-2) **Mairine**. Reference taxonomy: [Ocean Microbial Reference Gene Catalog (OM-RGC)](http://ocean-microbiome.embl.de/companion.html). Models [download](https://github.com/pereiramemo/BiG-MEx/wiki/files/OMs_model.RData) and [CV.](https://pereiramemo.shinyapps.io/shiny_app_oms_cv/).
-3) **Human infant gut**. Reference taxonomy: [Sharon et al., 2013](https://ggkbase.berkeley.edu/carrol/organisms). Models [download](https://github.com/pereiramemo/BiG-MEx/wiki/files/IGD_model.RData) and [CV](https://pereiramemo.shinyapps.io/shiny_app_igd_cv/).
-4) **Human gastrointestinal tract**. Reference taxonomy: [HMP](https://hmpdacc.org/) genome sequences. Models [download](https://github.com/pereiramemo/BiG-MEx/wiki/files/HMP_GIT_model.RData) and [CV](https://pereiramemo.shinyapps.io/shiny_app_HMP_GIT_CV/).
-5) **Human oralcavity**. Reference taxonomy: HMP genome sequences. Models [download](https://github.com/pereiramemo/BiG-MEx/wiki/files/HMP_ORAL_model.RData) and [CV](https://pereiramemo.shinyapps.io/shiny_hmp_oral_cv/).
-6) **Human urogenital tract**. Reference taxonomy: HMP genome sequences. Models [download](https://github.com/pereiramemo/BiG-MEx/wiki/files/HMP_UGT_model.RData) and [CV](https://pereiramemo.shinyapps.io/shiny_hmp_ugt_cv/).
+1) **General**. Reference taxonomy: random sampling from [RefSeq database](https://www.ncbi.nlm.nih.gov/refseq/).  
+Models [download](https://github.com/pereiramemo/BiG-MEx/wiki/files/General_model.RData) and [cross validation (CV)](https://pereiramemo.shinyapps.io/shiny_app_general_cv/).
+2) **Mairine**. Reference taxonomy: [Ocean Microbial Reference Gene Catalog (OM-RGC)](http://ocean-microbiome.embl.de/companion.html).  
+Models [download](https://github.com/pereiramemo/BiG-MEx/wiki/files/OMs_model.RData) and [CV](https://pereiramemo.shinyapps.io/shiny_app_oms_cv/).
+3) **Human infant gut**. Reference taxonomy: [Sharon et al., 2013](https://ggkbase.berkeley.edu/carrol/organisms).  
+Models [download](https://github.com/pereiramemo/BiG-MEx/wiki/files/IGD_model.RData) and [CV](https://pereiramemo.shinyapps.io/shiny_app_igd_cv/).
+4) **Human gastrointestinal tract**. Reference taxonomy: [HMP](https://hmpdacc.org/) genome sequences.  
+Models [download](https://github.com/pereiramemo/BiG-MEx/wiki/files/HMP_GIT_model.RData) and [CV](https://pereiramemo.shinyapps.io/shiny_app_HMP_GIT_CV/).
+5) **Human oralcavity**. Reference taxonomy: HMP genome sequences.  
+Models [download](https://github.com/pereiramemo/BiG-MEx/wiki/files/HMP_ORAL_model.RData) and [CV](https://pereiramemo.shinyapps.io/shiny_hmp_oral_cv/).
+6) **Human urogenital tract**. Reference taxonomy: HMP genome sequences.  
+Models [download](https://github.com/pereiramemo/BiG-MEx/wiki/files/HMP_UGT_model.RData) and [CV](https://pereiramemo.shinyapps.io/shiny_hmp_ugt_cv/).
 
 #### Taxon-specific models:
 1) **Streptomyces**. Reference genomes taken from [RefSeq database](https://www.ncbi.nlm.nih.gov/refseq/). Models [download](https://github.com/pereiramemo/BiG-MEx/wiki/files/Streptomyces_model.RData) and [CV](https://pereiramemo.shinyapps.io/shiny_app_streptomyces_cv/).
