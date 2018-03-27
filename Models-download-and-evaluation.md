@@ -23,7 +23,7 @@ Note2: Since we are using Docker, make sure **counts.tbl** and **General_model.R
 4) **Human gastrointestinal tract**. Reference taxonomy: [HMP](https://hmpdacc.org/) genome sequences.  
 [Download](https://github.com/pereiramemo/BiG-MEx/wiki/files/HMP_GIT_model.RData) and [CV](https://pereiramemo.shinyapps.io/shiny_app_HMP_GIT_CV/).
 5) **Human oralcavity**. Reference taxonomy: HMP genome sequences.  
-[Download](https://github.com/pereiramemo/BiG-MEx/wiki/files/HMP_ORAL_model.RData) and [CV](https://pereiramemo.shinyapps.io/shiny_hmp_oral_cv/).
+[Download](https://github.com/pereiramemo/BiG-MEx/wiki/files/HMP_Oral_model.RData) and [CV](https://pereiramemo.shinyapps.io/shiny_hmp_oral_cv/).
 6) **Human urogenital tract**. Reference taxonomy: HMP genome sequences.  
 [Download](https://github.com/pereiramemo/BiG-MEx/wiki/files/HMP_UGT_model.RData) and [CV](https://pereiramemo.shinyapps.io/shiny_hmp_ugt_cv/).
 
