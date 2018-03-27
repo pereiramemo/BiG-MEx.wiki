@@ -22,4 +22,4 @@ Note2: Since we are using Docker, make sure **counts.tbl** and **General_model.R
 6) **Human urogenital tract**. Reference taxonomy: HMP genome sequences. [Download](https://github.com/pereiramemo/BiG-MEx/wiki/files/HMP_UGT_model.RData) and [cross validation analysis](https://pereiramemo.shinyapps.io/shiny_hmp_ugt_cv/)
 
 #### Taxon-specific models:
-1) Streptomyces models. Reference genomes taken from [RefSeq database](https://www.ncbi.nlm.nih.gov/refseq/). [Download](https://github.com/pereiramemo/BiG-MEx/wiki/files/Streptomyces_model.RData) and [cross validation analysis](https://pereiramemo.shinyapps.io/shiny_app_streptomyces_cv/)
+1) **Streptomyces**. Reference genomes taken from [RefSeq database](https://www.ncbi.nlm.nih.gov/refseq/). [Download](https://github.com/pereiramemo/BiG-MEx/wiki/files/Streptomyces_model.RData) and [cross validation analysis](https://pereiramemo.shinyapps.io/shiny_app_streptomyces_cv/)
