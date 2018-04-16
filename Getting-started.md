@@ -257,7 +257,7 @@ It may be useful to analyze the phylogenteic placement of all the samples togeht
 
 ## 4. run the BCG class model predictions 
 
-Lastly, we will run the bgc_class_pred image. Using the BGC domains previously annotated as an input, this image generates a abundance prediction for 24 BGC classes using the [bgcpred](https://github.com/pereiramemo/bgcpred) R package.
+Lastly, we will run the bgc_class_pred image. Using the BGC domains previously annotated as an input, this image generates an abundance prediction for 24 BGC classes using the [bgcpred](https://github.com/pereiramemo/bgcpred) R package.
 
 
 ```bash
