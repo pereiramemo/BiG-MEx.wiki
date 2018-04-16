@@ -1,6 +1,6 @@
-Currently, we provide a general model and two environment-specific models (more to come in the future).
+#### Here you can download and check the cross validation (CV) analysis.
 
-Note: You can use any of these models with **run_bgc_class_pred**. Assuming you already created the **counts.tbl** file:
+You can use these models with **run_bgc_class_pred**. Assuming you already created the **counts.tbl** file:
 ```
 ./run_bgc_class_pred.bash \
   counts.tbl \
@@ -11,11 +11,11 @@ Note: You can use any of these models with **run_bgc_class_pred**. Assuming you 
 
 ```
 
-Note2: Since we are using Docker, make sure **counts.tbl** and **General_model.RData** are in the same folder.
+Note: Since we are using Docker, make sure **counts.tbl** and **General_model.RData** are in the same folder.
 
 #### Environment-specific models:
 1) **General**. Reference taxonomy: random sampling from [RefSeq database](https://www.ncbi.nlm.nih.gov/refseq/).  
-[Download](https://github.com/pereiramemo/BiG-MEx/wiki/files/General_model.RData) and [cross validation (CV)](https://pereiramemo.shinyapps.io/shiny_app_general_cv/).
+[Download](https://github.com/pereiramemo/BiG-MEx/wiki/files/General_model.RData) and [(CV)](https://pereiramemo.shinyapps.io/shiny_app_general_cv/).
 2) **Mairine**. Reference taxonomy: [Ocean Microbial Reference Gene Catalog (OM-RGC)](http://ocean-microbiome.embl.de/companion.html).  
 [Download](https://github.com/pereiramemo/BiG-MEx/wiki/files/OMs_model.RData) and [CV](https://pereiramemo.shinyapps.io/shiny_app_oms_cv/).
 3) **Human infant gut**. Reference taxonomy: [Sharon et al., 2013](https://ggkbase.berkeley.edu/carrol/organisms).  
