@@ -189,7 +189,7 @@ Usage: run_bgc_class_pred.bash <input file> <input models> <output directory> <o
   [-h|--help] [-nc|--no-convert t|f] [-v|--verbose t|f] [-w|--overwrite t|f]
  
 -h, --help      print this help
--nc, --no-convert       t or f, do not convert to relative counts (default f)
+-c,--convert2relative  t or f, convert prfile to relative counts (default f)
 -v,--verbose    t or f, run verbosely (default f)
 -w, --overwrite t or f, overwrite current directory (default f)
 
