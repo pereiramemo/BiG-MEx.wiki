@@ -6,7 +6,7 @@ To address such limitations, we developed the ultra-fast biosynthetic gene clust
 
 1. Fast identification of  150 biosynthetic protein domains (representing 44 BGC classes) from short-read sequence data; 
 2. Domain-based phylogenomic analysis of biosynthetic diversity; In this module, we included the reference phylogenies of 54 different domains to perform the phylogenetic placement.
-3. Machine-learning prediction models of relative counts (abundances) of BGC classes and subclasses; To generate these models, we exploit the conserved patterns in the domain architecture of BGCs. We provide environment and taxon-specific BGCs class abundance prediction models.
+3. Machine-learning prediction models of BGC class and subclass abundance; To generate these models, we exploit the conserved patterns in the domain architecture of BGCs. We provide environment- and taxon-specific BGCs class abundance prediction models.
 
 
 ### Bibliography
