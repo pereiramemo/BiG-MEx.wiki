@@ -272,7 +272,7 @@ done
 
 ```
 
-You will find the predicted abundance table an plots under `OSD_DATA/out_class_pred_osdx/`   
+You will find the predicted abundance table and plots under `OSD_DATA/out_class_pred_osdx/`   
 
 **OSD2**
 <p align="center">
