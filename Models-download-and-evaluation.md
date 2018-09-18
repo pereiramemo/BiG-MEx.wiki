@@ -14,7 +14,7 @@ Note: Since we are using Docker, make sure **counts.tbl** and **General_model.RD
 #### Environment-specific models:
 1) **General**. Reference taxonomy: random sampling from [RefSeq database](https://www.ncbi.nlm.nih.gov/refseq/).  
 [Download](https://github.com/pereiramemo/BiG-MEx/wiki/files/General_model.RData) and [(CV)](https://pereiramemo.shinyapps.io/shiny_app_general_cv/).
-2) **Mairine**. Reference taxonomy: [Ocean Microbial Reference Gene Catalog (OM-RGC)](http://ocean-microbiome.embl.de/companion.html).  
+2) **Marine**. Reference taxonomy: [Ocean Microbial Reference Gene Catalog (OM-RGC)](http://ocean-microbiome.embl.de/companion.html).  
 [Download](https://github.com/pereiramemo/BiG-MEx/wiki/files/OMs_model.RData) and [CV](https://pereiramemo.shinyapps.io/shiny_app_oms_cv/).
 3) **Human infant gut**. Reference taxonomy: [Sharon et al., 2013](https://ggkbase.berkeley.edu/carrol/organisms).  
 [Download](https://github.com/pereiramemo/BiG-MEx/wiki/files/IGD_model.RData) and [CV](https://pereiramemo.shinyapps.io/shiny_app_igd_cv/).
