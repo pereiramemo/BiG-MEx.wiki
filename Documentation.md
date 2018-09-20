@@ -83,9 +83,6 @@ Usage: run_bgc_dom_div.bash sample <input file> <R1> <R2> <SR> <output directory
 -w, --overwrite t or f, overwrite current directory (default f)
 
 ```
-Note: the BGC reference domain sequences have the following format:  
-**[ACC]-[COUNT]-[PROD]-[ABUND]**  
-where ACC is the BGC MIBiG accession, COUNT is the domain annotation count within the BGC sequence, PROD is the main product name, and ABUND is the abundance of the domain after clustering.
 
 #### Example
 ```
@@ -119,6 +116,10 @@ For each domain we get the following files found in `out_dom_div`:
 - **PKS_AT_tree_data/PKS_AT_query.jplace**: Phylogenetic tree including the placed domain sequences in jplace format.  
 - **PKS_AT_tree_data/PKS_AT_query.newick**: Phylogenetic tree including the placed domain sequences in newick format.  
 - **PKS_AT_tree_data/ref_added_query.align.fasta**: Multiple sequence alignement of domain sequences against the reference sequences.  
+
+Note: the BGC reference domain sequences have the following format:  
+**[ACC]-[COUNT]-[PROD]-[ABUND]**  
+where ACC is the BGC MIBiG accession, COUNT is the domain annotation count within the BGC sequence, PROD is the main product name, and ABUND is the abundance of the domain after clustering.
 
 #### See help: merge mode
 ```
