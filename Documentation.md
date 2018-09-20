@@ -83,7 +83,7 @@ Usage: run_bgc_dom_div.bash sample <input file> <R1> <R2> <SR> <output directory
 -w, --overwrite t or f, overwrite current directory (default f)
 
 ```
-Note: the BGC reference domain sequences have the following format: 
+Note: the BGC reference domain sequences have the following format:  
 [ACC]-[COUNT]-[PROD]-[ABUND], where
 ACC is the BGC MIBiG accession  
 COUNT is the domain annotation count within the BGC sequence  
