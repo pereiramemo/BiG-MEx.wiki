@@ -3,7 +3,7 @@ The run_bgc_\*.bash scripts included in BiG-MEx run docker images, which include
 Note:  Expected running times for processing a one million reads metagenome in a desktop computer using two threads:
 run_bgc_dom_annot.bash: ~5 minutes
 run_bgc_dom_div.bash sample: ~1.5 minutes per domain
-run_bgc_class_pred.bash: ~5 seconds.
+run_bgc_class_pred.bash: ~5 seconds
 
 ### 1. bgc-dom-annot
 This first module runs [UProC](http://uproc.gobics.de/) using a BGC domain database. It takes as an input metagenomic unassembled data and outputs a BGC domain abundance profile table.
