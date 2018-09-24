@@ -257,23 +257,25 @@ It may be useful to analyze the phylogenteic placement of all the samples togeht
 
 ## 4. run the BCG class model predictions 
 
-Lastly, we will run the bgc_class_pred image. Using the BGC domains previously annotated as an input, this image generates the BGC class abundance prediction using the [bgcpred](https://github.com/pereiramemo/bgcpred) R package. For this, we will use the Marine-RM models, which can be downloaded from here https://github.com/pereiramemo/BiG-MEx/wiki/Models-download-and-evaluation.
+Lastly, we will run the bgc_class_pred image. Using the BGC domains previously annotated as an input, this image generates the BGC class abundance prediction using the [bgcpred](https://github.com/pereiramemo/bgcpred) R package. For this, we will use the Marine-RM models, which can be downloaded from [here](https://github.com/pereiramemo/BiG-MEx/wiki/Models-download-and-evaluation).
  
-Download the models:
+Download the models.
 ```bash
 wget -P "${OUTPUT_DIR}" \
 https://github.com/pereiramemo/BiG-MEx/wiki/files/Marine-RM_model.RData
 
 ```
 
-Since we are using Docker counts.tbl and Marin-RM_model.RData have to be in the same folder.
+Since we are using Docker, the counts.tbl and Marin-RM_model.RData have to be in the same folder.
 
 ```bash
 for i in $( echo "${SAMPLES}" ); do
-  cp "${OUTPUT_DIR}/out_dom_annot_osd${i}/counts.tbl" "${OUTPUT_DIR}/counts_osd${i}.tbl"
+  cp "${OUTPUT_DIR}/out_dom_annot_osd${i}/counts.tbl" \
+  "${OUTPUT_DIR}/counts_osd${i}.tbl"
 done
 
 ```
+Predict the BGC class abundance profiles.
 
 ```bash
 
