@@ -192,7 +192,7 @@ we will learn that there are not enough PKS_KS sequences in sample OSD4 to perfo
 Now the results are split by sample, this can be useful to answer certain questions, but being able the combine multiple samples will help us to get a better understanding of what's going on in our set of metagenomes. We can use the generated output by the __sample__ mode and merge our results with the wrapper of **bgc_dom_div** in **merge** mode as follows. First for the PKS_KS domain:
 
 ```bash
-sudo "${BIN}/run_bgc_dom_div.bash" merge \
+"${BIN}/run_bgc_dom_div.bash" merge \
 "${OUTPUT_DIR}/out_dom_div_osd2","${OUTPUT_DIR}/out_dom_div_osd3" \
 "${OUTPUT_DIR}/out_dom_merged_div_osd_PKS_KS" \
 --domain PKS_KS \
@@ -206,7 +206,7 @@ sudo "${BIN}/run_bgc_dom_div.bash" merge \
 ```
 And for the PKS_AT domain:
 ```bash
-sudo "${BIN}/run_bgc_dom_div.bash" merge \
+"${BIN}/run_bgc_dom_div.bash" merge \
 "${OUTPUT_DIR}/out_dom_div_osd2","${OUTPUT_DIR}/out_dom_div_osd3",\
 "${OUTPUT_DIR}/out_dom_div_osd4" \
 "${OUTPUT_DIR}/out_dom_merged_div_osd_PKS_AT" \
@@ -263,7 +263,7 @@ Lastly, we will run the bgc_class_pred image. Using the BGC domains previously a
 ```bash
 for i in $( echo "${SAMPLES}" ); do
 
-sudo "${BIN}/run_bgc_class_pred.bash" \
+  "${BIN}/run_bgc_class_pred.bash" \
   "${OUTPUT_DIR}/out_dom_annot_osd${i}/counts.tbl" \
    "${OUTPUT_DIR}/out_class_pred_osd${i}" \
    --verbose t
