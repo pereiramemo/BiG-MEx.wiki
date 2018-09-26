@@ -16,64 +16,39 @@ cd BiG-MEx
 ## 1. Gathering the data
 In this example, we will run the BiG-MEx to analyze three different metagenomic samples of the [Ocean Sampling Day campaign 2014](https://mb3is.megx.net/osd-registry): OSD2, 3 and 4.
 
-First, we are going to download the [workable](https://github.com/MicroB3-IS/osd-analysis/wiki/Guide-to-OSD-2014-data) merged and unmerged sequence data from the OSD2014.
+First, we are going to download the data. For this example, we will use three samples of the [Ocean Sampling Day 2014 dataset](https://github.com/MicroB3-IS/osd-analysis/wiki/Guide-to-OSD-2014-data). We will download merged and unmerged sequence data.
 
 ```bash
-URL="http://metagenomics.eu/files/"
-
+URL="https://owncloud.mpi-bremen.de/index.php/s/HmZpbblER3ASEuv/download"
 BIN="$(readlink -m ~/Projects/ufbgc_${GROUP}/BiG-MEx)"
+WORKDIR="$(readlink -m ~/Projects/ufbgc_${GROUP}/BiG-MEx/tutorial/)"
 
-OUTPUT_DIR="$(readlink -m ~/Projects/ufbgc_${GROUP}/BiG-MEx/tutorial/OSD_data/)"
-
-mkdir -p "${OUTPUT_DIR}"
-
-cd "${OUTPUT_DIR}"
-
-SAMPLES=$(seq -s" " 2 4)
-
-for i in $( echo "${SAMPLES}" ); do  
- curl -o "${OUTPUT_DIR}/OSD${i}_ME_shotgun_workable_merged.fastq.gz" \
- "${URL}/OSD${i}_ME_shotgun_workable_merged.fastq.gz"
-
-  curl -o "${OUTPUT_DIR}/OSD${i}_SE_shotgun_workable_merged.fastq.gz" \
-  "${URL}/OSD${i}_SE_shotgun_workable_merged.fastq.gz"
-  
-  curl -o "${OUTPUT_DIR}/OSD${i}_R1_shotgun_workable.fastq.gz" \
-  "${URL}/OSD${i}_R1_shotgun_workable.fastq.gz"  
-
-  curl -o "${OUTPUT_DIR}/OSD${i}_R2_shotgun_workable.fastq.gz" \
-  "${URL}/OSD${i}_R2_shotgun_workable.fastq.gz"
-done
+mkdir -p "${WORKDIR}"
+cd "${WORKDIR}"
+curl -o metagenomic_samples.tar.gz "${URL}"
+tar xzfv metagenomic_samples.tar.gz 
 ```
-Once we have the data, we concatenate the unmerged (SE) and the merged (ME) sequences.
-
-```bash
-for i in $( echo "${SAMPLES}" ); do
-  cat "${OUTPUT_DIR}/OSD${i}_ME_shotgun_workable_merged.fastq.gz" \
-  "${OUTPUT_DIR}/OSD${i}_SE_shotgun_workable_merged.fastq.gz" > \
-  "${OUTPUT_DIR}/OSD${i}_ME_n_SE_shotgun_workable_merged.fastq.gz"
-
-  rm "${OUTPUT_DIR}/OSD${i}_ME_shotgun_workable_merged.fastq.gz" \
-  "${OUTPUT_DIR}/OSD${i}_SE_shotgun_workable_merged.fastq.gz"
-done
-```
+Note: the merged and single-end sequences in this samples are already concatenated into single file ;)
 
 ## 2. Indentifying the BGC domains
 To identify the BGC forming domains, BiG-MEx, uses [UProC](http://uproc.gobics.de/) 1.2.0 software (Meinicke, 2014) to classify short-read sequences into BGC domains. UProC has been trained with a manually curated amino acid sequences of 150 antiSMASH hidden Markov model profiles (HMMs) (Weber et al., 2015). The module in BiG-MEx in charge to the domain identification is the **bgc_dom_annot**. BiG-MEx has a convenient wrapper (**run_bgc_dom_annot.bash**) to call this module through the docker image:
 
 ```bash
+SAMPLES="2 3 4"
+OUTPUT_DIR="${WORKDIR}/metagenomic_samples"
+
 for i in $( echo "${SAMPLES}" ); do
   printf "Detecting domains in OSD${i}...\n"
   "${BIN}/run_bgc_dom_annot.bash" \
   "${OUTPUT_DIR}/OSD${i}_ME_n_SE_shotgun_workable_merged.fastq.gz" \
   "${OUTPUT_DIR}/out_dom_annot_osd${i}" \
   --intype dna \
-  --nslots 8 \
+  --nslots 2 \
   --sample "osd${i}" \
   --verbose t
   done
 ```
-After running the domain annotation you will have the results in **tutorial/OSD_data/out_dom_annot_osd2**, **tutorial/OSD_data/out_dom_annot_osd3** and **tutorial/OSD_data/out_dom_annot_osd4**. Inside of each folder, we will find the files **se_bgc_dom.gz**, **counts.tbl** and **class2domains2abund.tbl** that contain the domain annotations of the reads and the counts and their associated BGC classes. Let's have a look at the contents of the **class2domains2abund.tbl** file with _head_:
+After running the domain annotation you will have the results in **tutorial/metagenomic_samples/out_dom_annot_osd2**, **tutorial/metagenomic_samples/out_dom_annot_osd3** and **tutorial/metagenomic_samples/out_dom_annot_osd4**. Inside of each folder, we will find the files **se_bgc_dom.gz**, **counts.tbl** and **class2domains2abund.tbl** that contain the domain annotations of the reads and the counts and their associated BGC classes. Let's have a look at the contents of the **class2domains2abund.tbl** file with _head_:
 ```bash
 head out_dom_annot_osd2/class2domains2abund.tbl
 ```
@@ -153,7 +128,7 @@ If you run the command `./run_bgc_dom_div.bash sample . . . --help` You will hav
 - **--domains**: Target domain names as a comma separated list
 - **--nslots**: Number of cores for metaSPAdes, FragGeneScan, hmmsearch, mmseqs cluster, bwa mem and samtools
 
-The workflow generates many files as output. These are found under **tutorial/OSD_data/out_dom_div_osd2**, **tutorial/OSD_data/out_dom_div_osd3** and **tutorial/OSD_data/out_dom_div_osd4**. Inside these folders there is also the output of the phylogenetic placement under **tutorial/OSD_data/out_dom_div_osd2/PKS_AT_tree_data** for the PKS_AT domains or **tutorial/OSD_data/out_dom_div_osd2/PKS_KS_tree_data** for the PKS_KS. We will use **tutorial/OSD_data/out_dom_div_osd2** as an example. Interesting files/folders to look inside this folder are:
+The workflow generates many files as output. These are found under **tutorial/metagenomic_samples/out_dom_div_osd2**, **tutorial/metagenomic_samples/out_dom_div_osd3** and **tutorial/metagenomic_samples/out_dom_div_osd4**. Inside these folders there is also the output of the phylogenetic placement under **tutorial/metagenomic_samples/out_dom_div_osd2/PKS_AT_tree_data** for the PKS_AT domains or **tutorial/metagenomic_samples/out_dom_div_osd2/PKS_KS_tree_data** for the PKS_KS. We will use **tutorial/metagenomic_samples/out_dom_div_osd2** as an example. Interesting files/folders to look inside this folder are:
 
 - **PKS_KS_cluster2abund.tsv**: This file contains the coverage calculated for each assembled domain
 - **PKS_KS_summary_model_div_est.tsv**: This file contains the diversity estimates after running 100 iterations, in a real example use at least 500
@@ -162,7 +137,7 @@ The workflow generates many files as output. These are found under **tutorial/OS
 
 Let's explore some of the files... you can copy your files in the VM to your local machine with `scp` or `rsync`. To make your life easier here there is the output of some of them... Let's have a look to the estimated diversities file with:
 ```bash
-cat OSD_data/out_dom_div_osd2/PKS_KS_summary_model_div_est.tsv
+cat metagenomic_samples/out_dom_div_osd2/PKS_KS_summary_model_div_est.tsv
 ```
 | |value|
 |:---:|:----:|
@@ -222,7 +197,7 @@ And for the PKS_AT domain:
 
 Let's have a look at the generated new files by the **merge** module for the PKS_AT domain. Now the estimated diversities file contains:
 ```bash
-cat OSD_DATA/out_dom_merged_div_osd_PKS_AT/out_dom_merged_div_osd_PKS_AT/PKS_AT_summary_model_div_est.tsv
+cat metagenomic_samples/out_dom_merged_div_osd_PKS_AT/out_dom_merged_div_osd_PKS_AT/PKS_AT_summary_model_div_est.tsv
 ```
 
 |sample_id|mean|sd|
@@ -232,20 +207,20 @@ out_dom_div_osd3|2.66396614956598|0.502680334561416
 out_dom_div_osd4|2.61976370188556|0.489710021233121
 
 
-To compare the domain diversity between samples, we have the rarefaction plot `OSD_DATA/out_dom_merged_div_osd_PKS_AT/PKS_AT_rare_div_est.pdf`  
+To compare the domain diversity between samples, we have the rarefaction plot `metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_rare_div_est.pdf`  
 
 <p align="center">
 <b>Shannon diversity rarefaction plot <img src="https://github.com/pereiramemo/BiG-MEx/blob/master/example/PKS_AT_rare_div_est.png">
 </p>
 
-We also have the modeled diversity plot `OSD_DATA/out_dom_merged_div_osd_PKS_AT/PKS_AT_model_div_est.pdf`  
+We also have the modeled diversity plot `metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_model_div_est.pdf`  
 
 <p align="center">
 <b>Shannon diversity model plot <img src="https://github.com/pereiramemo/BiG-MEx/blob/master/example/PKS_AT_model_div_est.png">
 </p>
 
 
-It may be useful to analyze the phylogenteic placement of all the samples togehter. You can find the integrated placement under `OSD_DATA/out_dom_merged_div_osd_PKS_AT/PKS_AT_tree_data/`, including the tree plot.  
+It may be useful to analyze the phylogenteic placement of all the samples togehter. You can find the integrated placement under `metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_tree_data/`, including the tree plot.  
 
 
 <p align="center">
@@ -292,7 +267,7 @@ done
 
 ```
 
-You will find the predicted abundance table and plots under `OSD_DATA/out_class_pred_osdx/`   
+You will find the predicted abundance table and plots under `metagenomic_samples/out_class_pred_osdx/`   
 
 **OSD2**
 <p align="center">
