@@ -16,7 +16,7 @@ cd BiG-MEx
 ## 1. Gathering the data
 In this example, we will run the BiG-MEx to analyze three different metagenomic samples of the [Ocean Sampling Day campaign 2014](https://www.microb3.eu/osd.html): OSD2, 3 and 4.
 
-First, we are going to download the metagenomic merged and unmerged sequence data.
+First, we are going to download the (aready preprocessed) metagenomic merged and unmerged sequence data.
 
 ```bash
 URL="https://owncloud.mpi-bremen.de/index.php/s/HmZpbblER3ASEuv/download"
