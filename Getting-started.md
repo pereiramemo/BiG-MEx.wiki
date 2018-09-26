@@ -4,7 +4,7 @@ In case you haven't installed the tool yet, in GNU/Linux you can clone the repos
 ```bash
 GROUP=group1
 mkdir -p ~/Projects/bigmex_${GROUP}/
-cd ~/Projects/ufbgc_${GROUP}
+cd ~/Projects/bigmex_${GROUP}
 ```
 > Change **group1** for the groups assigned on Sunday
 
@@ -20,8 +20,8 @@ First, we are going to download the metagenomic merged and unmerged sequence dat
 
 ```bash
 URL="https://owncloud.mpi-bremen.de/index.php/s/HmZpbblER3ASEuv/download"
-BIN="$(readlink -m ~/Projects/ufbgc_${GROUP}/BiG-MEx)"
-WORKDIR="$(readlink -m ~/Projects/ufbgc_${GROUP}/BiG-MEx/tutorial/)"
+BIN="$(readlink -m ~/Projects/bigmex_${GROUP}/BiG-MEx)"
+WORKDIR="$(readlink -m ~/Projects/bigmex_${GROUP}/BiG-MEx/tutorial/)"
 
 mkdir -p "${WORKDIR}"
 cd "${WORKDIR}"
