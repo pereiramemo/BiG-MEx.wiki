@@ -28,7 +28,7 @@ cd "${WORKDIR}"
 curl -o metagenomic_samples.tar.gz "${URL}"
 tar xzfv metagenomic_samples.tar.gz 
 ```
-Note: the merged and single-end sequences in this samples are already concatenated into single file ;)
+Note: the merged and single-end sequences in this samples are already concatenated into a single file ;)
 
 ## 2. Indentifying the BGC domains
 To identify the BGC forming domains, BiG-MEx, uses [UProC](http://uproc.gobics.de/) 1.2.0 software (Meinicke, 2014) to classify short-read sequences into BGC domains. UProC has been trained with a manually curated amino acid sequences of 150 antiSMASH hidden Markov model profiles (HMMs) (Weber et al., 2015). The module in BiG-MEx in charge to the domain identification is the **bgc_dom_annot**. BiG-MEx has a convenient wrapper (**run_bgc_dom_annot.bash**) to call this module through the docker image:
