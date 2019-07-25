@@ -69,12 +69,9 @@ The **bgc_dom_div** has two different modes: sample and merge.  In the sample mo
 -d, --domain	target domain name
 -f, --font_size	violin plot font size (default 3). R parameter
 -fts, --font_tree_size	tree plot font size (default 1). R parameter
--id, --identity	clustering minimum identity (default 0.7). mmseqs cluster 
-parameter
--n, --num_iter	number of iterations to estimate diversity distribution (default 
-100)
--or, --only_rep t or f, use only representative cluster sequences in tree 
-placement (default t)
+-id, --identity	clustering minimum identity (default 0.7). mmseqs cluster parameter
+-n, --num_iter	number of iterations to estimate diversity distribution (default 100)
+-or, --only_rep t or f, use only representative cluster sequences in tree placement (default t)
 -p, --plot_tree t or f, place sequences in reference tree and generate plot
 -ph, --plot_height	tree plot height (default 3). R parameter
 -pw, --plot_width	tree plot width (default 3). R parameter
