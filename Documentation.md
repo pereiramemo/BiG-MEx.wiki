@@ -30,8 +30,8 @@ Usage: run_bgc_dom_annot.bash <R1> <R2> <SR> <output directory> <options>
 
 ```
 ./run_bgc_dom_annot.bash \
-metagenomeX_R1.fasta.gz \
-metagenomeX_R2.fasta.gz \
+metagenome_sampleX_R1.fasta.gz \
+metagenome_sampleX_R2.fasta.gz \
 out_dom_annot \
 --intype dna \
 --nslots 2 \
