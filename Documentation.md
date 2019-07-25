@@ -81,7 +81,7 @@ The **bgc_dom_div** has three different modes: amplicon, metagenome and merge.
 -pw, --plot_width	tree plot width (default 3). R parameter
 -pth, --plot_tree_height	plot height (default 12). R parameter
 -ptw, --plot_tree_width	plot width (default 14). R parameter
--t, --nslots	number of slots (default 2). FragGeneScan, hmmsearch, and mmseqs 
+-t, --nslots	number of slots (default 2). FragGeneScan, and mmseqs 
 cluster
 -v, --verbose	t or f, run verbosely (default f)
 -w, --overwrite t or f, overwrite current directory (default f)
