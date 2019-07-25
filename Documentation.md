@@ -45,13 +45,15 @@ The files are found in `out_dom_annot` folder:
 - **class2domains2abund.tbl**: Annotation counts table. Columns are sample name, BGC class, domain, and domain abundance.  
 - **counts.tbl**: Annotation counts table. Columns are sample name, domain, and domain abundance.  
 - **pe_bgc_dom.gz**: [UProC](http://uproc.gobics.de/) domain annotation output.  
+- **seqs.blout**: BLASTN output in tabular format [(-outfmt 6)](https://www.ncbi.nlm.nih.gov/books/NBK279684/#appendices.Options).
 
-### 2seqs.blout**: BLASTN output in tabular format [(-outfmt 6)](https://www.ncbi.nlm.nih.gov/books/NBK279684/#appendices.Options. bgc_dom_div
+### 2. bgc_dom_div  
+
+
 The **bgc_dom_div** has three different modes: amplicon, metagenome and merge. 
 Amplicon mode (amp): it takes as an input an amplicon sample of an especific domain, it clusters the domain sequences, computes the Shannon diversity index, and places the sequences on pre-computed reference trees.
 Metagenome mode (meta), it takes as an input metagenomic unassembled data and generates a targeted assembly of the domains. Subsequently, it clusters the assembled sequences, computes the Shannon diversity index, and places the sequences on pre-computed reference trees. 
 Merge mode integrates the amplocon or metagenome mode results to compute the diversity based on rarefied subsamples and performs the phylogenetic placement.  
-
 
 #### See help: amplicon sample mode
 
