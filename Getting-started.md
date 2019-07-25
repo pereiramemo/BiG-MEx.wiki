@@ -101,7 +101,7 @@ Now we can run the wrapper of **bgc_dom_div** in **sample** mode as follows:
 
 ```bash
 for i in $( echo "${SAMPLES}" ); do
-  "${BIN}/run_bgc_dom_div.bash" sample \
+  "${BIN}/run_bgc_dom_div.bash" meta \
   "${OUTPUT_DIR}/se_bgc_dom_osd${i}".gz \
   "${OUTPUT_DIR}/OSD${i}_R1_shotgun_workable.fastq.gz" \
   "${OUTPUT_DIR}/OSD${i}_R2_shotgun_workable.fastq.gz" \
@@ -113,12 +113,12 @@ for i in $( echo "${SAMPLES}" ); do
   --coverage t \
   --nslots 8 \
   --verbose t \
-  --domains PKS_KS,PKS_AT 2>&1 | tee bgc_dom_div_sample_osd${i}.log
+  --domains PKS_KS,PKS_AT 2>&1 | tee bgc_dom_div_osd${i}.log
 done
 ```
-> Running **run_bgc_dom_div.bash** with `--verbose t` will produce a lot of output on your screen, you can capture it with **tee** `| tee bgc_dom_div_sample_osd${i}.log`. Tee will show the output on the screen while saving it on a file.
+> Running **run_bgc_dom_div.bash** with `--verbose t` will produce a lot of output on your screen, you can capture it with **tee** `| tee bgc_dom_div_osd${i}.log`. Tee will show the output on the screen while saving it on a file.
 
-If you run the command `./run_bgc_dom_div.bash sample . . . --help` You will have a brief explanation of all parameters used. To save you time, here there are some of the most important parameters used in the command:
+If you run the command `./run_bgc_dom_div.bash meta . . . --help` You will have a brief explanation of all parameters used. To save you time, here there are some of the most important parameters used in the command:
 
 - **--blast**: This will tell the module to blast the assembled domains against the references
 - **--identity**: The clustering minimum identity (default 0.7) used by MMseqs
