@@ -118,7 +118,7 @@ are domain name and diversity estimate.
 - **PKS_KS_dom_seqs.blout**: BLASTN output in tabular format [(-outfmt 
 6)](https://www.ncbi.nlm.nih.gov/books/NBK279684/#appendices.
 Options_for_the_commandline_a).  
-- **PKS_KS_subseqs.faa**: Domain amino acid sequences identified in the 
+- **PKS_KS_dom_seqs.faa**: Domain amino acid sequences identified in the 
 assembled data.  
 - **PKS_KS_summary_model_div_est.tsv**: Diversity estimate, and diversity 
 estimate mean and standard deviation.  
@@ -202,7 +202,7 @@ For each domain we get the following files found in `out_dom_meta_div`:
 - **PKS_AT_dom_seqs.blout**: BLASTN output in tabular format [(-outfmt 
 6)](https://www.ncbi.nlm.nih.gov/books/NBK279684/#appendices.
 Options_for_the_commandline_a).  
-- **PKS_AT_subseqs.faa**: Domain amino acid sequences identified in the assembled data.  
+- **PKS_AT_dom_seqs.faa**: Domain amino acid sequences identified in the assembled data.  
 - **PKS_AT_summary_model_div_est.tsv**: Diversity estimate, and diversity estimate mean and standard deviation.  
 - **PKS_AT_tree_data/PKS_AT_placements_tree.pdf**: Phylogenetic tree image including the placed domain sequences.  
 - **PKS_AT_tree_data/PKS_AT_query_info.csv**: Phylogenetic placement statistics.  
@@ -247,12 +247,12 @@ Usage: run_bgc_dom_div.bash merge <input directory 1>,<input directory 2>,<input
 -w, --overwrite t or f, overwrite current directory (default f)
 
 ```
-Note: the clustering minimum identity is only used for the rarefaction and diversity modeling. The representative sequences placed in the tree, are obtained from the `run_bgc_dom_div.bash sample` clustering. This way all ODUs are composed of sequences from the same sample.
+Note: the clustering minimum identity is only used for the rarefaction and diversity modeling. The representative sequences placed in the tree, are obtained from the `run_bgc_dom_div.bash amp` or `run_bgc_dom_div.bash meta` clustering. This way all ODUs are composed of sequences from the same sample.
 
 #### Example
 ```
 ./run_bgc_dom_div.bash merge \
-out_dom_div-1,out_dom_div-2,out_dom_div-3 \
+out_dom_meta_div-1,out_dom_meta_div-2,out_dom_meta_div-3 \
 out_dom_merged_div_PKS_AT \
 --domain PKS_AT \
 --num_iter 50 \
