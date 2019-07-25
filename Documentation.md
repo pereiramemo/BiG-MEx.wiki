@@ -71,8 +71,8 @@ The **bgc_dom_div** has two different modes: sample and merge.  In the sample mo
 -fts, --font_tree_size	tree plot font size (default 1). R parameter
 -id, --identity	clustering minimum identity (default 0.7). mmseqs cluster 
 parameter
--n, --num_iter	number of iterations to estimate diversity distribution \
-(default 100)
+-n, --num_iter	number of iterations to estimate diversity distribution (default 
+100)
 -or, --only_rep t or f, use only representative cluster sequences in tree 
 placement (default t)
 -p, --plot_tree t or f, place sequences in reference tree and generate plot
@@ -80,8 +80,8 @@ placement (default t)
 -pw, --plot_width	tree plot width (default 3). R parameter
 -pth, --plot_tree_height	plot height (default 12). R parameter
 -ptw, --plot_tree_width	plot width (default 14). R parameter
--t, --nslots	number of slots (default 2). FragGeneScan, \
-hmmsearch, and mmseqs cluster
+-t, --nslots	number of slots (default 2). FragGeneScan, hmmsearch, and mmseqs 
+cluster
 -v, --verbose	t or f, run verbosely (default f)
 -w, --overwrite t or f, overwrite current directory (default f)
 
