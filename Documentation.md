@@ -51,7 +51,7 @@ The files are found in `out_dom_annot` folder:
 
 
 The **bgc_dom_div** has three different modes: amplicon, metagenome and merge.  
-- **Amplicon mode (amp)**: it takes as an input an amplicon sample of an especific domain, it clusters the domain sequences, computes the Shannon diversity index, and places the sequences on pre-computed reference trees.  
+- **Amplicon mode (amp)**: it takes as an input an amplicon sample of one domain, it clusters the domain sequences, computes the Shannon diversity index, and places the sequences on pre-computed reference trees.  
 - **Metagenome mode (meta)**: it takes as an input metagenomic unassembled data and generates a targeted assembly of the domains. Subsequently, it clusters the assembled sequences, computes the Shannon diversity index, and places the sequences on pre-computed reference trees.  
 - **Merge mode**: it integrates the amplocon or metagenome mode results to compute the diversity based on rarefied subsamples and performs the phylogenetic placement.  
 
