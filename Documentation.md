@@ -49,11 +49,100 @@ The files are found in `out_dom_annot` folder:
 ### 2. bgc_dom_div
 The **bgc_dom_div** has two different modes: sample and merge.  In the sample mode, it takes as an input metagenomic unassembled data and generates a targeted assembly of the domains. Subsequently, it clusters the assembled sequences, computes the Shannon diversity index, and places the sequences on pre-computed reference trees. The merge mode integrates the sample mode results to compute the diversity based on rarefied subsamples and performs the phylogenetic placement.  
 
-#### See help: sample mode
-```
-./run_bgc_dom_div.bash sample . . . --help
 
-Usage: run_bgc_dom_div.bash sample <input file> <R1> <R2> <SR> <output directory> <options>
+#### See help: amplicon sample mode
+
+```
+./run_bgc_dom_div.bash amp . . . --help
+
+ Usage: run_bgc_dom_div.bash amp <R> <output directory> <options>
+  
+  [-h|--help] [-b|--blast t|f] [-d|--domain CHAR] [-f|--font_size NUM] 
+  [-fts|--font_tree_size NUM] [-id|--identity NUM] [-n|--num_iter NUM] 
+  [-or|--only_rep t|f] [-p|--plot_tree t|f] [-ph|--plot_height NUM] 
+  [-pw|--plot_width NUM] [-pth|--plot_tree_height NUM] 
+  [-ptw|--plot_tree_width NUM] [-t|--nslots NUM] [-v|--verbose t|f]   
+  [-w|--overwrite t|f]
+
+-h, --help	print this help
+-b, --blast	t or f, run blast against reference database (default f) 
+-d, --domain	target domain name
+-f, --font_size	violin plot font size (default 3). R parameter
+-fts, --font_tree_size	tree plot font size (default 1). R parameter
+-id, --identity	clustering minimum identity (default 0.7). mmseqs cluster 
+parameter
+-n, --num_iter	number of iterations to estimate diversity distribution \
+(default 100)
+-or, --only_rep t or f, use only representative cluster sequences in tree 
+placement (default t)
+-p, --plot_tree t or f, place sequences in reference tree and generate plot
+-ph, --plot_height	tree plot height (default 3). R parameter
+-pw, --plot_width	tree plot width (default 3). R parameter
+-pth, --plot_tree_height	plot height (default 12). R parameter
+-ptw, --plot_tree_width	plot width (default 14). R parameter
+-t, --nslots	number of slots (default 2). FragGeneScan, \
+hmmsearch, and mmseqs cluster
+-v, --verbose	t or f, run verbosely (default f)
+-w, --overwrite t or f, overwrite current directory (default f)
+
+```
+#### Example
+
+```
+./run_bgc_dom_div.bash amp \
+amplicon_sampleX_R1.fasta.gz \
+amplicon_sampleX_R2.fasta.gz \
+out_dom_amp_div \
+--blast t \
+--identity 0.5 \
+--plot_tree t \
+--only_rep t \
+--nslots 2 \
+--verbose t \
+--domain PKS_KS \
+--overwrite t
+```
+
+####  Output
+For the amplicon sample of a domain (in this example PKS_KS) we get the 
+following files found in `out_dom_amp_div`:
+
+- **PKS_KS_cluster2abund.tsv**: Clustering output. Columns are cluster name, 
+sequence id and coverage.  
+- **PKS_KS_div_est.tsv**: Shannon diversity estimate for each iteration. 
+Columns 
+are domain name and diversity estimate.  
+- **PKS_KS_div_est.pdf**: Shannon diversity estimate violin plot.  
+- **PKS_KS_dom_seqs.blout**: BLASTN output in tabular format [(-outfmt 
+6)](https://www.ncbi.nlm.nih.gov/books/NBK279684/#appendices.
+Options_for_the_commandline_a).  
+- **PKS_KS_subseqs.faa**: Domain amino acid sequences identified in the 
+assembled data.  
+- **PKS_KS_summary_model_div_est.tsv**: Diversity estimate, and diversity 
+estimate mean and standard deviation.  
+- **PKS_KS_tree_data/PKS_KS_placements_tree.pdf**: Phylogenetic tree image 
+including the placed domain sequences.  
+- **PKS_KS_tree_data/PKS_KS_query_info.csv**: Phylogenetic placement 
+statistics.  
+- **PKS_KS_tree_data/PKS_KS_query.jplace**: Phylogenetic tree including the 
+placed domain sequences in jplace format.  
+- **PKS_KS_tree_data/PKS_KS_query.newick**: Phylogenetic tree including the 
+placed domain sequences in newick format.  
+- **PKS_KS_tree_data/ref_added_query.align.fasta**: Multiple sequence 
+alignement of domain sequences against the reference sequences.  
+
+Note: the BGC reference domain sequences have the following format:  
+**[ACC]-[COUNT]-[PROD]-[ABUND]**  
+where ACC is the BGC MIBiG accession, COUNT is the domain annotation count 
+within the BGC sequence, PROD is the main product name, and ABUND is the 
+abundance of the domain after clustering.
+
+#### See help: metagenomic sample mode
+```
+./run_bgc_dom_div.bash meta . . . --help
+
+Usage: run_bgc_dom_div.bash meta <input file> <R1> <R2> <SR> <output directory> 
+<options>
 
   [-h|--help] [-b|--blast t|f] [-c|--coverage t|f] [-d|--domains CHAR] 
   [-f|--font_size NUM] [-fts|--font_tree_size NUM] [-id|--identity NUM] 
@@ -86,11 +175,11 @@ Usage: run_bgc_dom_div.bash sample <input file> <R1> <R2> <SR> <output directory
 
 #### Example
 ```
-./run_bgc_dom_div.bash sample \
+./run_bgc_dom_div.bash meta \
 pe_bgc_dom.gz \
-metagenomeX_R1.fasta.gz \
-metagenomeX_R2.fasta.gz \
-out_dom_div \
+metagenome_sampleX_R1.fasta.gz \
+metagenome_sampleX_R2.fasta.gz \
+out_dom_meta_div \
 --blast t \
 --identity 0.5 \
 --plot_tree t \
@@ -103,12 +192,14 @@ out_dom_div \
 ```
   
 ####  Output
-For each domain we get the following files found in `out_dom_div`:
+For each domain we get the following files found in `out_dom_meta_div`:
 
 - **PKS_AT_cluster2abund.tsv**: Clustering output. Columns are cluster name, sequence id and coverage.  
 - **PKS_AT_div_est.tsv**: Shannon diversity estimate for each iteration. Columns are domain name and diversity estimate.  
 - **PKS_AT_div_est.pdf**: Shannon diversity estimate violin plot.  
-- **PKS_AT_subseqs.blout**: BLASTN output in tabular format [(-outfmt 6)](https://www.ncbi.nlm.nih.gov/books/NBK279684/#appendices.Options_for_the_commandline_a).  
+- **PKS_AT_dom_seqs.blout**: BLASTN output in tabular format [(-outfmt 
+6)](https://www.ncbi.nlm.nih.gov/books/NBK279684/#appendices.
+Options_for_the_commandline_a).  
 - **PKS_AT_subseqs.faa**: Domain amino acid sequences identified in the assembled data.  
 - **PKS_AT_summary_model_div_est.tsv**: Diversity estimate, and diversity estimate mean and standard deviation.  
 - **PKS_AT_tree_data/PKS_AT_placements_tree.pdf**: Phylogenetic tree image including the placed domain sequences.  
