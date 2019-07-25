@@ -115,8 +115,7 @@ Columns
 are domain name and diversity estimate.  
 - **PKS_KS_div_est.pdf**: Shannon diversity estimate violin plot.  
 - **PKS_KS_dom_seqs.blout**: BLASTN output in tabular format [(-outfmt 
-6)](https://www.ncbi.nlm.nih.gov/books/NBK279684/#appendices).
-Options_for_the_commandline_a).  
+6)](https://www.ncbi.nlm.nih.gov/books/NBK279684).  
 - **PKS_KS_dom_seqs.faa**: Domain amino acid sequences identified in the 
 assembled data.  
 - **PKS_KS_summary_model_div_est.tsv**: Diversity estimate, and diversity 
