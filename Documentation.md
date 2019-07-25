@@ -77,10 +77,10 @@ The **bgc_dom_div** has three different modes: amplicon, metagenome and merge.
 -n, --num_iter	number of iterations to estimate diversity distribution (default 100)
 -or, --only_rep t or f, use only representative cluster sequences in tree placement (default t)
 -p, --plot_tree t or f, place sequences in reference tree and generate plot
--ph, --plot_height	tree plot height (default 3). R parameter
--pw, --plot_width	tree plot width (default 3). R parameter
--pth, --plot_tree_height	plot height (default 12). R parameter
--ptw, --plot_tree_width	plot width (default 14). R parameter
+-ph, --plot_height	violin plot height (default 3). R parameter
+-pw, --plot_width	violin plot width (default 3). R parameter
+-pth, --plot_tree_height	tree plot height (default 12). R parameter
+-ptw, --plot_tree_width tree plot width (default 14). R parameter
 -t, --nslots	number of slots (default 2). FragGeneScan, and mmseqs 
 cluster
 -v, --verbose	t or f, run verbosely (default f)
@@ -163,10 +163,10 @@ Usage: run_bgc_dom_div.bash meta <input file> <R1> <R2> <SR> <output directory>
 -oa, --output_assembly	t or f, keep all assembly output directory in output (default f)
 -or, --only_rep t or f, use only representative cluster sequences in tree placement (default t)
 -p, --plot_tree t or f, place sequences in reference tree and generate plot (default f)
--ph, --plot_height       tree plot height (default 3). R parameter
--pw, --plot_width        tree plot width (default 3). R parameter
--pth, --plot_tree_height        plot height (default 12). R parameter
--ptw, --plot_tree_width plot width (default 14). R parameter
+-ph, --plot_height       violin plot height (default 3). R parameter
+-pw, --plot_width        violin plot width (default 3). R parameter
+-pth, --plot_tree_height    tree plot height (default 12). R parameter
+-ptw, --plot_tree_width tree plot width (default 14). R parameter
 -t, --nslots    number of slots (default 2). metaSPAdes, FragGeneScan, hmmsearch, mmseqs cluster, bwa mem and samtools parameter
 -v, --verbose   t or f, run verbosely (default f)
 -w, --overwrite t or f, overwrite current directory (default f)
@@ -237,8 +237,8 @@ Usage: run_bgc_dom_div.bash merge <input directory 1>,<input directory 2>,<input
 -ph, --plot_height      plot height (default 4). R parameter
 -pw, --plot_width       plot width (default 8). R parameter
 -pt, --plot_tree        t or f, make tree plot (default f)
--pth, --plot_tree_height        plot height (default 12). R parameter
--ptw, --plot_tree_width plot width (default 14). R parameter
+-pth, --plot_tree_height    tree plot height (default 12). R parameter
+-ptw, --plot_tree_width tree plot width (default 14). R parameter
 -s, --sample_increment  increment in rarefaction (default 50)
 -t, --nslots    number of slots (default 2). mmseqs cluster parameter
 -v, --verbose   t or f, run verbosely (default f)
