@@ -16,10 +16,10 @@ All images are in [dockerhub](https://hub.docker.com/). These will be downloaded
 
 If you are updating a previous version, it is recommended to remove the old images and do a fresh download:
 ```
-docker rmi $(docker  images -q  epereira/bgc_dom_annot)
-docker rmi $(docker  images -q  epereira/bgc_dom_amp_div)
-docker rmi $(docker  images -q  epereira/bgc_dom_meta_div)
-docker rmi $(docker  images -q  epereira/bgc_dom_merge_div)
-docker rmi $(docker  images -q  epereira/bgc_class_pred)
+docker rmi $(docker images -q epereira/bgc_dom_annot)
+docker rmi $(docker images -q epereira/bgc_dom_amp_div)
+docker rmi $(docker images -q epereira/bgc_dom_meta_div)
+docker rmi $(docker images -q epereira/bgc_dom_merge_div)
+docker rmi $(docker images -q epereira/bgc_class_pred)
 ```
 Then, just run the run_bgc_*.bash scripts, and the images will be downloaded from scratch :)
