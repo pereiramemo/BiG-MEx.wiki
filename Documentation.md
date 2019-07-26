@@ -12,17 +12,17 @@ This first module runs [UProC](http://uproc.gobics.de/) using a BGC domain datab
 ```
 ./run_bgc_dom_annot.bash . . --help
 
-Usage: run_bgc_dom_annot.bash <R1> <R2> <SR> <output directory> <options>
+  Usage: run_bgc_dom_annot.bash <R1> <R2> <SR> <output directory> <options>
   
-  [-h|--help] [-i|--intpye CHAR] [-s|--sample CHAR] [-t|--nslots INT]
-  [-s|--verbose t|f] [-w|--overwrite t|f]
+--help              print this help
+--intype CHAR       type of input data (i.e. prot or dna)
+--sample CHAR       sample name (default "metagenomeX")
+--nslots NUM        number of slots (default 2). UProC parameter
+--verbose t|f       run verbosely (default f)
+--overwrite t|f     overwrite current directory (default f)
 
--h, --help      print this help
--i, --intype    type of input data (i.e. prot or dna)
--s, --sample    sample name (default "metagenomeX")
--t, --nslots    number of slots (default 2). UProC parameter
--v, --verbose   t or f, run verbosely (default f)
--w, --overwrite t or f, overwrite current directory (default f)
+<R1> <R2> <SR> are the read files (fasta or fastq) to annoate the BGC domains
+<output directory> is the directory name to be used
 
 ```
 
@@ -59,33 +59,26 @@ The **bgc_dom_div** has three different modes: amplicon, metagenome and merge.
 ```
 ./run_bgc_dom_div.bash amp . . . --help
 
-Usage: run_bgc_dom_div.bash amp <R> <output directory> <options>
+  Usage: run_bgc_dom_div.bash amp <R> <output directory> <options>
   
-  [-h|--help] [-b|--blast t|f] [-d|--domain CHAR] [-f|--font_size NUM] 
-  [-fts|--font_tree_size NUM] [-id|--identity NUM] [-n|--num_iter NUM] 
-  [-or|--only_rep t|f] [-p|--plot_tree t|f] [-ph|--plot_height NUM] 
-  [-pw|--plot_width NUM] [-pth|--plot_tree_height NUM] 
-  [-ptw|--plot_tree_width NUM] [-t|--nslots NUM] [-v|--verbose t|f]   
-  [-w|--overwrite t|f]
+--help                  print this help
+--blast t|f             run blast against reference database (default f) 
+--domain CHAR           target domain name
+--font_size NUM         violin plot font size (default 3). R parameter
+--font_tree_size NUM    tree plot font size (default 1). R parameter
+--identity NUM          clustering minimum identity (default 0.7). mmseqs cluster parameter
+--num_iter NUM          number of iterations to estimate diversity distribution (default 100)
+--only_rep t|f          place only representative cluster domain sequences onto reference tree (default t)
+--plot_tree t|f         place sequences onto reference tree and generate plot
+--plot_height NUM       violin plot height (default 3). R parameter
+--plot_width NUM        violin plot width (default 3). R parameter
+--plot_tree_height NUM  tree plot height (default 12). R parameter
+--plot_tree_width NUM   tree plot width (default 14). R parameter
+--nslots NUM            number of slots (default 2). FragGeneScan, and mmseqs cluster
+--verbose t|f           run verbosely (default f)
+--overwrite t|f         overwrite current directory (default f)
 
--h, --help  print this help
--b, --blast t or f, run blast against reference database (default f) 
--d, --domain    target domain name
--f, --font_size violin plot font size (default 3). R parameter
--fts,   --font_tree_size    tree plot font size (default 1). R parameter
--id,    --identity  clustering minimum identity (default 0.7). mmseqs cluster parameter
--n, --num_iter  number of iterations to estimate diversity distribution (default 100)
--or,    --only_rep  t or f, place only representative cluster domain sequences onto reference tree (default t)
--p, --plot_tree t or f, place sequences onto reference tree and generate plot
--ph,    --plot_height   violin plot height (default 3). R parameter
--pw,    --plot_width    violin plot width (default 3). R parameter
--pth,   --plot_tree_height  tree plot height (default 12). R parameter
--ptw,   --plot_tree_width   tree plot width (default 14). R parameter
--t, --nslots    number of slots (default 2). FragGeneScan, and mmseqs cluster
--v, --verbose   t or f, run verbosely (default f)
--w, --overwrite t or f, overwrite current directory (default f)
-
-<R> is the read file (fasta of fastq) with the amplicon sequences
+<R> is the read file (fasta or fastq) with the amplicon sequences
 <output directory> is the directory name to be used
 
 ```
@@ -143,36 +136,30 @@ abundance of the domain after clustering.
 ```
 ./run_bgc_dom_div.bash meta . . . --help
 
-Usage: run_bgc_dom_div.bash meta <input file> <R1> <R2> <SR> <output directory> <options>
-  
-  [-h|--help] [-b|--blast t|f] [-c|--coverage t|f] [-d|--domains CHAR] 
-  [-f|--font_size NUM] [-fts|--font_tree_size NUM] [-id|--identity NUM] 
-  [-n|--num_iter NUM] [-oa|--output_assembly t|f] [-or|--only_rep t|f] 
-  [-p|--plot_tree t|f]  [-ph|--plot_height NUM] [-pw|--plot_width NUM] 
-  [-pth|--plot_tree_height NUM] [-ptw|--plot_tree_width NUM] [-t|--nslots NUM] 
-  [-v|--verbose t|f] [-w|--overwrite t|f]
+  Usage: run_bgc_dom_div.bash meta <input file> <R1> <R2> <SR> \
+<output directory> <options>
 
--h, --help  print this help
--b, --blast t or f, run blast against reference database (default f)
--c, --coverage  t or f, use coverage to compute diversity (default f) 
--d, --domains   target domain names: comma-separated list
--f, --font_size violin plot font size (default 3). R parameter
--fts,   --font_tree_size    tree plot font size (default 1). R parameter
--id,    --identity  clustering minimum identity (default 0.7). mmseqs cluster parameter
--n, --num_iter  number of iterations to estimate diversity distribution (default 100)
--oa,    --output_assembly   t or f, keep all assembly output files (default f)
--or,    --only_rep  t or f, place only representative cluster domain sequences onto reference tree (default t)
--p, --plot_tree t or f, place sequences onto reference tree and generate plot
--ph,    --plot_height   violin plot height (default 3). R parameter
--pw,    --plot_width    violin plot width (default 3). R parameter
--pth,   --plot_tree_height  tree plot height (default 12). R parameter
--ptw,   --plot_tree_width   tree plot width (default 14). R parameter
--t, --nslots    number of slots (default 2). metaSPAdes, FragGeneScan, hmmsearch, mmseqs cluster, bwa mem, and samtools parameter  
--v, --verbose   t or f, run verbosely (default f)
--w, --overwrite t or f, overwrite current directory (default f)
+--help                      print this help
+--blast t|f                 run blast against reference database (default f)
+--coverage t|f              use coverage to compute diversity (default f) 
+--domains CHAR              target domain names: comma-separated list
+--font_size NUM             violin plot font size (default 3). R parameter
+--font_tree_size NUM        tree plot font size (default 1). R parameter
+--identity NUM              clustering minimum identity (default 0.7). mmseqs cluster parameter
+--num_iter NUM              number of iterations to estimate diversity distribution (default 100)
+--output_assembly t|f       keep all assembly output files (default f)
+--only_rep t|f              place only representative cluster domain sequences onto reference tree (default t)
+--plot_tree t|f             place sequences onto reference tree and generate plot
+--plot_height NUM           violin plot height (default 3). R parameter
+--plot_width NUM            violin plot width (default 3). R parameter
+--plot_tree_height NUM      tree plot height (default 12). R parameter
+--plot_tree_width NUM       tree plot width (default 14). R parameter
+--nslots NUM                number of slots (default 2). metaSPAdes, FragGeneScan, hmmsearch, mmseqs cluster, bwa mem, and samtools parameter  
+--verbose t|f               run verbosely (default f)
+--overwrite t|f             overwrite current directory (default f)
 
 <input file> is the BGC domain annotation file generated by bgc_dom_annot (i.e,. *_bgc_dom.gz)
-<R1>, <R2>, and <SR> are the read files (fasta of fastq) used to annotate the BGC domains with bgc_dom_annot
+<R1>, <R2>, and <SR> are the read files (fasta or fastq) used to annotate the BGC domains with bgc_dom_annot
 <output directory> is the directory name to be used
 
 ```
@@ -220,32 +207,25 @@ where ACC is the BGC MIBiG accession, COUNT is the domain annotation count withi
 ```
 ./run_bgc_dom_div.bash merge . . --help
 
-Usage: run_bgc_dom_div.bash merge <input directory 1>,<input directory 2>,<input directory 3> <output directory> <options>
+  Usage: run_bgc_dom_div.bash merge <input directory 1>,<input directory 2>,<input directory 3> <output directory> <options>
 
-  [-h|--help] [-d|--domain CHAR] [-fs|--font_size NUM] 
-  [-fts|--font_tree_size NUM] [-id|--identity NUM] [-n|--num_iter NUM] 
-  [-or|--only_rep t|f] [-pr|--plot_rare_curve t|f] [-ph|--plot_height NUM]
-  [-pw|--plot_width NUM] [-pt|--plot_tree t|f] [-pth|--plot_tree_height NUM] 
-  [-ptw|--plot_tree_width NUM] [-s|--sample_increment INT] [-t|--nslots INT]
-  [-v|--verbose t|f] [-w|--overwrite t|f]
-
--h, --help  print this help
--d, --domain    domain name
--fs,    --font_size plot font size in rarefaction plot (default 10). R parameter
--fts,   --font_tree_size    plot font size in tree plot (default 2). R parameter
--id,    --identity  clustering minimum identity (default 0.7). mmseqs cluster parameter 
--n, --num_iter  number of iterations in each random subsampling (default 100)
--or,    --only_rep  t or f, place only representative cluster domain sequences onto reference tree (default t)
--pr,    --plot_rare_curve   t or f, make rare curve plot (default f)
--ph,    --plot_height   plot height (default 4). R parameter
--pw,    --plot_width    plot width (default 8). R parameter
--pt,    --plot_tree t or f, place sequences onto reference tree and generate plot (default f)
--pth,   --plot_tree_height  tree plot height (default 12). R parameter
--ptw,   --plot_tree_width   tree plot width (default 14). R parameter
--s, --sample_increment  increment in rarefaction (default 50)
--t, --nslots    number of slots (default 2). mmseqs cluster parameter
--v, --verbose   t or f, run verbosely (default f)
--w, --overwrite t or f, overwrite current directory (default f)
+--help                      print this help
+--domain CHAR               name of target domain
+--font_size plot NUM        font size in rarefaction plot (default 10). R parameter
+--font_tree_size NUM        plot font size in tree plot (default 2). R parameter
+--identity NUM              clustering minimum identity (default 0.7). mmseqs cluster parameter 
+--num_iter NUM              number of iterations in each random subsampling (default 100)
+--only_rep t|f              place only representative cluster domain sequences onto reference tree (default t)
+--plot_rare_curve t|f       make rare curve plot (default f)
+--plot_height NUM           plot height (default 4). R parameter
+--plot_width NUM            plot width (default 8). R parameter
+--plot_tree t|f             place sequences onto reference tree and generate plot (default f)
+--plot_tree_height NUM      tree plot height (default 12). R parameter
+--plot_tree_width NUM       tree plot width (default 14). R parameter
+--sample_increment NUM      increment in rarefaction (default 50)
+--nslots NUM                number of slots (default 2). mmseqs cluster parameter
+--verbose NUM               run verbosely (default f)
+--overwrite t|t             overwrite current directory (default f)
 
 <input directory 1>,<input directory 2>,<input directory 3> is a comma-separated list of output directories generated by bgc_dom_div using the amp or meta modes
 <output directory> is the directory name to be used
