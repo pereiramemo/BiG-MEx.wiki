@@ -45,7 +45,6 @@ The files are found in `out_dom_annot` folder:
 - **class2domains2abund.tbl**: Annotation counts table. Columns are sample name, BGC class, domain, and domain abundance.  
 - **counts.tbl**: Annotation counts table. Columns are sample name, domain, and domain abundance.  
 - **pe_bgc_dom.gz**: [UProC](http://uproc.gobics.de/) domain annotation output.  
-- **seqs.blout**: BLASTN output in tabular format [(-outfmt 6)](https://www.ncbi.nlm.nih.gov/books/NBK279684/#appendices.Options).
 
 ### 2. bgc_dom_div  
 
@@ -103,28 +102,17 @@ out_dom_amp_div \
 For the amplicon sample of a domain (in this example PKS_KS) we get the 
 following files found in `out_dom_amp_div`:
 
-- **PKS_KS_cluster2abund.tsv**: Clustering output. Columns are cluster name, 
-sequence id and coverage.  
-- **PKS_KS_div_est.tsv**: Shannon diversity estimate for each iteration. 
-Columns 
-are domain name and diversity estimate.  
-- **PKS_KS_div_est.pdf**: Shannon diversity estimate violin plot.  
-- **PKS_KS_dom_seqs.blout**: BLASTN output in tabular format [(-outfmt 
-6)](https://www.ncbi.nlm.nih.gov/books/NBK279684).  
-- **PKS_KS_dom_seqs.faa**: Domain amino acid sequences identified in the 
-assembled data.  
-- **PKS_KS_summary_model_div_est.tsv**: Diversity estimate, and diversity 
-estimate mean and standard deviation.  
-- **PKS_KS_tree_data/PKS_KS_placements_tree.pdf**: Phylogenetic tree image 
-including the placed domain sequences.  
-- **PKS_KS_tree_data/PKS_KS_query_info.csv**: Phylogenetic placement 
-statistics.  
-- **PKS_KS_tree_data/PKS_KS_query.jplace**: Phylogenetic tree including the 
-placed domain sequences in jplace format.  
-- **PKS_KS_tree_data/PKS_KS_query.newick**: Phylogenetic tree including the 
-placed domain sequences in newick format.  
-- **PKS_KS_tree_data/ref_added_query.align.fasta**: Multiple sequence 
-alignement of domain sequences against the reference sequences.  
+- **PKS_KS_cluster2abund.tsv**: Clustering output. Columns are cluster name, sequence id and abundance.  
+- **PKS_KS_model_div_est.tsv**: Shannon diversity estimate for each iteration. Columns are domain name and diversity estimate.  
+- **PKS_KS_violin_div_est.pdf**: Shannon diversity estimate violin plot.  
+- **PKS_KS_dom_seqs.blout**: BLASTN output in tabular format [(-outfmt 6)](https://www.ncbi.nlm.nih.gov/books/NBK279684).  
+- **PKS_KS_dom_seqs.faa**: Domain amino acid sequences identified in the  assembled data.  
+- **PKS_KS_summary_model_div_est.tsv**: Diversity estimate, and diversity estimate mean and standard deviation.  
+- **PKS_KS_tree_data/PKS_KS_placements_tree.pdf**: Phylogenetic tree image including the placed domain sequences.  
+- **PKS_KS_tree_data/PKS_KS_query_info.csv**: Phylogenetic placement statistics.  
+- **PKS_KS_tree_data/PKS_KS_query.jplace**: Phylogenetic tree including the placed domain sequences in jplace format.  
+- **PKS_KS_tree_data/PKS_KS_query.newick**: Phylogenetic tree including the placed domain sequences in newick format.  
+- **PKS_KS_tree_data/ref_added_query.align.fasta**: Multiple sequence alignement of domain sequences against the reference sequences.  
 
 Note: the BGC reference domain sequences have the following format:  
 **[ACC]-[COUNT]-[PROD]-[ABUND]**  
@@ -185,12 +173,10 @@ out_dom_meta_div \
 ####  Output
 For each domain we get the following files found in `out_dom_meta_div`:
 
-- **PKS_AT_cluster2abund.tsv**: Clustering output. Columns are cluster name, sequence id and coverage.  
-- **PKS_AT_div_est.tsv**: Shannon diversity estimate for each iteration. Columns are domain name and diversity estimate.  
-- **PKS_AT_div_est.pdf**: Shannon diversity estimate violin plot.  
-- **PKS_AT_dom_seqs.blout**: BLASTN output in tabular format [(-outfmt 
-6)](https://www.ncbi.nlm.nih.gov/books/NBK279684/#appendices.
-Options_for_the_commandline_a).  
+- **PKS_AT_cluster2abund.tsv**: Clustering output. Columns are cluster name, sequence id and abundance.  
+- **PKS_AT_model_div_est.tsv**: Shannon diversity estimate for each iteration. Columns are domain name and diversity estimate.  
+- **PKS_AT_violin_div_est.pdf**: Shannon diversity estimate violin plot.  
+- **PKS_AT_dom_seqs.blout**: BLASTN output in tabular format [(-outfmt 6)](https://www.ncbi.nlm.nih.gov/books/NBK279684/#appendices.Options_for_the_commandline_a).  
 - **PKS_AT_dom_seqs.faa**: Domain amino acid sequences identified in the assembled data.  
 - **PKS_AT_summary_model_div_est.tsv**: Diversity estimate, and diversity estimate mean and standard deviation.  
 - **PKS_AT_tree_data/PKS_AT_placements_tree.pdf**: Phylogenetic tree image including the placed domain sequences.  
@@ -252,16 +238,16 @@ out_dom_merged_div_PKS_AT \
 #### Output
 The files are found in `out_dom_merged_div_BGCdomainName` folder:
 
-- **out_dom_merged_div_PKS_AT/PKS_AT_cluster2abund.tsv**: Integrated clustering output. Columns are cluster name, sample, sequence id and coverage.  
-- **out_dom_merged_div_PKS_AT/PKS_AT_model_div_est.pdf**: Shannon diversity estimates plot.  
-- **out_dom_merged_div_PKS_AT/PKS_AT_model_div_est.tsv**: Shannon diversity estimate for each iteration. Columns are sample name and diversity estimate.  
-- **out_dom_merged_div_PKS_AT/PKS_AT_rare_div_est.pdf**: Shannon diversity estimate rarefaction plot.  
-- **out_dom_merged_div_PKS_AT/PKS_AT_rare_div_est.tsv**: Shannon diversity estimates in rarefaction. Columns are sample name, subsample id, sample size, and Shannon diversity estimate.  
-- **out_dom_merged_div_PKS_AT/PKS_AT_tree_data/PKS_AT_placements_tree.pdf**: Phylogenetic tree image including the placed domain sequences from all samples.  
-- **out_dom_merged_div_PKS_AT/PKS_AT_tree_data/PKS_AT_query_info.csv**: Phylogenetic placement statistics.  
-- **out_dom_merged_div_PKS_AT/PKS_AT_tree_data/PKS_AT_query.jplace**: Phylogenetic tree including the placed domain sequences from all the samples in jplace format.  
-- **out_dom_merged_div_PKS_AT/PKS_AT_tree_data/PKS_AT_query.newick**: Phylogenetic tree including the placed domain sequences from all the samples in newick format.  
-- **out_dom_merged_div_PKS_AT/PKS_AT_tree_data/PKS_AT/ref_added_query.align.fasta**: Multiple sequence alignment of domains sequences from all samples, against the reference sequences.  
+- **PKS_AT_cluster2abund.tsv**: Integrated clustering output. Columns are cluster name, sample, sequence id and abundance.  
+- **PKS_AT_model_div_est.pdf**: Shannon diversity estimates plot.  
+- **PKS_AT_model_div_est.tsv**: Shannon diversity estimate for each iteration. Columns are sample name and diversity estimate.  
+- **PKS_AT_rare_div_est.pdf**: Shannon diversity estimate rarefaction plot.  
+- **PKS_AT_rare_div_est.tsv**: Shannon diversity estimates in rarefaction. Columns are sample name, subsample id, sample size, and Shannon diversity estimate.  
+- **PKS_AT_tree_data/PKS_AT_placements_tree.pdf**: Phylogenetic tree image including the placed domain sequences from all samples.  
+- **PKS_AT_tree_data/PKS_AT_query_info.csv**: Phylogenetic placement statistics.  
+- **PKS_AT_tree_data/PKS_AT_query.jplace**: Phylogenetic tree including the placed domain sequences from all the samples in jplace format.  
+- **PKS_AT_tree_data/PKS_AT_query.newick**: Phylogenetic tree including the placed domain sequences from all the samples in newick format.  
+- **PKS_AT_tree_data/PKS_AT/ref_added_query.align.fasta**: Multiple sequence alignment of domains sequences from all samples, against the reference sequences.  
 
 ### 3. bgc_class_pred
 This module is based on the [bgcpred](https://github.com/pereiramemo/bgcpred) R package, which includes a library of BGC class abundance models. Based on the domain profile generated by bgc_dom_annot, this module computes the BGC class abundance profile.
@@ -295,6 +281,6 @@ out_class_pred \
 #### Output
 The output folder `out_class_pred` will contain:
 
-- **out_class_pred/bgc_class_pred.pdf**: Prediction output. BGC class abundance barplot.  
-- **out_class_pred/bgc_class_pred.tsv**: Prediction output. BGC class abundance table.  
+- **bgc_class_pred.pdf**: Prediction output. BGC class abundance barplot.  
+- **bgc_class_pred.tsv**: Prediction output. BGC class abundance table.  
 
