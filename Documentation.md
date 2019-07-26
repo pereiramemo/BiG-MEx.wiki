@@ -236,7 +236,7 @@ out_dom_merged_div_PKS_AT \
 ```
 
 #### Output
-The files are found in `out_dom_merged_div_BGCdomainName` folder:
+The files are found in `out_dom_merged_div_PKS_AT` folder:
 
 - **PKS_AT_cluster2abund.tsv**: Integrated clustering output. Columns are cluster name, sample, sequence id and abundance.  
 - **PKS_AT_model_div_est.pdf**: Shannon diversity estimates plot.  
