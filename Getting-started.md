@@ -19,7 +19,7 @@ In this example, we will run the BiG-MEx to analyze three different metagenomic 
 First, we are going to download the (already preprocessed) metagenomic merged and unmerged sequence data.
 
 ```bash
-URL="https://owncloud.mpi-bremen.de/index.php/s/HmZpbblER3ASEuv/download"
+URL="https://owncloud.mpi-bremen.de/index.php/s/fibkaNcmGifhLv9/download"
 BIN="$(readlink -m ~/Projects/bigmex_${GROUP}/BiG-MEx)"
 WORKDIR="$(readlink -m ~/Projects/bigmex_${GROUP}/BiG-MEx/tutorial/)"
 
@@ -31,22 +31,32 @@ tar xzfv metagenomic_samples.tar.gz
 Note: the merged and single-end sequences in this samples are already concatenated into a single file ;)
 
 ## 2. Indentifying the BGC domains
-To identify the BGC forming domains, BiG-MEx, uses [UProC](http://uproc.gobics.de/) 1.2.0 software (Meinicke, 2014) to classify short-read sequences into BGC domains. UProC has been trained with a manually curated amino acid sequences of 150 antiSMASH hidden Markov model profiles (HMMs) (Weber et al., 2015). The module in BiG-MEx in charge to the domain identification is the **bgc_dom_annot**. BiG-MEx has a convenient wrapper (**run_bgc_dom_annot.bash**) to call this module through the docker image:
+To identify the BGC forming domains, BiG-MEx, uses [UProC](http://uproc.gobics.de/) 1.2.0 software (Meinicke, 2014) to classify short-read sequences into BGC domains. UProC has been trained with a manually curated amino acid sequences of 150 antiSMASH hidden Markov model profiles (HMMs) (Weber et al., 2015).  
+
+For more accurate analyses, we recommend predicting the Open Reading Frames (ORFs) on the short-read sequences and annotating the BGC domains on the predicted ORF sequences. You could use [FragGeneScanPlusPLus](https://github.com/unipept/FragGeneScanPlusPlus) for this task, which is very accurate and fast. However, for this tutorial, we included the already predicted ORFs, which can be found in the metagenomic_samples folder (i.e., `OSD*_orfs.faa`).  
+
+The module in BiG-MEx in charge to the domain identification is the **bgc_dom_annot**. BiG-MEx has a convenient wrapper (**run_bgc_dom_annot.bash**) to call this module through the docker image.  
 
 ```bash
-SAMPLES="2 3 4"
+
 OUTPUT_DIR="${WORKDIR}/metagenomic_samples"
+NSLOTS="2"
+SAMPLES="2 3 4"
 
 for i in $( echo "${SAMPLES}" ); do
+
   printf "Detecting domains in OSD${i}...\n"
+  
   "${BIN}/run_bgc_dom_annot.bash" \
-  "${OUTPUT_DIR}/OSD${i}_ME_n_SE_shotgun_workable_merged.fastq.gz" \
+  "${OUTPUT_DIR}/OSD${i}_orfs.faa.gz" \
   "${OUTPUT_DIR}/out_dom_annot_osd${i}" \
-  --intype dna \
-  --nslots 2 \
+  --intype prot \
+  --nslots "${NSLOTS}" \
   --sample "osd${i}" \
   --verbose t
-  done
+  
+done
+
 ```
 After running the domain annotation you will have the results in **tutorial/metagenomic_samples/out_dom_annot_osd2**, **tutorial/metagenomic_samples/out_dom_annot_osd3** and **tutorial/metagenomic_samples/out_dom_annot_osd4**. Inside of each folder, we will find the files **se_bgc_dom.gz**, **counts.tbl** and **class2domains2abund.tbl** that contain the domain annotations of the reads and the counts and their associated BGC classes. Let's have a look at the contents of the **class2domains2abund.tbl** file with _head_:
 ```bash
@@ -54,13 +64,17 @@ head out_dom_annot_osd2/class2domains2abund.tbl
 ```
 First column is our sample, second column is the BGC class, third column the domain and the fourth column shows the counts:
 ```
-osd2  bacteriocin DUF692  8
-osd2  bacteriocin TIGR03798 1
-osd2  cf_fatty_acid fabH  289
-osd2  cf_fatty_acid ft1fas  1
-osd2  cf_fatty_acid t2fas 718
-osd2  cf_saccharide Glycos_transf_1 905
-osd2  cf_saccharide Glycos_transf_2 1492
+osd2    bacteriocin     DUF692  6
+osd2    bacteriocin     TIGR03798       1
+osd2    cf_fatty_acid   fabH    248
+osd2    cf_fatty_acid   ft1fas  1
+osd2    cf_fatty_acid   t2fas   622
+osd2    cf_saccharide   Glycos_transf_1 376
+osd2    cf_saccharide   Glycos_transf_2 379
+osd2    cf_saccharide   Glyco_transf_28 59
+osd2    hserlactone     Autoind_synth   3
+osd2    lantipeptide    PF00106 1109
+
 ```
 
 ## 3. Assessing domain diversity in our samples
@@ -97,10 +111,11 @@ for i in $( echo "${SAMPLES}" ); do
 done
 ```
 
-Now we can run the wrapper of **bgc_dom_div** in **sample** mode as follows:
+Now we can run the wrapper of **bgc_dom_div** in **meta** mode as follows:
 
 ```bash
 for i in $( echo "${SAMPLES}" ); do
+
   "${BIN}/run_bgc_dom_div.bash" meta \
   "${OUTPUT_DIR}/se_bgc_dom_osd${i}".gz \
   "${OUTPUT_DIR}/OSD${i}_R1_shotgun_workable.fastq.gz" \
@@ -114,6 +129,7 @@ for i in $( echo "${SAMPLES}" ); do
   --nslots 8 \
   --verbose t \
   --domains PKS_KS,PKS_AT 2>&1 | tee bgc_dom_div_osd${i}.log
+  
 done
 ```
 > Running **run_bgc_dom_div.bash** with `--verbose t` will produce a lot of output on your screen, you can capture it with **tee** `| tee bgc_dom_div_osd${i}.log`. Tee will show the output on the screen while saving it on a file.
@@ -122,11 +138,11 @@ If you run the command `./run_bgc_dom_div.bash meta . . . --help` You will have 
 
 - **--blast**: This will tell the module to blast the assembled domains against the references
 - **--identity**: The clustering minimum identity (default 0.7) used by MMseqs
-- **--plot_tree**: Place sequences in reference tree and plot the resulting tree
-- **--only_rep**: Use only representative cluster sequences in tree placement
+- **--plot_tree**: Place sequences onto reference tree and plot the resulting tree
+- **--only_rep**: Place only representative cluster domain sequences onto reference tree
 - **--coverage**: Use coverage to compute diversity
-- **--domains**: Target domain names as a comma separated list
-- **--nslots**: Number of cores for metaSPAdes, FragGeneScan, hmmsearch, mmseqs cluster, bwa mem and samtools
+- **--domains**: Target domain names as a comma-separated list
+- **--nslots**: Number of cores for metaSPAdes, FragGeneScan, hmmsearch, mmseqs cluster, bwa mem and, samtools
 
 The workflow generates many files as output. These are found under **tutorial/metagenomic_samples/out_dom_div_osd2**, **tutorial/metagenomic_samples/out_dom_div_osd3** and **tutorial/metagenomic_samples/out_dom_div_osd4**. Inside these folders there is also the output of the phylogenetic placement under **tutorial/metagenomic_samples/out_dom_div_osd2/PKS_AT_tree_data** for the PKS_AT domains or **tutorial/metagenomic_samples/out_dom_div_osd2/PKS_KS_tree_data** for the PKS_KS. We will use **tutorial/metagenomic_samples/out_dom_div_osd2** as an example. Interesting files/folders to look inside this folder are:
 
@@ -141,9 +157,9 @@ cat metagenomic_samples/out_dom_div_osd2/PKS_KS_summary_model_div_est.tsv
 ```
 | |value|
 |:---:|:----:|
-|diversity|1.908|
-|mean|1.51|
-|sd|0.459|
+|diversity|2.782|
+|mean|1.988|
+|sd|0.79|
 
 And the plots of the placements look like:  
 
@@ -157,16 +173,17 @@ And the plots of the placements look like:
 <img src="https://github.com/pereiramemo/BiG-MEx/blob/master/example/PKS_AT_placements_tree_small_osd2.png">
 </p>
 
-We can explore our log files to gather extra information (we need to implement a better way), for example if we do:
+We can explore our log files to gather extra information, for example if we do:
 ```bash 
-grep 'Not enough' bgc_dom_div_sample_osd*.log
+grep 'not enough sequences found' bgc_dom_div_osd*.log
 ```
 we will learn that there are not enough PKS_KS sequences in sample OSD4 to perform the analysis.  
 > bgc_dom_div_sample_osd4.log:Not enough PKS_KS sequences found: 1
 
-Now the results are split by sample, this can be useful to answer certain questions, but being able the combine multiple samples will help us to get a better understanding of what's going on in our set of metagenomes. We can use the generated output by the __sample__ mode and merge our results with the wrapper of **bgc_dom_div** in **merge** mode as follows. First for the PKS_KS domain:
+Now the results are split by sample, this can be useful to answer certain questions, but being able the combine multiple samples will help us to get a better understanding of what's going on in our set of metagenomes. We can use the generated output by the __meta__ mode and merge our results with the wrapper of **bgc_dom_div** in **merge** mode as follows. First for the PKS_KS domain:
 
 ```bash
+
 "${BIN}/run_bgc_dom_div.bash" merge \
 "${OUTPUT_DIR}/out_dom_div_osd2","${OUTPUT_DIR}/out_dom_div_osd3" \
 "${OUTPUT_DIR}/out_dom_merged_div_osd_PKS_KS" \
@@ -178,9 +195,11 @@ Now the results are split by sample, this can be useful to answer certain questi
 --only_rep t \
 --nslots 2 \
 --verbose t 2>&1 | tee bgc_dom_div_merge_PKS_KS.log
+
 ```
 And for the PKS_AT domain:
 ```bash
+
 "${BIN}/run_bgc_dom_div.bash" merge \
 "${OUTPUT_DIR}/out_dom_div_osd2","${OUTPUT_DIR}/out_dom_div_osd3",\
 "${OUTPUT_DIR}/out_dom_div_osd4" \
@@ -193,6 +212,7 @@ And for the PKS_AT domain:
 --only_rep t \
 --nslots 2 \
 --verbose t 2>&1 | tee bgc_dom_div_merge_PKS_AT.log
+
 ```
 
 Let's have a look at the generated new files by the **merge** module for the PKS_AT domain. Now the estimated diversities file contains:
