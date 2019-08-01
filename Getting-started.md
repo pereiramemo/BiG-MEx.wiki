@@ -34,7 +34,7 @@ BiG-MEx uses [UProC](http://uproc.gobics.de/) 1.2.0 software (Meinicke, 2014) to
 
 For more accurate analyses, we recommend predicting the Open Reading Frames (ORFs) on the short-read sequences and annotating the BGC domains on the predicted ORF sequences. You could use [FragGeneScanPlusPLus](https://github.com/unipept/FragGeneScanPlusPlus) for this task, which is very accurate and fast. However, for this tutorial we included  the predicted ORFs (i.e., `OSD*_orfs.faa`) in `metagenomic_samples.tar.gz`.  
 
-The module in BiG-MEx in charge to the domain identification is the **bgc_dom_annot**. BiG-MEx has a convenient wrapper (**run_bgc_dom_annot.bash**) to call this module through the docker image.  
+The module in BiG-MEx in charge of the domain identification is the **bgc_dom_annot**. BiG-MEx has a convenient wrapper (**run_bgc_dom_annot.bash**) to call this module through the docker image.  
 
 ```bash
 OUTPUT_DIR="${WORKDIR}/metagenomic_samples"
@@ -56,7 +56,11 @@ for i in $( echo "${SAMPLES}" ); do
 done
 
 ```
-After running the domain annotation you will have the results in **tutorial/metagenomic_samples/out_dom_annot_osd2**, **tutorial/metagenomic_samples/out_dom_annot_osd3** and **tutorial/metagenomic_samples/out_dom_annot_osd4**. Inside of each folder, we will find the files **se_bgc_dom.gz**, **counts.tbl** and **class2domains2abund.tbl** that contain the domain annotations of the reads and the counts and their associated BGC classes. Let's have a look at the contents of the **class2domains2abund.tbl** file with _head_:
+After running the domain annotation you will have the results in: 
+**tutorial/metagenomic_samples/out_dom_annot_osd2**   
+**tutorial/metagenomic_samples/out_dom_annot_osd3**  
+**tutorial/metagenomic_samples/out_dom_annot_osd4**.  
+Inside of each folder, we will find the files **se_bgc_dom.gz**, **counts.tbl** and **class2domains2abund.tbl** that contain the domain annotations of the reads and the counts and their associated BGC classes. Let's have a look at the contents of the **class2domains2abund.tbl** file with _head_:
 ```bash
 head out_dom_annot_osd2/class2domains2abund.tbl
 ```
