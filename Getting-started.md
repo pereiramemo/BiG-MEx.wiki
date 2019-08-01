@@ -1,10 +1,10 @@
 # Getting started
 ## 0. Installing BiG-MEx
-In case you haven't installed the tool yet, in GNU/Linux you can clone the repository in your place of choice, here we will suppose you are on the folder _Projects_ you already created on the first day. First, we will create a folder where we will run the tutorial:
+In case you haven't installed BiG-MEx yet, we show the commands to install it (i.e., clone the repository (using GNU/Linux)). First, we will create a folder where we will run the tutorial:
+
 ```bash
-GROUP=group1
-mkdir -p ~/Projects/bigmex_${GROUP}/
-cd ~/Projects/bigmex_${GROUP}
+mkdir -p ~/bigmex_tutorial/
+cd ~/bigmex_tutorial
 ```
 
 Once we moved into the newly created folder we can clone the repository. This will download the necessary scripts to run the tool.
