@@ -155,8 +155,8 @@ The workflow generates many files as output. These are found under:
 - **tutorial/metagenomic_samples/out_dom_div_osd4**  
 
 Inside these folders there is also the output of the phylogenetic placement under:
-- **tutorial/metagenomic_samples/out_dom_div_osd2/PKS_AT_tree_data** for the PKS_AT domains  
-- **tutorial/metagenomic_samples/out_dom_div_osd2/PKS_KS_tree_data** for the PKS_KS domains  
+- **tutorial/metagenomic_samples/out_dom_div_osd2/PKS_AT_tree_data**   
+- **tutorial/metagenomic_samples/out_dom_div_osd2/PKS_KS_tree_data**   
 
 We will use **tutorial/metagenomic_samples/out_dom_div_osd2** as an example. Interesting files/folders to look inside this folder are:
 
@@ -249,7 +249,7 @@ To compare the domain diversity between samples, we have the rarefaction plot `m
 We also have the modeled diversity plot `metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_model_div_est.pdf`  
 
 <p align="center">
-<b>Shannon diversity model plot <img src="https://github.com/pereiramemo/BiG-MEx/blob/master/example/PKS_AT_model_div_est.png">
+<b>Shannon diversity model plot <img src="https://github.com/pereiramemo/BiG-MEx/blob/master/files/PKS_AT_model_div_est.png">
 </p>
 
 It may be useful to analyze the phylogenteic placement of all the samples togehter. You can find the integrated placement under `metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_tree_data/`, including the tree plot.  
