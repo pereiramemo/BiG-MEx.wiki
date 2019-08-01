@@ -245,7 +245,7 @@ out_dom_div_osd4|2.52139202824635|0.636962514487899
 To compare the domain diversity between samples, we have the rarefaction plot `metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_rare_div_est.pdf`  
 
 <p align="center">
-<b>Shannon diversity rarefaction plot <img src="https://github.com/pereiramemo/BiG-MEx/blob/master/example/PKS_AT_rare_div_est.png">
+<b>Shannon diversity rarefaction plot <img src="https://github.com/pereiramemo/BiG-MEx/blob/master/files/PKS_AT_rare_div_est.png">
 </p>
 
 We also have the modeled diversity plot `metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_model_div_est.pdf`  
