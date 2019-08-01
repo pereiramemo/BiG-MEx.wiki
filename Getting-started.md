@@ -195,7 +195,7 @@ Now the results are split by sample, this can be useful to answer certain questi
 
 ```bash
 
-sudo "${BIN}/run_bgc_dom_div.bash" merge \
+"${BIN}/run_bgc_dom_div.bash" merge \
 "${OUTPUT_DIR}/out_dom_div_osd2","${OUTPUT_DIR}/out_dom_div_osd3" \
 "${OUTPUT_DIR}/out_dom_merged_div_osd_PKS_KS" \
 --domain PKS_KS \
