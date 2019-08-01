@@ -151,10 +151,10 @@ If you run the command `./run_bgc_dom_div.bash meta . . . --help` You will have 
 The workflow generates many files as output. These are found under: 
 **tutorial/metagenomic_samples/out_dom_div_osd2**  
 **tutorial/metagenomic_samples/out_dom_div_osd3**  
-**tutorial/metagenomic_samples/out_dom_div_osd4**.  
+**tutorial/metagenomic_samples/out_dom_div_osd4**  
 Inside these folders there is also the output of the phylogenetic placement under:
-**tutorial/metagenomic_samples/out_dom_div_osd2/PKS_AT_tree_data** for the PKS_AT domains
-**tutorial/metagenomic_samples/out_dom_div_osd2/PKS_KS_tree_data** for the PKS_KS domains. 
+**tutorial/metagenomic_samples/out_dom_div_osd2/PKS_AT_tree_data** for the PKS_AT domains  
+**tutorial/metagenomic_samples/out_dom_div_osd2/PKS_KS_tree_data** for the PKS_KS domains  
 We will use **tutorial/metagenomic_samples/out_dom_div_osd2** as an example. Interesting files/folders to look inside this folder are:
 
 - **PKS_KS_cluster2abund.tsv**: This file contains the coverage calculated for each assembled domain
