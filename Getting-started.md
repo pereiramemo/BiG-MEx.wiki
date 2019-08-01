@@ -106,7 +106,7 @@ As an example for the tutorial we will explore the **acyltransferase** (PKS_AT) 
 
 Polyketide synthases look like a nice target to look in our metagenomes. The module from BiG-MEx to calculate the diversity and perform the phylogenetic placement is **bgc_dom_div** nicely wrapped in the docker image under the script **run_bgc_dom_div.bash**
 
-We will add the sample name to the  **se_bgc_dom.gz** (UProC output) file from each study (it will result as **se_bgc_dom_osd1.gz**), and we will move it to the working directory, given that we are using Docker, all input files must be in the same directory.
+We will add the sample name to the  **se_bgc_dom.gz** (UProC output) file from each study (it will result as **se_bgc_dom_osd1.gz**), and we will move it to the working directory. Given that we are using Docker, all input files must be in the same directory.
 
 ```bash
 for i in $( echo "${SAMPLES}" ); do
@@ -138,7 +138,7 @@ done
 ```
 > Running **run_bgc_dom_div.bash** with `--verbose t` will produce a lot of output on your screen, you can capture it with **tee** `| tee bgc_dom_div_osd${i}.log`. Tee will show the output on the screen while saving it on a file.
 
-If you run the command `./run_bgc_dom_div.bash meta . . . --help` You will have a brief explanation of all parameters used. To save you time, here there are some of the most important parameters used in the command:
+If you run the command `./run_bgc_dom_div.bash meta . . . --help` You will have a brief explanation of all parameters used. To save you time, here there are some of the most important parameters:
 
 - **--blast**: This will tell the module to blast the assembled domains against the references
 - **--identity**: The clustering minimum identity (default 0.7) used by MMseqs
@@ -148,14 +148,21 @@ If you run the command `./run_bgc_dom_div.bash meta . . . --help` You will have 
 - **--domains**: Target domain names as a comma-separated list
 - **--nslots**: Number of cores for metaSPAdes, FragGeneScan, hmmsearch, mmseqs cluster, bwa mem and, samtools
 
-The workflow generates many files as output. These are found under **tutorial/metagenomic_samples/out_dom_div_osd2**, **tutorial/metagenomic_samples/out_dom_div_osd3** and **tutorial/metagenomic_samples/out_dom_div_osd4**. Inside these folders there is also the output of the phylogenetic placement under **tutorial/metagenomic_samples/out_dom_div_osd2/PKS_AT_tree_data** for the PKS_AT domains or **tutorial/metagenomic_samples/out_dom_div_osd2/PKS_KS_tree_data** for the PKS_KS. We will use **tutorial/metagenomic_samples/out_dom_div_osd2** as an example. Interesting files/folders to look inside this folder are:
+The workflow generates many files as output. These are found under: 
+**tutorial/metagenomic_samples/out_dom_div_osd2**  
+**tutorial/metagenomic_samples/out_dom_div_osd3**  
+**tutorial/metagenomic_samples/out_dom_div_osd4**.  
+Inside these folders there is also the output of the phylogenetic placement under:
+**tutorial/metagenomic_samples/out_dom_div_osd2/PKS_AT_tree_data** for the PKS_AT domains
+**tutorial/metagenomic_samples/out_dom_div_osd2/PKS_KS_tree_data** for the PKS_KS domains. 
+We will use **tutorial/metagenomic_samples/out_dom_div_osd2** as an example. Interesting files/folders to look inside this folder are:
 
 - **PKS_KS_cluster2abund.tsv**: This file contains the coverage calculated for each assembled domain
 - **PKS_KS_summary_model_div_est.tsv**: This file contains the diversity estimates after running 100 iterations, in a real example use at least 500
 - **PKS_AT_violin_div_est.pdf**: The distribution of the values in the diversity estimation, this can give us an idea of our randomizations and possible biases in the estimates.
 -**PKS_AT_tree_data/PKS_AT_placements_tree.pdf**: A plot with the placed assembled domains in the PKS_AT reference tree
 
-Let's explore some of the files... you can copy your files in the VM to your local machine with `scp` or `rsync`. To make your life easier here there is the output of some of them... Let's have a look to the estimated diversities file with:
+Let's have a look to the estimated diversities file with:
 ```bash
 cat metagenomic_samples/out_dom_div_osd2/PKS_KS_summary_model_div_est.tsv
 ```
@@ -184,11 +191,11 @@ grep 'not enough sequences found' bgc_dom_div_osd*.log
 we will learn that there are not enough PKS_KS sequences in sample OSD4 to perform the analysis.  
 > bgc_dom_div_sample_osd4.log:Not enough PKS_KS sequences found: 1
 
-Now the results are split by sample, this can be useful to answer certain questions, but being able the combine multiple samples will help us to get a better understanding of what's going on in our set of metagenomes. We can use the generated output by the __meta__ mode and merge our results with the wrapper of **bgc_dom_div** in **merge** mode as follows. First for the PKS_KS domain:
+Now the results are split by sample, this can be useful to answer certain questions, but being able the combine multiple samples will help us to get a better understanding of what's going on in our set of metagenomes. We can use the generated output using the __meta__ mode and merge our results with the wrapper of **bgc_dom_div** in __merge__ mode as follows. First for the PKS_KS domain:
 
 ```bash
 
-"${BIN}/run_bgc_dom_div.bash" merge \
+sudo "${BIN}/run_bgc_dom_div.bash" merge \
 "${OUTPUT_DIR}/out_dom_div_osd2","${OUTPUT_DIR}/out_dom_div_osd3" \
 "${OUTPUT_DIR}/out_dom_merged_div_osd_PKS_KS" \
 --domain PKS_KS \
@@ -219,7 +226,7 @@ And for the PKS_AT domain:
 
 ```
 
-Let's have a look at the generated new files by the **merge** module for the PKS_AT domain. Now the estimated diversities file contains:
+Let's have a look at the generated new files by the __merge__ module for the PKS_AT domain. Now the estimated diversities file contains:
 ```bash
 cat metagenomic_samples/out_dom_merged_div_osd_PKS_AT/out_dom_merged_div_osd_PKS_AT/PKS_AT_summary_model_div_est.tsv
 ```
