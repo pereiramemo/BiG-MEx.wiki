@@ -186,7 +186,7 @@ And the plots of the placements look like:
 
 <p align="center">
 <b>Placed PKS_AT sequences from sample OSD2</b><a href="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_placements_tree_osd2.pdf"> [Large image]</a> 
-<img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_KS_placements_tree_osd2.png">
+<img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_placements_tree_osd2.png">
 </p>
 
 We can explore our log files to gather extra information, for example if we do:
