@@ -86,19 +86,19 @@ osd2    lantipeptide    PF00106 1109
 One interesting question to address when analyzing BGCs, is what is the domain diversity in our samples. Samples with a higher diversity might harbor interesting variants with slightly different properties of the BGC classes we are interested. BiG-MEx includes a module to compute the domain-specific diversity, based on the domain annotation. The analysis consists of the following steps: 
 
 1. Annotated reads are used to construct a targeted assembly of the domains using metaSPAdes 3.11 (Nurk et al., 2013) with default parameters.
-2. Open Reading Frames (ORFs) are predicted on the resulting contigs with FragGeneScan 1.19 (Rho, Tang, & Ye, 2010).
+2. Open Reading Frames (ORFs) are predicted on the resulting contigs with FragGeneScan 1.31 (Rho, Tang, & Ye, 2010).
 3. Domain sequences are identified within the ORF amino acid sequences with hmmsearch from HMMER v3 (Eddy, 2011).
 4. Domain nucleotide and amino acid sequences (hereafter DNS and DAAS, respectively) are extracted.
-5. DAAS are clustered using MMseqs2 (Hauser, Steinegger, & Söding, 2016) with an identity threshold of 0.7, the cascaded clustering option and the sensitivity parameter set to 7.5. We will refer to these clusters as operational domain units (ODUs).
-6. Annotated unassembled reads are mapped on the DNS with BWA-MEM 0.7.12 (Li, 2013) and the sequence coverage is estimated. 
+5. DAAS are clustered using MMseqs2 (Hauser, Steinegger, & Söding, 2016). We will refer to these clusters as operational domain units (ODUs).
+6. Annotated unassembled reads are mapped on the DNS with BWA-MEM 0.7.17 (Li, 2013) and the sequence coverage is estimated. 
 7. Based on this information, the abundance of the ODUs is computed and used to calculate the Shannon diversity index.
 
-In addition to the diversity of the domains, we would also like to know how different are the domains identified in comparison to the reference domains present in the [MIBiG](https://mibig.secondarymetabolites.org/) database. To answer this question, BiG-MEx includes a workflow where the assembled domains are placed in reference trees based on 65 reference domains. The pipeline does:
+In addition to the diversity of the domains, we would also like to know how different are the domains identified in comparison to the reference domains present in the [MIBiG](https://mibig.secondarymetabolites.org/) database. To answer this question, BiG-MEx includes a workflow where the assembled domains are placed onto reference trees of BGC domains. The pipeline consits of the following steps:
 
-1. Phylogenetic placements are performed by aligning a target metagenomic assembled domain to its reference MSA with MAFFT (using --add option)(Yamada, Tomii, & Katoh, 2016).
-2. Subsequently, this extended MSA together with its corresponding reference tree, are used as the input to run pplacer (F. A. Matsen, Kodner, & Armbrust, 2010), which generates the phylogenetic placements.
+1. Phylogenetic placements are performed by aligning a target metagenomic assembled domain to its reference Multiple Sequence Alignment (MSA) with MAFFT 7.429 (using --add option)(Yamada, Tomii, & Katoh, 2016).
+2. Subsequently, this extended MSA together with its corresponding reference tree, are used as the input to run pplacer v1.1 (F. A. Matsen, Kodner, & Armbrust, 2010), which generates the phylogenetic placements.
 
-As an example for the tutorial we will explore the **acyltransferase** (PKS_AT) and the **keto-synthase** (PKS_KS) domains from the [**Polyketide synthase**](https://en.wikipedia.org/wiki/Polyketide_synthase) BGC class. From Wikipedia (not the best source though):
+As an example for the tutorial we will explore the **acyltransferase** (PKS_AT) and the **keto-synthase** (PKS_KS) domains from the [**Polyketide synthase**](https://en.wikipedia.org/wiki/Polyketide_synthase) BGC class. From Wikipedia: 
 
 > Polyketide synthases are an important source of naturally occurring small molecules used for chemotherapy.[3] For example, many of the commonly used antibiotics, such as tetracycline and macrolides, are produced by polyketide synthases. Other industrially important polyketides are sirolimus (immunosuppressant), erythromycin (antibiotic), lovastatin (anticholesterol drug), and epothilone B (anticancer drug).
 
