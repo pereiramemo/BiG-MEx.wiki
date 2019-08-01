@@ -228,14 +228,14 @@ And for the PKS_AT domain:
 
 Let's have a look at the generated new files by the __merge__ module for the PKS_AT domain. Now the estimated diversities file contains:
 ```bash
-cat metagenomic_samples/out_dom_merged_div_osd_PKS_AT/out_dom_merged_div_osd_PKS_AT/PKS_AT_summary_model_div_est.tsv
+cat metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_summary_model_div_est.tsv
 ```
 
 |sample_id|mean|sd|
 |:----:|:----:|:----:|
-out_dom_div_osd2|2.85108486443565|0.469641314300697
-out_dom_div_osd3|2.66396614956598|0.502680334561416
-out_dom_div_osd4|2.61976370188556|0.489710021233121
+out_dom_div_osd2|3.1881636295051|0.488890919447265
+out_dom_div_osd3|3.07123212128466|0.515771897946001
+out_dom_div_osd4|2.52139202824635|0.636962514487899
 
 
 To compare the domain diversity between samples, we have the rarefaction plot `metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_rare_div_est.pdf`  
