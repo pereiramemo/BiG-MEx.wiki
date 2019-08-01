@@ -32,9 +32,9 @@ tar xzfv metagenomic_samples.tar.gz
 ## 2. Indentifying the BGC domains
 BiG-MEx uses [UProC](http://uproc.gobics.de/) 1.2.0 software (Meinicke, 2014) to classify short-read sequences into BGC domains. For this task, UProC has been trained with manually curated amino acid sequences of 150 antiSMASH hidden Markov model profiles (HMMs) (Weber et al., 2015).  
 
-For more accurate analyses, we recommend predicting the Open Reading Frames (ORFs) on the short-read sequences and annotating the BGC domains on the predicted ORF sequences. You could use [FragGeneScanPlusPLus](https://github.com/unipept/FragGeneScanPlusPlus) for this task, which is very accurate and fast. However, for this tutorial we included  the predicted ORFs (i.e., `OSD*_orfs.faa`) in `metagenomic_samples.tar.gz`.  
+For more accurate analyses, we recommend predicting the Open Reading Frames (ORFs) on the short-read sequences and annotating the BGC domains on the predicted ORF sequences. You could use FragGeneScanPlusPLus for this task, which is very accurate and fast. However, for this tutorial, we included the predicted ORFs (i.e., OSD*_orfs.faa) in metagenomic_samples.tar.gz.
 
-The module in BiG-MEx in charge of the domain identification is the **bgc_dom_annot**. BiG-MEx has a convenient wrapper (**run_bgc_dom_annot.bash**) to call this module through the docker image.  
+The module of BiG-MEx in charge of the domain identification is the **bgc_dom_annot**. BiG-MEx has a convenient wrapper (**run_bgc_dom_annot.bash**) to call this module through the docker image.  
 
 ```bash
 OUTPUT_DIR="${WORKDIR}/metagenomic_samples"
