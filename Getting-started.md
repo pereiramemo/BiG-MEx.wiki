@@ -61,10 +61,12 @@ After running the domain annotation you will have the results in:
 **tutorial/metagenomic_samples/out_dom_annot_osd3**  
 **tutorial/metagenomic_samples/out_dom_annot_osd4**.  
 Inside of each folder, we will find the files **se_bgc_dom.gz**, **counts.tbl** and **class2domains2abund.tbl** that contain the domain annotations of the reads and the counts and their associated BGC classes. Let's have a look at the contents of the **class2domains2abund.tbl** file with _head_:
+
 ```bash
 head out_dom_annot_osd2/class2domains2abund.tbl
 ```
-First column is our sample, second column is the BGC class, third column the domain and the fourth column shows the counts:
+First column is our sample, second column is the BGC class, third column the domain, and the fourth column shows the domain counts:
+
 ```
 osd2    bacteriocin     DUF692  6
 osd2    bacteriocin     TIGR03798       1
