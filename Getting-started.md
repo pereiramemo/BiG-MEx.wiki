@@ -289,7 +289,7 @@ Predict the BGC class abundance profiles.
 
 for i in $(echo "${SAMPLES}"); do
 
-  "${BIN}/run_bgc_class_pred.bash" \
+sudo  "${BIN}/run_bgc_class_pred.bash" \
   "${OUTPUT_DIR}/counts_osd${i}.tbl" \
   "${OUTPUT_DIR}/Marine-RM_model.RData" \
   "${OUTPUT_DIR}/out_class_pred_osd${i}" \
@@ -304,20 +304,18 @@ You will find the predicted abundance table and plots under `metagenomic_samples
 
 **OSD2**
 <p align="center">
-  <img src="https://github.com/pereiramemo/BiG-MEx/blob/master/example/bgc_class_pred_osd2.png">
+  <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/bgc_class_pred_osd2.png">
 </p>
 
 **OSD3**
 <p align="center">
-  <img src="https://github.com/pereiramemo/BiG-MEx/blob/master/example/bgc_class_pred_osd3.png">
+  <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/bgc_class_pred_osd3.png">
 </p>
 
 **OSD4**
 <p align="center">
-  <img src="https://github.com/pereiramemo/BiG-MEx/blob/master/example/bgc_class_pred_osd4.png">
+  <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/bgc_class_pred_osd4.png">
 </p>
-
-
 
 ## 5. Bibliography
 
