@@ -41,7 +41,7 @@ OUTPUT_DIR="${WORKDIR}/metagenomic_samples"
 NSLOTS="2"
 SAMPLES="2 3 4"
 
-for i in $( echo "${SAMPLES}" ); do
+for i in $(echo "${SAMPLES}"); do
 
   printf "Detecting domains in OSD${i}...\n"
   
@@ -110,7 +110,7 @@ Polyketide synthases look like a nice target to look in our metagenomes. The mod
 We will add the sample name to the **se_bgc_dom.gz** (UProC output) file from each study (it will result as **se_bgc_dom_osd1.gz**), and we will move it to the working directory. Given that we are using Docker, all input files must be in the same directory.
 
 ```bash
-for i in $( echo "${SAMPLES}" ); do
+for i in $(echo "${SAMPLES}"); do
 
   mv "${OUTPUT_DIR}/out_dom_annot_osd${i}"/se_bgc_dom.gz \
   "${OUTPUT_DIR}/se_bgc_dom_osd${i}".gz
@@ -121,7 +121,7 @@ done
 Now we can run the wrapper of **bgc_dom_div** in **meta** mode as follows:
 
 ```bash
-for i in $( echo "${SAMPLES}" ); do
+for i in $(echo "${SAMPLES}"); do
 
   "${BIN}/run_bgc_dom_div.bash" meta \
   "${OUTPUT_DIR}/se_bgc_dom_osd${i}".gz \
@@ -275,9 +275,11 @@ https://github.com/pereiramemo/BiG-MEx/wiki/files/Marine-RM_model.RData
 Since we are using Docker, the counts.tbl and Marin-RM_model.RData have to be in the same folder.
 
 ```bash
-for i in $( echo "${SAMPLES}" ); do
+for i in $(echo "${SAMPLES}"); do
+
   cp "${OUTPUT_DIR}/out_dom_annot_osd${i}/counts.tbl" \
   "${OUTPUT_DIR}/counts_osd${i}.tbl"
+  
 done
 
 ```
@@ -285,7 +287,7 @@ Predict the BGC class abundance profiles.
 
 ```bash
 
-for i in $( echo "${SAMPLES}" ); do
+for i in $(echo "${SAMPLES}"); do
 
   "${BIN}/run_bgc_class_pred.bash" \
   "${OUTPUT_DIR}/counts_osd${i}.tbl" \
