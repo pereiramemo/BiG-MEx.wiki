@@ -61,12 +61,12 @@ After running the domain annotation you will have the results in:
 - **tutorial/metagenomic_samples/out_dom_annot_osd3**  
 - **tutorial/metagenomic_samples/out_dom_annot_osd4**  
 
-Inside of each folder, we will find the files **se_bgc_dom.gz**, **counts.tbl** and **class2domains2abund.tbl** that contain the domain annotations of the reads and the counts and their associated BGC classes. Let's have a look at the contents of the **class2domains2abund.tbl** file with _head_:
+Inside of each folder, we will find the files **se_bgc_dom.gz**, **counts.tbl**, and **class2domains2abund.tbl**. These contain the domain annotation of the reads and the domain count tables. Let's have a look at the contents of the **class2domains2abund.tbl** file with _head_:
 
 ```bash
 head out_dom_annot_osd2/class2domains2abund.tbl
 ```
-First column is our sample, second column is the BGC class, third column the domain, and the fourth column shows the domain counts:
+The first column is the sample name, the second is the BGC class, the third is the domain, and the fourth shows the domain counts:
 
 ```
 osd2    bacteriocin     DUF692  6
@@ -84,7 +84,7 @@ osd2    lantipeptide    PF00106 1109
 
 ## 3. Assessing domain diversity in our samples
 
-One interesting question to address when analyzing BGCs, is what is the domain diversity in our samples. Samples with a higher diversity might harbor interesting variants with slightly different properties of the BGC classes we are interested. BiG-MEx includes a module to compute the domain-specific diversity, based on the domain annotation. The analysis consists of the following steps: 
+One interesting question to address when analyzing BGCs is what is the domain diversity in our samples. Samples with a higher diversity might harbor interesting variants with slightly different properties of the BGC classes we are interested in. BiG-MEx includes a module to compute the domain-specific diversity, based on the domain annotation. The analysis consists of the following steps:
 
 1. Annotated reads are used to construct a targeted assembly of the domains using metaSPAdes 3.11 (Nurk et al., 2013) with default parameters.
 2. Open Reading Frames (ORFs) are predicted on the resulting contigs with FragGeneScan 1.31 (Rho, Tang, & Ye, 2010).
@@ -94,9 +94,9 @@ One interesting question to address when analyzing BGCs, is what is the domain d
 6. Annotated unassembled reads are mapped on the DNS with BWA-MEM 0.7.17 (Li, 2013) and the sequence coverage is estimated. 
 7. Based on this information, the abundance of the ODUs is computed and used to calculate the Shannon diversity index.
 
-In addition to the diversity of the domains, we would also like to know how different are the domains identified in comparison to the reference domains present in the [MIBiG](https://mibig.secondarymetabolites.org/) database. To answer this question, BiG-MEx includes a workflow where the assembled domains are placed onto reference trees of BGC domains. The pipeline consits of the following steps:
+In addition to the diversity of the domains, we would also like to know how different are the domains identified in comparison to the reference domains present in the [MIBiG](https://mibig.secondarymetabolites.org/) database. To answer this question, BiG-MEx includes a workflow where the assembled domains are placed onto reference trees of BGC domains. The pipeline consists of the following steps:
 
-1. Phylogenetic placements are performed by aligning a target metagenomic assembled domain to its reference Multiple Sequence Alignment (MSA) with MAFFT 7.429 (using --add option)(Yamada, Tomii, & Katoh, 2016).
+1. Phylogenetic placements are performed by aligning a target metagenomic assembled domain to its reference Multiple Sequence Alignment (MSA) with MAFFT 7.429 (using --add option) (Yamada, Tomii, & Katoh, 2016).
 2. Subsequently, this extended MSA together with its corresponding reference tree, are used as the input to run pplacer v1.1 (F. A. Matsen, Kodner, & Armbrust, 2010), which generates the phylogenetic placements.
 
 As an example for the tutorial we will explore the **acyltransferase** (PKS_AT) and the **keto-synthase** (PKS_KS) domains from the [**Polyketide synthase**](https://en.wikipedia.org/wiki/Polyketide_synthase) BGC class. From Wikipedia: 
@@ -105,7 +105,7 @@ As an example for the tutorial we will explore the **acyltransferase** (PKS_AT) 
 
 > Only about 1% of all known molecules are natural products, yet it has been recognized that almost two thirds of all drugs currently in use are at least in part derived from a natural source. This bias is commonly explained with the argument that natural products have co-evolved in the environment for long time periods and have therefore been pre-selected for active structures. Polyketide synthase products include lipids with antibiotic, antifungal, antitumor, and predator-defense properties; however, many of the polyketide synthase pathways that bacteria, fungi and plants commonly use have not yet been characterized. Methods for the detection of novel polyketide synthase pathways in the environment have therefore been developed. Molecular evidence supports the notion that many novel polyketides remain to be discovered from bacterial sources.  
 
-Polyketide synthases look like a nice target to look in our metagenomes. The module __bgc_dom_meta_div__ calculates the domain diversity in a metagenome, and performs the phylogenetic placement. Its docker image is nicely wrapped in the script **run_bgc_dom_div.bash**
+Polyketide synthases look like a nice target to look in our metagenomes. The module __bgc_dom_meta_div__ calculates the domain diversity in a metagenome and performs the phylogenetic placement. Its docker image is nicely wrapped in the script **run_bgc_dom_div.bash**
 
 We will add the sample name to the **se_bgc_dom.gz** (UProC output) file from each study (it will result as **se_bgc_dom_osd1.gz**), and we will move it to the working directory. Given that we are using Docker, all input files must be in the same directory.
 
@@ -139,12 +139,12 @@ for i in $(echo "${SAMPLES}"); do
   
 done
 ```
-> Running **run_bgc_dom_div.bash** with `--verbose t` will produce a lot of output on your screen, you can capture it with **tee** `| tee bgc_dom_div_osd${i}.log`. Tee will show the output on the screen while saving it on a file.
+>Running **run_bgc_dom_div.bash** with `--verbose t` will produce a lot of output on your screen. You can capture it with **tee** `| tee bgc_dom_div_osd${i}.log`. Tee will show the output on the screen while saving it on a file.
 
-If you run the command `./run_bgc_dom_div.bash meta . . . --help` You will have a brief explanation of all parameters used. To save you time, here there are some of the most important parameters:
+If you run the command `./run_bgc_dom_div.bash meta . . . --help`, you will have a brief explanation of all parameters used. To save you time, here there are some of the most important parameters:
 
-- **--blast**: This will tell the module to blast the assembled domains against the references
-- **--identity**: The clustering minimum identity (default 0.7) used by MMseqs
+- **--blast**: This will tell the module to blast the assembled domains against the reference databases
+- **--identity**: The clustering minimum identity (default 0.7) used by MMseqs2
 - **--plot_tree**: Place sequences onto reference tree and plot the resulting tree
 - **--only_rep**: Place only representative cluster domain sequences onto reference tree
 - **--coverage**: Use coverage to compute diversity
@@ -163,11 +163,11 @@ Inside these folders there is also the output of the phylogenetic placement unde
 We will use **tutorial/metagenomic_samples/out_dom_div_osd2** as an example. Interesting files/folders to look inside this folder are:
 
 - **PKS_KS_cluster2abund.tsv**: This file contains the coverage calculated for each assembled domain
-- **PKS_KS_summary_model_div_est.tsv**: This file contains the diversity estimates after running 100 iterations, in a real example use at least 500
-- **PKS_AT_violin_div_est.pdf**: The distribution of the values in the diversity estimation, this can give us an idea of our randomizations and possible biases in the estimates.
--**PKS_AT_tree_data/PKS_AT_placements_tree.pdf**: A plot with the placed assembled domains in the PKS_AT reference tree
+- **PKS_KS_summary_model_div_est.tsv**: This file contains the diversity estimates after running 100 iterations (in a real example use at least 500)
+- **PKS_AT_violin_div_est.pdf**: The distribution of the values in the diversity estimation. This can give us an idea of possible biases in the estimates
+-**PKS_AT_tree_data/PKS_AT_placements_tree.pdf**: A plot with the placed assembled domains onto the PKS_AT reference tree
 
-Let's have a look to the estimated diversities file with:
+Let's have a look at the estimated diversities file with:
 ```bash
 cat metagenomic_samples/out_dom_div_osd2/PKS_KS_summary_model_div_est.tsv
 ```
@@ -189,14 +189,14 @@ And the plots of the placements look like:
 <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_placements_tree_osd2.png">
 </p>
 
-We can explore our log files to gather extra information, for example if we do:
+We can explore our log files to gather extra information, for example, if we do:
 ```bash 
 grep 'not enough sequences found' bgc_dom_div_osd*.log
 ```
 we will learn that there are not enough PKS_KS sequences in sample OSD4 to perform the analysis.  
 > bgc_dom_div_sample_osd4.log:Not enough PKS_KS sequences found: 1
 
-Now the results are split by sample, this can be useful to answer certain questions, but being able the combine multiple samples will help us to get a better understanding of what's going on in our set of metagenomes. We can use the generated output using the __meta__ mode and merge our results with the wrapper of **bgc_dom_div** in __merge__ mode as follows. First for the PKS_KS domain:
+Now the results are split by sample. This can be useful to answer certain questions, but being able to combine multiple samples will help us to get a better understanding of what's going on in our set of metagenomes. We can use the generated output using the __meta__ mode and merge our results with the wrapper of **bgc_dom_meta_div** using the __merge__ mode as follows. First for the PKS_KS domain:
 
 ```bash
 
@@ -230,8 +230,8 @@ And for the PKS_AT domain:
 --verbose t 2>&1 | tee bgc_dom_div_merge_PKS_AT.log
 
 ```
+Let's have a look at the files generated using the __merge__ module for the PKS_AT domain. Now the estimated diversities file contains:
 
-Let's have a look at the generated new files by the __merge__ module for the PKS_AT domain. Now the estimated diversities file contains:
 ```bash
 cat metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_summary_model_div_est.tsv
 ```
@@ -254,25 +254,25 @@ We also have the modeled diversity plot `metagenomic_samples/out_dom_merged_div_
 <b>Shannon diversity model plot <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_model_div_est.png">
 </p>
 
-It may be useful to analyze the phylogenteic placement of all the samples togehter. You can find the integrated placement under `metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_tree_data/`, including the tree plot.  
+It may be useful to analyze the phylogenetic placement of all the samples together. You can find the integrated placement under `metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_tree_data/`, including the tree plot.
 
 <p align="center">
 <b>Placed PKS_AT sequences from all samples </b><a href="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_placements_tree_osd2_osd3_osd4.pdf"> [Large image]</a> 
 <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_placements_tree_osd2_osd3_osd4.png">
 </p>
 
-## 4. run the BCG class model predictions 
+## 4. run the BGC class model predictions 
 
 Lastly, we will run the bgc_class_pred image. Using the BGC domains previously annotated as an input, this image generates the BGC class abundance prediction using the [bgcpred](https://github.com/pereiramemo/bgcpred) R package. For this, we will use the Marine-RM models, which can be downloaded from [here](https://github.com/pereiramemo/BiG-MEx/wiki/Models-download-and-evaluation).
  
 Download the models.
+
 ```bash
 wget -P "${OUTPUT_DIR}" \
 https://github.com/pereiramemo/BiG-MEx/wiki/files/Marine-RM_model.RData
 
 ```
-
-Since we are using Docker, the counts.tbl and Marin-RM_model.RData have to be in the same folder.
+Again, since we are using Docker, the counts.tbl and Marin-RM_model.RData have to be in the same folder.
 
 ```bash
 for i in $(echo "${SAMPLES}"); do
@@ -300,7 +300,7 @@ done
 
 ```
 
-You will find the predicted abundance table and plots under `metagenomic_samples/out_class_pred_osd*/`   
+You will find the predicted abundance tables and plots under `metagenomic_samples/out_class_pred_osd*/`   
 
 **OSD2**
 <p align="center">
