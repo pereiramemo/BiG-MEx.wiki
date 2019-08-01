@@ -111,8 +111,10 @@ We will add the sample name to the **se_bgc_dom.gz** (UProC output) file from ea
 
 ```bash
 for i in $( echo "${SAMPLES}" ); do
+
   mv "${OUTPUT_DIR}/out_dom_annot_osd${i}"/se_bgc_dom.gz \
   "${OUTPUT_DIR}/se_bgc_dom_osd${i}".gz
+  
 done
 ```
 
