@@ -20,8 +20,8 @@ First, we are going to download the (already preprocessed) metagenomic merged an
 
 ```bash
 URL="https://owncloud.mpi-bremen.de/index.php/s/fibkaNcmGifhLv9/download"
-BIN="$(readlink -m ~/Projects/bigmex_${GROUP}/BiG-MEx)"
-WORKDIR="$(readlink -m ~/Projects/bigmex_${GROUP}/BiG-MEx/tutorial/)"
+BIN="$(readlink -m ~/bigmex_tutorial/BiG-MEx)"
+WORKDIR="$(readlink -m ~/bigmex_tutorial/BiG-MEx/workdir)"
 
 mkdir -p "${WORKDIR}"
 cd "${WORKDIR}"
