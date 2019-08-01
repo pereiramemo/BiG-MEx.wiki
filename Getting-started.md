@@ -257,8 +257,8 @@ We also have the modeled diversity plot `metagenomic_samples/out_dom_merged_div_
 It may be useful to analyze the phylogenteic placement of all the samples togehter. You can find the integrated placement under `metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_tree_data/`, including the tree plot.  
 
 <p align="center">
-<b>Placed PKS_AT sequences from all samples </b><a href="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_placements_tree.pdf"> [Large image]</a> 
-<img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_placements_tree.png">
+<b>Placed PKS_AT sequences from all samples </b><a href="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_placements_tree_osd2_osd3_osd4.pdf"> [Large image]</a> 
+<img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_placements_tree_osd2_osd3_osd4.png">
 </p>
 
 ## 4. run the BCG class model predictions 
@@ -300,7 +300,7 @@ done
 
 ```
 
-You will find the predicted abundance table and plots under `metagenomic_samples/out_class_pred_osdx/`   
+You will find the predicted abundance table and plots under `metagenomic_samples/out_class_pred_osd*/`   
 
 **OSD2**
 <p align="center">
