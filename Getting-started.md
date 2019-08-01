@@ -6,9 +6,9 @@ GROUP=group1
 mkdir -p ~/Projects/bigmex_${GROUP}/
 cd ~/Projects/bigmex_${GROUP}
 ```
-> Change **group1** for the groups assigned on Sunday
 
 Once we moved into the newly created folder we can clone the repository. This will download the necessary scripts to run the tool.
+
 ```bash
 git clone https://github.com/pereiramemo/BiG-MEx.git
 cd BiG-MEx
@@ -28,17 +28,15 @@ cd "${WORKDIR}"
 curl -o metagenomic_samples.tar.gz "${URL}"
 tar xzfv metagenomic_samples.tar.gz 
 ```
-Note: the merged and single-end sequences in this samples are already concatenated into a single file ;)
 
 ## 2. Indentifying the BGC domains
-To identify the BGC forming domains, BiG-MEx, uses [UProC](http://uproc.gobics.de/) 1.2.0 software (Meinicke, 2014) to classify short-read sequences into BGC domains. UProC has been trained with a manually curated amino acid sequences of 150 antiSMASH hidden Markov model profiles (HMMs) (Weber et al., 2015).  
+BiG-MEx uses [UProC](http://uproc.gobics.de/) 1.2.0 software (Meinicke, 2014) to classify short-read sequences into BGC domains. For this task, UProC has been trained with manually curated amino acid sequences of 150 antiSMASH hidden Markov model profiles (HMMs) (Weber et al., 2015).  
 
 For more accurate analyses, we recommend predicting the Open Reading Frames (ORFs) on the short-read sequences and annotating the BGC domains on the predicted ORF sequences. You could use [FragGeneScanPlusPLus](https://github.com/unipept/FragGeneScanPlusPlus) for this task, which is very accurate and fast. However, for this tutorial, we included the already predicted ORFs, which can be found in the metagenomic_samples folder (i.e., `OSD*_orfs.faa`).  
 
 The module in BiG-MEx in charge to the domain identification is the **bgc_dom_annot**. BiG-MEx has a convenient wrapper (**run_bgc_dom_annot.bash**) to call this module through the docker image.  
 
 ```bash
-
 OUTPUT_DIR="${WORKDIR}/metagenomic_samples"
 NSLOTS="2"
 SAMPLES="2 3 4"
