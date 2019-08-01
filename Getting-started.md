@@ -104,9 +104,9 @@ As an example for the tutorial we will explore the **acyltransferase** (PKS_AT) 
 
 > Only about 1% of all known molecules are natural products, yet it has been recognized that almost two thirds of all drugs currently in use are at least in part derived from a natural source. This bias is commonly explained with the argument that natural products have co-evolved in the environment for long time periods and have therefore been pre-selected for active structures. Polyketide synthase products include lipids with antibiotic, antifungal, antitumor, and predator-defense properties; however, many of the polyketide synthase pathways that bacteria, fungi and plants commonly use have not yet been characterized. Methods for the detection of novel polyketide synthase pathways in the environment have therefore been developed. Molecular evidence supports the notion that many novel polyketides remain to be discovered from bacterial sources.  
 
-Polyketide synthases look like a nice target to look in our metagenomes. The module from BiG-MEx to calculate the diversity and perform the phylogenetic placement is **bgc_dom_div** nicely wrapped in the docker image under the script **run_bgc_dom_div.bash**
+Polyketide synthases look like a nice target to look in our metagenomes. The module __bgc_dom_meta_div__ calculates the domain diversity in a metagenome, and performs the phylogenetic placement. Its docker image is nicely wrapped in the script **run_bgc_dom_div.bash**
 
-We will add the sample name to the  **se_bgc_dom.gz** (UProC output) file from each study (it will result as **se_bgc_dom_osd1.gz**), and we will move it to the working directory. Given that we are using Docker, all input files must be in the same directory.
+We will add the sample name to the **se_bgc_dom.gz** (UProC output) file from each study (it will result as **se_bgc_dom_osd1.gz**), and we will move it to the working directory. Given that we are using Docker, all input files must be in the same directory.
 
 ```bash
 for i in $( echo "${SAMPLES}" ); do
