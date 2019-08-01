@@ -153,6 +153,7 @@ The workflow generates many files as output. These are found under:
 - **tutorial/metagenomic_samples/out_dom_div_osd2**  
 - **tutorial/metagenomic_samples/out_dom_div_osd3**  
 - **tutorial/metagenomic_samples/out_dom_div_osd4**  
+
 Inside these folders there is also the output of the phylogenetic placement under:
 - **tutorial/metagenomic_samples/out_dom_div_osd2/PKS_AT_tree_data** for the PKS_AT domains  
 - **tutorial/metagenomic_samples/out_dom_div_osd2/PKS_KS_tree_data** for the PKS_KS domains  
