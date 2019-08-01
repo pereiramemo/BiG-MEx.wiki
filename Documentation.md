@@ -63,7 +63,7 @@ The **bgc_dom_div** has three different modes: amplicon, metagenome and merge.
 --help                  print this help
 --blast t|f             run blast against reference database (default f) 
 --domain CHAR           target domain name
---font_size NUM         violin plot font size (default 3). R parameter
+--font_size NUM         violin plot font size (default 5). R parameter
 --font_tree_size NUM    tree plot font size (default 1). R parameter
 --identity NUM          clustering minimum identity (default 0.7). mmseqs cluster parameter
 --num_iter NUM          number of iterations to estimate diversity distribution (default 100)
@@ -131,7 +131,7 @@ abundance of the domain after clustering.
 --blast t|f                 run blast against reference database (default f)
 --coverage t|f              use coverage to compute diversity (default f) 
 --domains CHAR              target domain names: comma-separated list
---font_size NUM             violin plot font size (default 3). R parameter
+--font_size NUM             violin plot font size (default 5). R parameter
 --font_tree_size NUM        tree plot font size (default 1). R parameter
 --identity NUM              clustering minimum identity (default 0.7). mmseqs cluster parameter
 --num_iter NUM              number of iterations to estimate diversity distribution (default 100)
@@ -197,8 +197,8 @@ where ACC is the BGC MIBiG accession, COUNT is the domain annotation count withi
 
 --help                      print this help
 --domain CHAR               name of target domain
---font_size plot NUM        font size in rarefaction plot (default 10). R parameter
---font_tree_size NUM        plot font size in tree plot (default 2). R parameter
+--font_size NUM             font size in rarefaction plot (default 10). R parameter
+--font_tree_size NUM        plot font size in tree plot (default 1). R parameter
 --identity NUM              clustering minimum identity (default 0.7). mmseqs cluster parameter 
 --num_iter NUM              number of iterations in each random subsampling (default 100)
 --only_rep t|f              place only representative cluster domain sequences onto reference tree (default t)
