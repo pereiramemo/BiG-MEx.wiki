@@ -180,13 +180,13 @@ cat metagenomic_samples/out_dom_div_osd2/PKS_KS_summary_model_div_est.tsv
 And the plots of the placements look like:  
 
 <p align="center">
-<b>Placed PKS_KS sequences from sample OSD2</b><a href="https://github.com/pereiramemo/BiG-MEx/blob/master/example/PKS_KS_placements_tree_large_osd2.png"> [Large image]</a> 
-<img src="https://github.com/pereiramemo/BiG-MEx/blob/master/example/PKS_KS_placements_tree_small_osd2.png">
+<b>Placed PKS_KS sequences from sample OSD2</b><a href="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_KS_placements_tree_osd2.pdf"> [Large image]</a> 
+<img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_KS_placements_tree_osd2.png">
 </p>
 
 <p align="center">
-<b>Placed PKS_AT sequences from sample OSD2</b><a href="https://github.com/pereiramemo/BiG-MEx/blob/master/example/PKS_AT_placements_tree_large_osd2.png"> [Large image]</a> 
-<img src="https://github.com/pereiramemo/BiG-MEx/blob/master/example/PKS_AT_placements_tree_small_osd2.png">
+<b>Placed PKS_AT sequences from sample OSD2</b><a href="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_placements_tree_osd2.pdf"> [Large image]</a> 
+<img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_KS_placements_tree_osd2.png">
 </p>
 
 We can explore our log files to gather extra information, for example if we do:
@@ -257,8 +257,8 @@ We also have the modeled diversity plot `metagenomic_samples/out_dom_merged_div_
 It may be useful to analyze the phylogenteic placement of all the samples togehter. You can find the integrated placement under `metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_tree_data/`, including the tree plot.  
 
 <p align="center">
-<b>Placed PKS_AT sequences from all samples </b><a href="https://github.com/pereiramemo/BiG-MEx/blob/master/example/PKS_AT_placements_tree.pdf"> [Large image]</a> 
-<img src="https://github.com/pereiramemo/BiG-MEx/blob/master/example/PKS_AT_placements_tree.png">
+<b>Placed PKS_AT sequences from all samples </b><a href="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_placements_tree.pdf"> [Large image]</a> 
+<img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_placements_tree.png">
 </p>
 
 ## 4. run the BCG class model predictions 
