@@ -56,10 +56,10 @@ for i in $( echo "${SAMPLES}" ); do
 done
 
 ```
-After running the domain annotation you will have the results in: 
-**tutorial/metagenomic_samples/out_dom_annot_osd2**   
-**tutorial/metagenomic_samples/out_dom_annot_osd3**  
-**tutorial/metagenomic_samples/out_dom_annot_osd4**.  
+After running the domain annotation you will have the results in:  
+- **tutorial/metagenomic_samples/out_dom_annot_osd2**   
+- **tutorial/metagenomic_samples/out_dom_annot_osd3**  
+- **tutorial/metagenomic_samples/out_dom_annot_osd4**  
 Inside of each folder, we will find the files **se_bgc_dom.gz**, **counts.tbl** and **class2domains2abund.tbl** that contain the domain annotations of the reads and the counts and their associated BGC classes. Let's have a look at the contents of the **class2domains2abund.tbl** file with _head_:
 
 ```bash
@@ -148,13 +148,14 @@ If you run the command `./run_bgc_dom_div.bash meta . . . --help` You will have 
 - **--domains**: Target domain names as a comma-separated list
 - **--nslots**: Number of cores for metaSPAdes, FragGeneScan, hmmsearch, mmseqs cluster, bwa mem and, samtools
 
-The workflow generates many files as output. These are found under: 
-**tutorial/metagenomic_samples/out_dom_div_osd2**  
-**tutorial/metagenomic_samples/out_dom_div_osd3**  
-**tutorial/metagenomic_samples/out_dom_div_osd4**  
+The workflow generates many files as output. These are found under:  
+- **tutorial/metagenomic_samples/out_dom_div_osd2**  
+- **tutorial/metagenomic_samples/out_dom_div_osd3**  
+- **tutorial/metagenomic_samples/out_dom_div_osd4**  
 Inside these folders there is also the output of the phylogenetic placement under:
-**tutorial/metagenomic_samples/out_dom_div_osd2/PKS_AT_tree_data** for the PKS_AT domains  
-**tutorial/metagenomic_samples/out_dom_div_osd2/PKS_KS_tree_data** for the PKS_KS domains  
+- **tutorial/metagenomic_samples/out_dom_div_osd2/PKS_AT_tree_data** for the PKS_AT domains  
+- **tutorial/metagenomic_samples/out_dom_div_osd2/PKS_KS_tree_data** for the PKS_KS domains  
+
 We will use **tutorial/metagenomic_samples/out_dom_div_osd2** as an example. Interesting files/folders to look inside this folder are:
 
 - **PKS_KS_cluster2abund.tsv**: This file contains the coverage calculated for each assembled domain
@@ -237,7 +238,6 @@ out_dom_div_osd2|3.1881636295051|0.488890919447265
 out_dom_div_osd3|3.07123212128466|0.515771897946001
 out_dom_div_osd4|2.52139202824635|0.636962514487899
 
-
 To compare the domain diversity between samples, we have the rarefaction plot `metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_rare_div_est.pdf`  
 
 <p align="center">
@@ -250,16 +250,12 @@ We also have the modeled diversity plot `metagenomic_samples/out_dom_merged_div_
 <b>Shannon diversity model plot <img src="https://github.com/pereiramemo/BiG-MEx/blob/master/example/PKS_AT_model_div_est.png">
 </p>
 
-
 It may be useful to analyze the phylogenteic placement of all the samples togehter. You can find the integrated placement under `metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_tree_data/`, including the tree plot.  
-
 
 <p align="center">
 <b>Placed PKS_AT sequences from all samples </b><a href="https://github.com/pereiramemo/BiG-MEx/blob/master/example/PKS_AT_placements_tree.pdf"> [Large image]</a> 
 <img src="https://github.com/pereiramemo/BiG-MEx/blob/master/example/PKS_AT_placements_tree.png">
 </p>
-
-
 
 ## 4. run the BCG class model predictions 
 
