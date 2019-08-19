@@ -69,16 +69,16 @@ head out_dom_annot_osd2/class2domains2abund.tbl
 The first column is the sample name, the second is the BGC class, the third is the domain, and the fourth shows the domain counts:
 
 ```
-osd2    bacteriocin     DUF692  6
+osd2    bacteriocin     DUF692  1
 osd2    bacteriocin     TIGR03798       1
-osd2    cf_fatty_acid   fabH    248
+osd2    cf_fatty_acid   fabH    212
 osd2    cf_fatty_acid   ft1fas  1
-osd2    cf_fatty_acid   t2fas   622
-osd2    cf_saccharide   Glycos_transf_1 376
-osd2    cf_saccharide   Glycos_transf_2 379
-osd2    cf_saccharide   Glyco_transf_28 59
+osd2    cf_fatty_acid   t2fas   526
+osd2    cf_saccharide   Glycos_transf_1 330
+osd2    cf_saccharide   Glycos_transf_2 307
+osd2    cf_saccharide   Glyco_transf_28 50
 osd2    hserlactone     Autoind_synth   3
-osd2    lantipeptide    PF00106 1109
+osd2    lantipeptide    PF00106 953
 
 ```
 
