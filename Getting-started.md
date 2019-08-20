@@ -19,7 +19,7 @@ In this example, we will run BiG-MEx to analyze three different metagenomic samp
 First, we are going to download the (already preprocessed) metagenomic merged and unmerged sequence data.
 
 ```bash
-URL="https://owncloud.mpi-bremen.de/index.php/s/fibkaNcmGifhLv9/download"
+URL="https://owncloud.mpi-bremen.de/index.php/s/Eo9taQF0HWiLbUx/download"
 BIN="$(readlink -m ~/bigmex_tutorial/BiG-MEx)"
 WORKDIR="$(readlink -m ~/bigmex_tutorial/BiG-MEx/workdir)"
 
@@ -289,7 +289,7 @@ Predict the BGC class abundance profiles.
 
 for i in $(echo "${SAMPLES}"); do
 
-sudo  "${BIN}/run_bgc_class_pred.bash" \
+"${BIN}/run_bgc_class_pred.bash" \
   "${OUTPUT_DIR}/counts_osd${i}.tbl" \
   "${OUTPUT_DIR}/Marine-RM_model.RData" \
   "${OUTPUT_DIR}/out_class_pred_osd${i}" \
