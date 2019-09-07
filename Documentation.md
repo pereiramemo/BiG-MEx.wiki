@@ -66,6 +66,7 @@ The **bgc_dom_div** has three different modes: amplicon, metagenome and merge.
 --font_size NUM         violin plot font size (default 5). R parameter
 --font_tree_size NUM    tree plot font size (default 1). R parameter
 --identity NUM          clustering minimum identity (default 0.7). mmseqs cluster parameter
+--min_abund NUM         Minimum abundance. ODU with equal or lower abundance than NUM will be removed (default 1)
 --num_iter NUM          number of iterations to estimate diversity distribution (default 100)
 --only_rep t|f          place only representative cluster domain sequences onto reference tree (default t)
 --plot_tree t|f         place sequences onto reference tree and generate plot
@@ -85,8 +86,7 @@ The **bgc_dom_div** has three different modes: amplicon, metagenome and merge.
 
 ```
 ./run_bgc_dom_div.bash amp \
-amplicon_sampleX_R1.fasta.gz \
-amplicon_sampleX_R2.fasta.gz \
+amplicon_sampleX.fasta.gz \
 out_dom_amp_div \
 --blast t \
 --identity 0.5 \
