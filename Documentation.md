@@ -74,6 +74,7 @@ The **bgc_dom_div** has three different modes: amplicon, metagenome and merge.
 --plot_width NUM        violin plot width (default 3). R parameter
 --plot_tree_height NUM  tree plot height (default 12). R parameter
 --plot_tree_width NUM   tree plot width (default 14). R parameter
+--pred_orfs t|f         predict Open Reading Frames (ORFs) (default t)
 --nslots NUM            number of slots (default 2). FragGeneScan, and mmseqs cluster
 --verbose t|f           run verbosely (default f)
 --overwrite t|f         overwrite current directory (default f)
