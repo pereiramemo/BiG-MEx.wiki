@@ -218,7 +218,7 @@ where ACC is the BGC MIBiG accession, COUNT is the domain annotation count withi
 <output directory> is the directory name to be used
 
 ```
-Note: the clustering minimum identity is only used for the rarefaction and diversity modeling. The representative sequences placed in the tree, are obtained from the `run_bgc_dom_div.bash amp` or `run_bgc_dom_div.bash meta` clustering. This way all ODUs are composed of sequences from the same sample.
+Note: the clustering minimum identity is only used for the rarefaction and diversity modeling. The representative sequences placed onto the tree, are obtained from the `run_bgc_dom_div.bash amp` or `run_bgc_dom_div.bash meta` clustering. This way all ODUs are composed of sequences from the same sample.
 
 #### Example
 ```
