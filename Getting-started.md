@@ -133,7 +133,7 @@ for i in $(echo "${SAMPLES}"); do
   --plot_tree t \
   --only_rep t \
   --coverage t \
-  --nslots 8 \
+  --nslots "${NSLOTS}" \
   --verbose t \
   --domains PKS_KS,PKS_AT 2>&1 | tee bgc_dom_div_osd${i}.log
   
