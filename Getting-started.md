@@ -209,7 +209,7 @@ Now the results are split by sample. This can be useful to answer certain questi
 --plot_rare_curve t \
 --plot_tree t \
 --only_rep t \
---nslots 2 \
+--nslots "${NSLOTS}" \
 --verbose t 2>&1 | tee bgc_dom_div_merge_PKS_KS.log
 
 ```
@@ -226,7 +226,7 @@ And for the PKS_AT domain:
 --plot_rare_curve t \
 --plot_tree t \
 --only_rep t \
---nslots 2 \
+--nslots "${NSLOTS}" \
 --verbose t 2>&1 | tee bgc_dom_div_merge_PKS_AT.log
 
 ```
