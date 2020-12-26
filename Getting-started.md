@@ -19,7 +19,7 @@ In this example, we will run BiG-MEx to analyze three different metagenomic samp
 First, we are going to download the (already preprocessed) metagenomic merged and unmerged sequence data.
 
 ```bash
-URL="https://owncloud.mpi-bremen.de/index.php/s/ccZuNgSbsq3r8ip/download"
+URL="https://owncloud.mpi-bremen.de/index.php/s/OKqcBOn5gKqghqf/download"
 BIN="$(readlink -m ~/bigmex_tutorial/BiG-MEx)"
 WORKDIR="$(readlink -m ~/bigmex_tutorial/BiG-MEx/workdir)"
 
