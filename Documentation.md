@@ -12,8 +12,10 @@ This first module runs [UProC](http://uproc.gobics.de/) using a BGC domain datab
 ```
 Usage: run_bgc_profiler.bash <input files> <input models> <output directory> <options>
 
+Usage: run_bgc_profiler.bash <input files> <input models> <output directory> <options>
+  
 --help              print this help
---barplots t|f      create bar plots of the domain counts and class abundance profiles (default f)
+--barplots t|f      create bar plots of the domain counts and class abundance profiles (if computed) (default f)
 --class_abund t|f   compute class abundance predictions (default t)
 --dom2class t|f     map classes to domain count table (default f)
 --intype CHAR       type of input data (must be prot or dna)
@@ -22,7 +24,6 @@ Usage: run_bgc_profiler.bash <input files> <input models> <output directory> <op
 --sample CHAR       sample name (default metagenomeX)
 --verbose t|f       reduced verbose (default t)
 --verbose_all t|f   complete verbose (default f)
-
 
 <input files> sequence data to annotate the BGC domains (up to three different files: R1 and R2 and/or single read fasta/fastq files)
 <input models> BGC class abundance models (optional; .RData file)
