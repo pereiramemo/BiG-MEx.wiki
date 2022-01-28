@@ -52,13 +52,13 @@ The run_bgc_profiler.bash generates an output directory with the following files
 - **bgc_class_abund.tsv**: BGC class abundance table. Columns are sample name, class, and class abundance.  
 - **bgc_class_abund.png**: bar plot of BGC class abundance.__
 
-Note that the bgc_class2domains_counts, the bgc_dom_counts.png, and the bgc_class_abund.png will not be generated when using default paramters.
+Note: the bgc_class2domains_counts, the bgc_dom_counts.png, and the bgc_class_abund.png will not be generated when using default paramters.
 
 ### 2. bgc_dom_div  
 
 The **bgc_dom_div** has two different modes: metagenome and merge.  
 - **Metagenome mode (meta)**: it takes as an input metagenomic unassembled data and generates a targeted assembly of the domains. Subsequently, it clusters the assembled sequences into Operational Protein Units (OPUs), computes the OPU Shannon diversity, and places the domain assembled sequences onto pre-computed reference trees.  
-- **Merge mode**: it integrates the domain diversity analysis of different samples produced using the meta mode: It computes the diversity based on rarefied subsamples and performs the phylogenetic placement of the domains obtain from different samples onto the same reference tree.  
+- **Merge mode (merge)**: it merges the domain diversity analysis of different samples produced by the bgc_dom_div meta. It computes the diversity based on rarefied subsamples and performs the phylogenetic placement of the domains obtain from different samples onto the same reference tree.  
 
 #### See help: metagenomic sample mode
 ```
@@ -110,19 +110,19 @@ out_dom_meta_div \
 ```
   
 ####  Output
-For each domain we get the following files found in `out_dom_meta_div`:
+The run_bgc_dom_div.bash meta creates an output directory with the following files generated for each domain that is analyzed:
 
-- **PKS_AT_cluster2abund.tsv**: Clustering output. Columns are cluster name, sequence id and abundance.  
-- **PKS_AT_model_div_est.tsv**: Shannon diversity estimate for each iteration. Columns are domain name and diversity estimate.  
-- **PKS_AT_violin_div_est.pdf**: Shannon diversity estimate violin plot.  
-- **PKS_AT_dom_seqs.blout**: BLASTN output in tabular format [(-outfmt 6)](https://www.ncbi.nlm.nih.gov/books/NBK279684/#appendices.Options_for_the_commandline_a).  
-- **PKS_AT_dom_seqs.faa**: Domain amino acid sequences identified in the assembled data.  
-- **PKS_AT_summary_model_div_est.tsv**: Diversity estimate, and diversity estimate mean and standard deviation.  
-- **PKS_AT_tree_data/PKS_AT_placements_tree.pdf**: Phylogenetic tree image including the placed domain sequences.  
-- **PKS_AT_tree_data/PKS_AT_query_info.csv**: Phylogenetic placement statistics.  
-- **PKS_AT_tree_data/PKS_AT_query.jplace**: Phylogenetic tree including the placed domain sequences in jplace format.  
-- **PKS_AT_tree_data/PKS_AT_query.newick**: Phylogenetic tree including the placed domain sequences in newick format.  
-- **PKS_AT_tree_data/ref_added_query.align.fasta**: Multiple sequence alignement of domain sequences against the reference sequences.  
+- **DOMAIN_cluster2abund.tsv**: Clustering output. Columns are cluster name, sequence id and abundance.  
+- **DOMAIN_model_div_est.tsv**: Shannon diversity estimate for each iteration. Columns are domain name and diversity estimate.  
+- **DOMAIN_hist_div_est.pdf**: Histogram plot of Shannon diversity estimates.  
+- **DOMAIN_dom_seqs.blout**: BLASTN output in tabular format [(-outfmt 6)](https://www.ncbi.nlm.nih.gov/books/NBK279684/#appendices.Options_for_the_commandline_a).  
+- **DOMAIN_dom_seqs.faa**: Domain amino acid sequences identified in the assembled data.  
+- **DOMAIN_summary_model_div_est.tsv**: Diversity estimate, and diversity estimate mean and standard deviation.  
+- **DOMAIN_tree_data/DOMAIN_placements_tree.pdf**: Phylogenetic tree image including the placed domain sequences.  
+- **DOMAIN_tree_data/DOMAIN_query_info.csv**: Phylogenetic placement statistics.  
+- **DOMAIN_tree_data/DOMAIN_query.jplace**: Phylogenetic tree including the placed domain sequences in jplace format.  
+- **DOMAIN_tree_data/DOMAIN_query.newick**: Phylogenetic tree including the placed domain sequences in newick format.  
+- **DOMAIN_tree_data/ref_added_query.align.fasta**: Multiple sequence alignement of domain sequences against the reference sequences.  
 
 Note: the BGC reference domain sequences have the following format:  
 **[ACC]-[COUNT]-[PROD]-[ABUND]**  
