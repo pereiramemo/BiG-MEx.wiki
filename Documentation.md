@@ -15,7 +15,7 @@ This first module runs [UProC](http://uproc.gobics.de/) using a BGC domain datab
 --help              print this help
 --barplots t|f      create bar plots of the domain counts and class abundance (if estimated) profiles (default f)
 --class_abund t|f   estimate the class abundance profile (default t)
---dom2class t|f     map classes to domain count table (default f)
+--dom2class t|f     map classes to domain counts table (default f)
 --intype CHAR       type of input data (must be prot or dna)
 --nslots NUM        number of slots (UProC parameter; default 2)
 --overwrite t|f     overwrite current directory (default f)
