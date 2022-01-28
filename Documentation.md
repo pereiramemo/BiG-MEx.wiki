@@ -45,9 +45,11 @@ out_dom_annot \
 #### Output
 The files are found in `out_dom_annot` folder:
 
-- **class2domains2abund.tbl**: Annotation counts table. Columns are sample name, BGC class, domain, and domain abundance.  
-- **counts.tbl**: Annotation counts table. Columns are sample name, domain, and domain abundance.  
-- **pe_bgc_dom.gz**: [UProC](http://uproc.gobics.de/) domain annotation output.  
+- **bgc_dom_counts.tsv**: BGC domain counts table. Columns are sample name, domain, and domain counts.  
+- **bgc_class2domains_counts.tsv**: BGC domain counts table including the class name column. Columns are sample name, BGC class, domain, and domain counts.  
+- **\*_bgc_dom.gz**: [UProC](http://uproc.gobics.de/) domain annotation output.  
+- **bgc_dom_counts.png**: bar plot of BGC domain counts.__
+- **bgc_class_abund.tsv**: BGC class abundance table. Columns are sample name, class, and class abundance.  
 
 ### 2. bgc_dom_div  
 
