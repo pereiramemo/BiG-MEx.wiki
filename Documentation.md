@@ -10,13 +10,11 @@ This first module runs [UProC](http://uproc.gobics.de/) using a BGC domain datab
 
 #### See help
 ```
-Usage: run_bgc_profiler.bash <input files> <input models> <output directory> <options>
-
-Usage: run_bgc_profiler.bash <input files> <input models> <output directory> <options>
+  Usage: run_bgc_profiler.bash <input files> <input models> <output directory> <options>
   
 --help              print this help
---barplots t|f      create bar plots of the domain counts and class abundance profiles (if computed) (default f)
---class_abund t|f   compute class abundance predictions (default t)
+--barplots t|f      create bar plots of the domain counts and class abundance (if estimated) profiles (default f)
+--class_abund t|f   estimate the class abundance profile (default t)
 --dom2class t|f     map classes to domain count table (default f)
 --intype CHAR       type of input data (must be prot or dna)
 --nslots NUM        number of slots (UProC parameter; default 2)
@@ -39,7 +37,7 @@ metagenome_sampleX_R1.faa.gz \
 metagenome_sampleX_R2.faa.gz \
 out_dom_annot \
 --intype prot \
---nslots 2 \
+--nslots 4 \
 --overwrite t
 --verbose t
 ```
