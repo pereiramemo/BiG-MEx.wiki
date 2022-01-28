@@ -1,39 +1,43 @@
 The run_bgc_\*.bash scripts run docker images, which include all the code, dependencies, and data used in the analyses. We provide two different sets of run_bgc_\*.bash scripts, one to be executed with [docker](https://www.docker.com/) and the other with [singularity](https://sylabs.io/). When using the former, if your user is not in the [docker group](https://docs.docker.com/engine/installation/linux/linux-postinstall/#manage-docker-as-a-non-root-user) in Linux or Mac OS, the run_bgc_\*.bash scripts have to be executed with sudo.
 
 Note: Expected running times for processing a one million reads metagenome in a desktop computer using two threads:  
-run_bgc_dom_annot.bash: ~5 minutes  
-run_bgc_dom_div.bash sample: ~1.5 minutes per domain  
-run_bgc_class_pred.bash: ~5 seconds  
+run_bgc_profiler.bash: ~5 minutes  
+run_bgc_dom_div.bash meta: ~1.5 minutes per domain  
+run_bgc_dom_div.bash merge: ~1 minute per domain  
 
-### 1. bgc_dom_annot
-This first module runs [UProC](http://uproc.gobics.de/) using a BGC domain database. It takes as an input metagenomic unassembled data and outputs a BGC domain abundance profile table.
+### 1. bgc_profiler
+This first module runs [UProC](http://uproc.gobics.de/) using a BGC domain database to annotate the BGC domains and generate the domain counts profile. Then it uses the domain counts to estimate the BGC class abundance profile based on the [bgcpred](https://github.com/pereiramemo/bgcpred) R package.
 
 #### See help
 ```
-./run_bgc_dom_annot.bash . . --help
+Usage: run_bgc_profiler.bash <input files> <input models> <output directory> <options>
 
-  Usage: run_bgc_dom_annot.bash <R1> <R2> <SR> <output directory> <options>
-  
 --help              print this help
---intype CHAR       type of input data (i.e. prot or dna)
---sample CHAR       sample name (default "metagenomeX")
---nslots NUM        number of slots (default 2). UProC parameter
---verbose t|f       run verbosely (default f)
+--barplots t|f      create bar plots of the domain counts and class abundance profiles (default f)
+--class_abund t|f   compute class abundance predictions (default t)
+--dom2class t|f     map classes to domain count table (default f)
+--intype CHAR       type of input data (must be prot or dna)
+--nslots NUM        number of slots (UProC parameter; default 2)
 --overwrite t|f     overwrite current directory (default f)
+--sample CHAR       sample name (default metagenomeX)
+--verbose t|f       reduced verbose (default t)
+--verbose_all t|f   complete verbose (default f)
 
-<R1> <R2> <SR> are the sequence files (fasta or fastq) to annoate the BGC domains
-<output directory> is the directory name to be used
+
+<input files> sequence data to annotate the BGC domains (up to three different files: R1 and R2 and/or single read fasta/fastq files)
+<input models> BGC class abundance models (optional; .RData file)
+<output directory> name of the output directory
 
 ```
 
 #### Example
 
 ```
-./run_bgc_dom_annot.bash \
-metagenome_sampleX_R1.fasta.gz \
-metagenome_sampleX_R2.fasta.gz \
+./run_bgc_profiler.bash \
+metagenome_sampleX_R1.faa.gz \
+metagenome_sampleX_R2.faa.gz \
 out_dom_annot \
---intype dna \
+--intype prot \
 --nslots 2 \
 --overwrite t
 --verbose t
