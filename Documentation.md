@@ -185,7 +185,7 @@ out_dom_merged_div_PKS_AT \
 #### Output
 `run_bgc_dom_div.bash merge` generates the output directory with the following files:
 
-- **DOMAIN_cluster2abund.tsv**: Integrated clustering output. Columns are cluster name, sample, sequence id and abundance.  
+- **DOMAIN_cluster2abund.tsv**: Integrated clustering output. Columns are cluster name, sample, sequence id, and abundance.  
 - **DOMAIN_model_div_est.pdf**: Shannon diversity estimates plot.  
 - **DOMAIN_model_div_est.tsv**: Shannon diversity estimate for each iteration. Columns are sample name and diversity estimate.  
 - **DOMAIN_rare_div_est.png**: Shannon diversity estimate rarefaction plot.  
@@ -196,5 +196,5 @@ out_dom_merged_div_PKS_AT \
 - **DOMAIN_tree_data/DOMAIN_query.newick**: Phylogenetic tree including the placed domain sequences from all the samples in newick format.  
 - **DOMAIN_tree_data/DOMAIN/ref_added_query.align.fasta**: Multiple sequence alignment of domains sequences from all samples, against the reference sequences.  
 
-Note: the rarification plot and the phylogenetic placement files (i.e., **DOMAIN_tree_data/\*** files) will not be generated using default paramters.
+Note: the rarification plot and the phylogenetic placement files (i.e., **DOMAIN_tree_data/\*** files) will not be generated using default parameters.
 
