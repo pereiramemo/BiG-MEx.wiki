@@ -45,7 +45,7 @@ out_dom_annot \
 ```
 
 #### Output
-The run_bgc_profiler.bash generates an output directory with the following files:
+`run_bgc_profiler.bash` generates an output directory with the following files:
 
 - **bgc_dom_counts.tsv**: BGC domain counts table. Columns are sample name, domain, and domain counts.  
 - **bgc_dom_counts.png**: bar plot of BGC domain counts.__
@@ -54,7 +54,7 @@ The run_bgc_profiler.bash generates an output directory with the following files
 - **bgc_class_abund.tsv**: BGC class abundance table. Columns are sample name, class, and class abundance.  
 - **bgc_class_abund.png**: bar plot of BGC class abundance.__
 
-Note: the bgc_class2domains_counts, the bgc_dom_counts.png, and the bgc_class_abund.png will not be generated when using default paramters.
+Note: the bgc_class2domains_counts.tsv, the bgc_dom_counts.png, and the bgc_class_abund.png files will not be generated when using default paramters.
 
 ### 2. bgc_dom_div  
 
@@ -115,7 +115,7 @@ out_dom_meta_div \
 ```
   
 ####  Output
-The run_bgc_dom_div.bash meta creates an output directory with the following files generated for each domain that is analyzed:
+`run_bgc_dom_div.bash meta` creates an output directory with the following files generated for each domain that is analyzed:
 
 - **DOMAIN_cluster2abund.tsv**: Clustering output. Columns are cluster name, sequence id and abundance.  
 - **DOMAIN_model_div_est.tsv**: Shannon diversity estimate for each iteration. Columns are domain name and diversity estimate.  
@@ -183,7 +183,7 @@ out_dom_merged_div_PKS_AT \
 ```
 
 #### Output
-The run_bgc_dom_div.bash merge generates the output directory with the following files:
+`run_bgc_dom_div.bash merge` generates the output directory with the following files:
 
 - **DOMAIN_cluster2abund.tsv**: Integrated clustering output. Columns are cluster name, sample, sequence id and abundance.  
 - **DOMAIN_model_div_est.pdf**: Shannon diversity estimates plot.  
