@@ -48,7 +48,7 @@ out_dom_annot \
 `run_bgc_profiler.bash` generates an output directory with the following files:
 
 - **bgc_dom_counts.tsv**: BGC domain counts table. Columns are sample name, domain name, and domain counts.  
-- **bgc_dom_counts.png**: bar plot of BGC domain counts.__
+- **bgc_dom_counts.png**: bar plot of BGC domain counts.  
 - **bgc_class2domains_counts.tsv**: BGC domain counts table including the class name column. Columns are sample name, class name, domain name, and domain counts.  
 - **\*_bgc_dom.gz**: [UProC](http://uproc.gobics.de/) domain annotation output.  
 - **bgc_class_abund.tsv**: BGC class abundance table. Columns are sample name, class name, and class abundance.  
