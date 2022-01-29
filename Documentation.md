@@ -6,7 +6,7 @@ run_bgc_dom_div.bash meta: ~1.5 minutes per domain
 run_bgc_dom_div.bash merge: ~1 minute per domain  
 
 ### 1. bgc_profiler
-This first module runs [UProC](http://uproc.gobics.de/) using a BGC domain database to annotate the BGC domains and generate the domain counts profile. Then it uses the domain counts to estimate the BGC class abundance profile based on the [bgcpred](https://github.com/pereiramemo/bgcpred) R package.
+This first module runs [UProC](http://uproc.gobics.de/) using a BGC domain database to annotate the BGC domains and generates the domain counts profile. Then it uses the domain counts to estimate the BGC class abundance profile based on the [bgcpred](https://github.com/pereiramemo/bgcpred) R package.
 
 #### See help
 ```
