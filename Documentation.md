@@ -117,7 +117,7 @@ out_dom_meta_div \
 ####  Output
 `run_bgc_dom_div.bash meta` creates an output directory with the following files generated for each domain that is analyzed:
 
-- **DOMAIN_cluster2abund.tsv**: Clustering output. Columns are cluster name, sequence id and abundance.  
+- **DOMAIN_cluster2abund.tsv**: Clustering output. Columns are cluster name, sequence id, and abundance.  
 - **DOMAIN_model_div_est.tsv**: Shannon diversity estimate for each iteration. Columns are domain name and diversity estimate.  
 - **DOMAIN_hist_div_est.png**: Histogram plot of Shannon diversity estimates.  
 - **DOMAIN_dom_seqs.blout**: BLASTN output in tabular format [(-outfmt 6)](https://www.ncbi.nlm.nih.gov/books/NBK279684/#appendices.Options_for_the_commandline_a).  
