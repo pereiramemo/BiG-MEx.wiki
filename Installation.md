@@ -5,8 +5,9 @@ BiG-MEx is a complex workflow that consists of five docker images:
 
 Before running BiG-MEx it is necessary to install [docker](https://www.docker.com/) or [singularity](https://sylabs.io/). 
 
-Then just download the run_*.bash scripts from [here](https://github.com/pereiramemo/BiG-MEx#installation), either for docker or singularity
-All images are in [dockerhub](https://hub.docker.com/). These will be downloaded automatically the first time you run the scripts. The download may take a few minutes (depending on your internet speed connection) since the images contain a considerable amount of data. When using singularity, the docker images
+Then just download the run_bgc_*.bash scripts from [here](https://github.com/pereiramemo/BiG-MEx#installation), either for docker or singularity, 
+and make these executable with `chmod +x run_bgc_*.bash`. All images are in [dockerhub](https://hub.docker.com/), and will be downloaded automatically the first time you run the scripts. The download may take a few minutes (depending on your internet speed connection) since the images contain a considerable amount of data.
+
 
 If you are updating a previous version, it is recommended to remove the old images and do a fresh download:
 ```
