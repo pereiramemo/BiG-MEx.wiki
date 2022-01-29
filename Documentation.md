@@ -133,7 +133,7 @@ Note: the BGC reference domain sequences have the following format:
 **[ACC]-[COUNT]-[PROD]-[ABUND]**  
 where ACC is the BGC MIBiG accession, COUNT is the domain annotation count within the BGC sequence, PROD is the main product name, and ABUND is the abundance of the domain after clustering.
 
-Note2: the **DOMAIN_hist_div_est.png**, and the phylogenetic placement files (i.e., **DOMAIN_tree_data/\*** files) will not be generated using default paramters.
+Note2: the **DOMAIN_hist_div_est.png**, and the phylogenetic placement files (i.e., **DOMAIN_tree_data/\*** files) will not be generated using default parameters.
 
 #### See help: merge mode
 ```
