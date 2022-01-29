@@ -10,6 +10,8 @@ This first module runs [UProC](http://uproc.gobics.de/) using a BGC domain datab
 
 #### See help
 ```
+./run_bgc_profiler.bash . . --help
+
   Usage: run_bgc_profiler.bash <input files> <input models> <output directory> <options>
   
 --help              print this help
@@ -57,17 +59,19 @@ Note: the bgc_class2domains_counts, the bgc_dom_counts.png, and the bgc_class_ab
 ### 2. bgc_dom_div  
 
 The **bgc_dom_div** has two different modes: metagenome and merge.  
-- **Metagenome mode (meta)**: it takes as an input metagenomic unassembled data and generates a targeted assembly of the domains. Subsequently, it clusters the assembled sequences into Operational Protein Units (OPUs), computes the OPU Shannon diversity, and places the domain assembled sequences onto pre-computed reference trees.  
+- **Metagenome mode (meta)**: it takes as an input metagenomic unassembled data and generates a targeted assembly of the domains. Subsequently, it clusters the assembled sequences into Operational Domain Units (ODUs), computes the ODU Shannon diversity, and places the domain assembled sequences onto pre-computed reference trees.  
 
 - **Merge mode (merge)**: it merges the domain diversity analysis of different samples produced by the bgc_dom_div meta. It computes the rarefied diversity of domain OPUs and performs the phylogenetic placement of the assembled domains of the different samples onto the same reference tree.  
 
 #### See help: metagenomic sample mode
 ```
-Usage: run_bgc_dom_div.bash meta <annotation file> <sequence files> <output directory> <options>
+./run_bgc_dom_div.bash meta . . . --help
+
+  Usage: run_bgc_dom_div.bash meta <annotation file> <sequence files> <output directory> <options>
 
 --help                      print this help
 --blast t|f                 run blast against reference database (default f)
---coverage t|f              use coverage to compute diversity (default f)
+--coverage t|f              use coverage to compute diversity (default f) 
 --domains CHAR              target domain names: comma-separated list
 --font_size NUM             histogram plot font size (default 5). R parameter
 --font_tree_size NUM        tree plot font size (default 1). R parameter
@@ -79,7 +83,7 @@ Usage: run_bgc_dom_div.bash meta <annotation file> <sequence files> <output dire
 --overwrite t|f             overwrite current directory (default f)
 --plot_height NUM           histogram plot height (default 3). R parameter
 --plot_hist t|f             plot histogram of Shannon diversity index distribution (default f)
---plot_tree t|f             place sequences onto reference tree and generate plot
+--plot_tree t|f             place sequences onto reference tree and generate plot (default f)
 --plot_tree_height NUM      tree plot height (default 12). R parameter
 --plot_tree_width NUM       tree plot width (default 14). R parameter
 --plot_width NUM            histogram plot width (default 3). R parameter
@@ -115,11 +119,11 @@ The run_bgc_dom_div.bash meta creates an output directory with the following fil
 
 - **DOMAIN_cluster2abund.tsv**: Clustering output. Columns are cluster name, sequence id and abundance.  
 - **DOMAIN_model_div_est.tsv**: Shannon diversity estimate for each iteration. Columns are domain name and diversity estimate.  
-- **DOMAIN_hist_div_est.pdf**: Histogram plot of Shannon diversity estimates.  
+- **DOMAIN_hist_div_est.png**: Histogram plot of Shannon diversity estimates.  
 - **DOMAIN_dom_seqs.blout**: BLASTN output in tabular format [(-outfmt 6)](https://www.ncbi.nlm.nih.gov/books/NBK279684/#appendices.Options_for_the_commandline_a).  
 - **DOMAIN_dom_seqs.faa**: Domain amino acid sequences identified in the assembled data.  
 - **DOMAIN_summary_model_div_est.tsv**: Diversity estimate, and diversity estimate mean and standard deviation.  
-- **DOMAIN_tree_data/DOMAIN_placements_tree.pdf**: Phylogenetic tree image including the placed domain sequences.  
+- **DOMAIN_tree_data/DOMAIN_placements_tree.png**: Phylogenetic tree image including the placed domain sequences.  
 - **DOMAIN_tree_data/DOMAIN_query_info.csv**: Phylogenetic placement statistics.  
 - **DOMAIN_tree_data/DOMAIN_query.jplace**: Phylogenetic tree including the placed domain sequences in jplace format.  
 - **DOMAIN_tree_data/DOMAIN_query.newick**: Phylogenetic tree including the placed domain sequences in newick format.  
@@ -128,6 +132,8 @@ The run_bgc_dom_div.bash meta creates an output directory with the following fil
 Note: the BGC reference domain sequences have the following format:  
 **[ACC]-[COUNT]-[PROD]-[ABUND]**  
 where ACC is the BGC MIBiG accession, COUNT is the domain annotation count within the BGC sequence, PROD is the main product name, and ABUND is the abundance of the domain after clustering.
+
+Note2: the **DOMAIN_hist_div_est.png**, and the phylogenetic placement files (i.e., **DOMAIN_tree_data/\*** files) will not be generated using default paramters.
 
 #### See help: merge mode
 ```
@@ -139,7 +145,7 @@ where ACC is the BGC MIBiG accession, COUNT is the domain annotation count withi
 --domain CHAR               name of target domain
 --font_size NUM             font size in rarefaction plot (default 10). R parameter
 --font_tree_size NUM        plot font size in tree plot (default 1). R parameter
---identity NUM              clustering minimum identity (default 0.7). MMseqs2 cluster parameter
+--identity NUM              clustering minimum identity (default 0.7). MMseqs2 cluster parameter 
 --num_iter NUM              number of iterations in each random subsampling (default 100)
 --only_rep t|f              place only representative cluster domain sequences onto reference tree (default t)
 --plot_rare_curve t|f       make rare curve plot (default f)
@@ -158,7 +164,7 @@ where ACC is the BGC MIBiG accession, COUNT is the domain annotation count withi
 <output directory> name of the output directory
 
 ```
-Note: the clustering minimum identity is only used for the rarefaction and diversity modeling. The representative sequences placed onto the tree, are obtained from the `run_bgc_dom_div.bash amp` or `run_bgc_dom_div.bash meta` clustering. This way all ODUs are composed of sequences from the same sample.
+Note: the clustering minimum identity is only used for the rarefaction and diversity modeling. The representative sequences placed onto the tree are obtained from the `run_bgc_dom_div.bash meta` clustering. This way all ODUs are composed of sequences from the same sample.
 
 #### Example
 ```
@@ -177,15 +183,18 @@ out_dom_merged_div_PKS_AT \
 ```
 
 #### Output
-The files are found in `out_dom_merged_div_PKS_AT` folder:
+The run_bgc_dom_div.bash merge generates the output directory with the following files:
 
-- **PKS_AT_cluster2abund.tsv**: Integrated clustering output. Columns are cluster name, sample, sequence id and abundance.  
-- **PKS_AT_model_div_est.pdf**: Shannon diversity estimates plot.  
-- **PKS_AT_model_div_est.tsv**: Shannon diversity estimate for each iteration. Columns are sample name and diversity estimate.  
-- **PKS_AT_rare_div_est.pdf**: Shannon diversity estimate rarefaction plot.  
-- **PKS_AT_rare_div_est.tsv**: Shannon diversity estimates in rarefaction. Columns are sample name, subsample id, sample size, and Shannon diversity estimate.  
-- **PKS_AT_tree_data/PKS_AT_placements_tree.pdf**: Phylogenetic tree image including the placed domain sequences from all samples.  
-- **PKS_AT_tree_data/PKS_AT_query_info.csv**: Phylogenetic placement statistics.  
-- **PKS_AT_tree_data/PKS_AT_query.jplace**: Phylogenetic tree including the placed domain sequences from all the samples in jplace format.  
-- **PKS_AT_tree_data/PKS_AT_query.newick**: Phylogenetic tree including the placed domain sequences from all the samples in newick format.  
-- **PKS_AT_tree_data/PKS_AT/ref_added_query.align.fasta**: Multiple sequence alignment of domains sequences from all samples, against the reference sequences.  
+- **DOMAIN_cluster2abund.tsv**: Integrated clustering output. Columns are cluster name, sample, sequence id and abundance.  
+- **DOMAIN_model_div_est.pdf**: Shannon diversity estimates plot.  
+- **DOMAIN_model_div_est.tsv**: Shannon diversity estimate for each iteration. Columns are sample name and diversity estimate.  
+- **DOMAIN_rare_div_est.png**: Shannon diversity estimate rarefaction plot.  
+- **DOMAIN_rare_div_est.tsv**: Shannon diversity estimates in rarefaction. Columns are sample name, subsample id, sample size, and Shannon diversity estimate.  
+- **DOMAIN_tree_data/DOMAIN_placements_tree.png**: Phylogenetic tree image including the placed domain sequences from all samples.  
+- **DOMAIN_tree_data/DOMAIN_query_info.csv**: Phylogenetic placement statistics.  
+- **DOMAIN_tree_data/DOMAIN_query.jplace**: Phylogenetic tree including the placed domain sequences from all the samples in jplace format.  
+- **DOMAIN_tree_data/DOMAIN_query.newick**: Phylogenetic tree including the placed domain sequences from all the samples in newick format.  
+- **DOMAIN_tree_data/DOMAIN/ref_added_query.align.fasta**: Multiple sequence alignment of domains sequences from all samples, against the reference sequences.  
+
+Note: the rarification plot and the phylogenetic placement files (i.e., **DOMAIN_tree_data/\*** files) will not be generated using default paramters.
+
