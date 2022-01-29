@@ -164,7 +164,7 @@ Note2: the **DOMAIN_hist_div_est.png**, and the phylogenetic placement files (i.
 <output directory> name of the output directory
 
 ```
-Note: the clustering minimum identity is only used for the rarefaction and diversity modeling. The ODU representative sequences placed onto the tree are from clustering generated with `run_bgc_dom_div.bash meta`. That is, ODUs are composed of sequences from the same sample.
+Note: the clustering minimum identity is only used for the rarefaction and diversity modeling. The ODU representative sequences placed onto the tree are from the clustering generated with `run_bgc_dom_div.bash meta`. That is, ODUs are composed of sequences from the same sample.
 
 #### Example
 ```
