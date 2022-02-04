@@ -54,7 +54,7 @@ out_dom_annot \
 - **bgc_class_abund.tsv**: BGC class abundance table. Columns are sample name, class name, and class abundance.  
 - **bgc_class_abund.png**: bar plot of BGC class abundance.  
 
-Note: the **bgc_class2domains_counts.tsv**, the **bgc_dom_counts.png**, and the **bgc_class_abund.png** files will not be generated when using default parameters.
+Note: the **bgc_class2dom_counts.tsv**, the **bgc_dom_counts.png**, and the **bgc_class_abund.png** files will not be generated when using default parameters.
 
 ### 2. bgc_dom_div  
 
