@@ -124,12 +124,12 @@ xdg-open out_bgc_profiler_osd2/bgc_class_abund.png
 ```
 we should see these tow images:
 
-**BGC domain counts barplot**
+**1. BGC domain counts barplot**
 <p align="center">
   <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/bgc_dom_counts.png">
 </p>
 
-**BGC class abundance barplot**
+**2. BGC class abundance barplot**
 <p align="center">
   <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/bgc_class_abund.png">
 </p>
