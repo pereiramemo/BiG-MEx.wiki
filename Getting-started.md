@@ -282,8 +282,7 @@ We also have the modeled diversity plot `metagenomic_samples/out_dom_merged_div_
 It may be useful to analyze the phylogenetic placement of all the samples together. You can find the integrated placement under `metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_tree_data/`, including the tree plot.
 
 <p align="center">
-<b>Placed PKS_AT sequences from all samples </b><a href="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_placements_tree_osd2_osd3_osd4.pdf"> [Large image]</a> 
-<img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_placements_tree_osd2_osd3_osd4.png">
+<b>Placed ODU representative PKS_AT sequences onto reference tree <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_placements_tree_osd2_osd3_osd4.png">
 </p>
 
 ## 5. Bibliography
