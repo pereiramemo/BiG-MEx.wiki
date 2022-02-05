@@ -28,22 +28,23 @@ In this example, we will run BiG-MEx to analyze three different metagenomic samp
 First, we are going to download the (already preprocessed) metagenomic merged and unmerged sequence data.
 
 ```bash
-URL="https://owncloud.mpi-bremen.de/index.php/s/OKqcBOn5gKqghqf/download"
-BIN="$(readlink -m bigmex_tutorial)"
-WORKDIR="$(readlink -m bigmex_tutorial/workdir)"
+URL=""
+BIN="$(pwd)"
+WORKDIR="$(pwd)/workdir"
 
-mkdir -p "${WORKDIR}"
+mkdir "${WORKDIR}"
 cd "${WORKDIR}"
 curl -o metagenomic_samples.tar.gz "${URL}"
 tar xzfv metagenomic_samples.tar.gz 
 ```
 
-## 2. Indentifying the BGC domains
+## 2. Annotating the BGC domains, and generating the domain counts and class abundance profiles
 BiG-MEx uses [UProC](http://uproc.gobics.de/) 1.2.0 software (Meinicke, 2014) to classify short-read sequences into BGC domains. For this task, UProC has been trained with manually curated amino acid sequences of 150 antiSMASH hidden Markov model profiles (HMMs) (Weber et al., 2015).  
+From the BGC domain annotation, first, we create the domain counts profile, which is then used as an input to estimate the BGC class abundance profile using bgcpred R package. In this example, we will use the Marine BGC class abundance models to estimate the abundance profile.
 
-For more accurate analyses, we recommend predicting the Open Reading Frames (ORFs) on the short-read sequences and annotating the BGC domains on the predicted ORF sequences. You could use [FragGeneScanPlusPLus](https://github.com/unipept/FragGeneScanPlusPlus) for this task, which is very accurate and fast. However, for this tutorial, we included the predicted ORFs (i.e., OSD*_orfs.faa) in metagenomic_samples.tar.gz.
+For more accurate analyses, we recommend predicting the Open Reading Frames (ORFs) on the short-read sequences and annotating the BGC domains on the predicted ORF amino acid sequences. You could use [FragGeneScanPlusPLus](https://github.com/unipept/FragGeneScanPlusPlus) for this task, which is very accurate and fast. However, for this tutorial, we included the predicted ORFs (i.e., OSD*_orfs.faa) in metagenomic_samples.tar.gz.
 
-The module of BiG-MEx in charge of the domain identification is the **bgc_dom_annot**. BiG-MEx has a convenient wrapper (**run_bgc_dom_annot.bash**) to call this module through the docker image.  
+The module of BiG-MEx in charge of the mentioned tasks is **bgc_profiler**. The previously downloaded script **run_profiler.bash** is a convenient wrapper to call this module through the docker image.  
 
 ```bash
 OUTPUT_DIR="${WORKDIR}/metagenomic_samples"
