@@ -40,7 +40,7 @@ tar xzfv metagenomic_samples.tar.gz
 
 ## 2. Annotating the BGC domains, and generating the domain counts and class abundance profiles
 BiG-MEx uses [UProC](http://uproc.gobics.de/) 1.2.0 software (Meinicke, 2014) to classify short-read sequences into BGC domains. For this task, UProC has been trained with manually curated amino acid sequences of 150 antiSMASH hidden Markov model profiles (HMMs) (Weber et al., 2015).  
-From the BGC domain annotation, first, we create the domain counts profile, which is then used as an input to estimate the BGC class abundance profile using [bgcpred](https://github.com/pereiramemo/bgcpred) R package. In this example, we will use the Marine BGC class abundance models to estimate the abundance profile.
+From the BGC domain annotation, first, we create the domain counts profile, which is then used as an input to estimate the BGC class abundance profile using [bgcpred](https://github.com/pereiramemo/bgcpred) R package. In this example, we will use the Marine BGC class abundance models to estimate the abundance profile, which can be downloaded from [here](https://github.com/pereiramemo/BiG-MEx/wiki/Models-download-and-evaluation).
 
 For more accurate analyses, we recommend predicting the Open Reading Frames (ORFs) on the short-read sequences and annotating the BGC domains on the predicted ORF amino acid sequences. You could use [FragGeneScanPlusPLus](https://github.com/unipept/FragGeneScanPlusPlus) for this task, which is very accurate and fast. However, for this tutorial, we included the predicted ORFs (i.e., OSD*_orfs.faa) in metagenomic_samples.tar.gz.
 
@@ -57,6 +57,7 @@ for i in $(echo "${SAMPLES}"); do
   
   "${BIN}/run_bgc_profiler.bash" \
   "${OUTPUT_DIR}/OSD${i}_orfs.faa.gz" \
+  "${OUTPUT_DIR}/Marine-RM_model.RData"
   "${OUTPUT_DIR}/out_bgc_profiler_osd${i}" \
   --barplots t \
   --intype prot \
@@ -78,7 +79,6 @@ Inside of each folder, we will find the files **se_bgc_dom.gz**,  **bgc_dom_coun
 ```bash
 head out_bgc_profiler_osd2/bgc_dom_counts.tsv
 ```
-We should see the following:
 
 ```
 sample  domain  count
@@ -100,8 +100,6 @@ And the **bgc_class_abund.tsv** file
 head out_bgc_profiler_osd2/bgc_class_abund.tsv
 ```
 
-These is how the first ten rows should look like:
-
 ```
 sample  class   abund
 osd2    amglyccycl      0
@@ -122,7 +120,6 @@ If we run the following commands
 xdg-open out_bgc_profiler_osd2/bgc_dom_counts.png
 xdg-open out_bgc_profiler_osd2/bgc_class_abund.png
 ```
-we should see these tow images:
 
 **1. BGC domain counts barplot**
 <p align="center">
@@ -219,43 +216,29 @@ cat metagenomic_samples/out_dom_div_osd2/PKS_KS_summary_model_div_est.tsv
 |mean|1.965|
 |sd|0.778|
 
-And the plots of the placements look like:  
+And at the PKS_KS placed sequences:
 
-**Placed PKS_KS sequences from sample OSD2**
+Let's have a look at the estimated diversities with:
+```bash
+xdg-open metagenomic_samples/out_dom_div_osd2/PKS_KS_tree_data/PKS_KS_placements_tree.png
+```
+
 <p align="center">
   <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_KS_placements_tree_osd2.png">
 </p>
 
-**Placed PKS_AT sequences from sample OSD2**
-<p align="center">
-  <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_placements_tree_osd2.png">
-</p>
 
 We can explore our log files to gather extra information, for example, if we do:
 ```bash 
-grep 'not enough sequences found' bgc_dom_div_osd*.log
+grep 'not enough sequences assembled' bgc_dom_div_osd*.log
 ```
-we will learn that there are not enough PKS_KS sequences in sample OSD4 to perform the analysis.  
-> bgc_dom_div_sample_osd4.log:Not enough PKS_KS sequences found: 1
+we will learn that there are not enough PKS_KS assemebled sequences in sample OSD4 to perform the analysis.  
+> bgc_dom_div_osd4.log:Warning. PKS_KS: not enough sequences assembled (1). PKS_KS will not be analyzed
 
-Now the results are split by sample. This can be useful to answer certain questions, but being able to combine multiple samples will help us to get a better understanding of what's going on in our set of metagenomes. We can use the generated output using the __meta__ mode and merge our results with the wrapper of **bgc_dom_meta_div** using the __merge__ mode as follows. First for the PKS_KS domain:
+Now the results are split by sample. This can be useful to answer certain questions, but being able to combine multiple samples will help us to get a better understanding of what is going on in our set of metagenomes. We can use the generated output using the __meta__ mode and merge our results with the wrapper of **bgc_dom_meta_div** using the __merge__ mode as follows. First for the PKS_KS domain:
 
-```bash
-
-"${BIN}/run_bgc_dom_div.bash" merge \
-"${OUTPUT_DIR}/out_dom_div_osd2","${OUTPUT_DIR}/out_dom_div_osd3" \
-"${OUTPUT_DIR}/out_dom_merged_div_osd_PKS_KS" \
---domain PKS_KS \
---num_iter 50 \
---sample_increment 20 \
---plot_rare_curve t \
---plot_tree t \
---only_rep t \
---nslots "${NSLOTS}" \
---verbose t 2>&1 | tee bgc_dom_div_merge_PKS_KS.log
-
-```
 And for the PKS_AT domain:
+
 ```bash
 
 "${BIN}/run_bgc_dom_div.bash" merge \
@@ -269,7 +252,7 @@ And for the PKS_AT domain:
 --plot_tree t \
 --only_rep t \
 --nslots "${NSLOTS}" \
---verbose t 2>&1 | tee bgc_dom_div_merge_PKS_AT.log
+--verbose_all t 2>&1 | tee bgc_dom_div_merge_PKS_AT.log
 
 ```
 Let's have a look at the files generated using the __merge__ module for the PKS_AT domain. Now the estimated diversities file contains:
@@ -280,20 +263,20 @@ cat metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_summary_model_div_e
 
 |sample_id|mean|sd|
 |:----:|:----:|:----:|
-out_dom_div_osd2|3.1881636295051|0.488890919447265
-out_dom_div_osd3|3.07123212128466|0.515771897946001
-out_dom_div_osd4|2.52139202824635|0.636962514487899
+out_dom_div_osd2|3.16458468922711|0.526852819151989
+out_dom_div_osd3|3.07756579016478|0.495292151612368
+out_dom_div_osd4|2.48329938650463|0.640653570992714
 
-To compare the domain diversity between samples, we have the rarefaction plot `metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_rare_div_est.pdf`  
+To compare the domain diversity between samples, we have the rarefaction plot `metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_rare_div_est.png`  
 
 <p align="center">
-<b>Shannon diversity rarefaction plot <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_rare_div_est.png">
+<b>Shannon diversity rarefaction plot <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_rare_div_est_osd2.png">
 </p>
 
-We also have the modeled diversity plot `metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_model_div_est.pdf`  
+We also have the modeled diversity plot `metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_model_div_est.png`  
 
 <p align="center">
-<b>Shannon diversity model plot <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_model_div_est.png">
+<b>Shannon diversity model plot <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_model_div_est_osd2.png">
 </p>
 
 It may be useful to analyze the phylogenetic placement of all the samples together. You can find the integrated placement under `metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_tree_data/`, including the tree plot.
@@ -301,62 +284,6 @@ It may be useful to analyze the phylogenetic placement of all the samples togeth
 <p align="center">
 <b>Placed PKS_AT sequences from all samples </b><a href="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_placements_tree_osd2_osd3_osd4.pdf"> [Large image]</a> 
 <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_placements_tree_osd2_osd3_osd4.png">
-</p>
-
-## 4. run the BGC class model predictions 
-
-Lastly, we will run the bgc_class_pred image. Using the BGC domains previously annotated as an input, this image generates the BGC class abundance prediction using the [bgcpred](https://github.com/pereiramemo/bgcpred) R package. For this, we will use the Marine-RM models, which can be downloaded from [here](https://github.com/pereiramemo/BiG-MEx/wiki/Models-download-and-evaluation).
- 
-Download the models.
-
-```bash
-wget -P "${OUTPUT_DIR}" \
-https://github.com/pereiramemo/BiG-MEx/wiki/files/Marine-RM_model.RData
-
-```
-Again, since we are using Docker, the counts.tbl and Marin-RM_model.RData have to be in the same folder.
-
-```bash
-for i in $(echo "${SAMPLES}"); do
-
-  cp "${OUTPUT_DIR}/out_dom_annot_osd${i}/counts.tbl" \
-  "${OUTPUT_DIR}/counts_osd${i}.tbl"
-  
-done
-
-```
-Predict the BGC class abundance profiles.
-
-```bash
-
-for i in $(echo "${SAMPLES}"); do
-
-"${BIN}/run_bgc_class_pred.bash" \
-  "${OUTPUT_DIR}/counts_osd${i}.tbl" \
-  "${OUTPUT_DIR}/Marine-RM_model.RData" \
-  "${OUTPUT_DIR}/out_class_pred_osd${i}" \
-  --overwrite t \
-  --verbose t 2>&1 | tee bgc_class_pred_osd"${i}".log 
-
-done
-
-```
-
-You will find the predicted abundance tables and plots under `metagenomic_samples/out_class_pred_osd*/`   
-
-**OSD2**
-<p align="center">
-  <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/bgc_class_pred_osd2.png">
-</p>
-
-**OSD3**
-<p align="center">
-  <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/bgc_class_pred_osd3.png">
-</p>
-
-**OSD4**
-<p align="center">
-  <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/bgc_class_pred_osd4.png">
 </p>
 
 ## 5. Bibliography
