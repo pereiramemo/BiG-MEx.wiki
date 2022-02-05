@@ -3,8 +3,8 @@
 In case you haven't installed BiG-MEx yet, we show the commands to install it (i.e., clone the repository (using GNU/Linux)). First, we will create a folder where we will run the tutorial:
 
 ```bash
-mkdir -p ~/bigmex_tutorial/
-cd ~/bigmex_tutorial
+mkdir -p bigmex_tutorial/
+cd bigmex_tutorial
 ```
 
 Once we moved into the newly created folder we can clone the repository. This will download the necessary scripts to run the tool. 
