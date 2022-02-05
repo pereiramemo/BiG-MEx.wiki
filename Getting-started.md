@@ -40,11 +40,11 @@ tar xzfv metagenomic_samples.tar.gz
 
 ## 2. Annotating the BGC domains, and generating the domain counts and class abundance profiles
 BiG-MEx uses [UProC](http://uproc.gobics.de/) 1.2.0 software (Meinicke, 2014) to classify short-read sequences into BGC domains. For this task, UProC has been trained with manually curated amino acid sequences of 150 antiSMASH hidden Markov model profiles (HMMs) (Weber et al., 2015).  
-From the BGC domain annotation, first, we create the domain counts profile, which is then used as an input to estimate the BGC class abundance profile using bgcpred R package. In this example, we will use the Marine BGC class abundance models to estimate the abundance profile.
+From the BGC domain annotation, first, we create the domain counts profile, which is then used as an input to estimate the BGC class abundance profile using [bgcpred](https://github.com/pereiramemo/bgcpred) R package. In this example, we will use the Marine BGC class abundance models to estimate the abundance profile.
 
 For more accurate analyses, we recommend predicting the Open Reading Frames (ORFs) on the short-read sequences and annotating the BGC domains on the predicted ORF amino acid sequences. You could use [FragGeneScanPlusPLus](https://github.com/unipept/FragGeneScanPlusPlus) for this task, which is very accurate and fast. However, for this tutorial, we included the predicted ORFs (i.e., OSD*_orfs.faa) in metagenomic_samples.tar.gz.
 
-The module of BiG-MEx in charge of the mentioned tasks is **bgc_profiler**. The previously downloaded script **run_profiler.bash** is a convenient wrapper to call this module through the docker image.  
+The module of BiG-MEx in charge of the mentioned tasks is **bgc_profiler**. The previously downloaded script **run_bgc_profiler.bash** is a convenient wrapper to call this module through the docker image.  
 
 ```bash
 OUTPUT_DIR="${WORKDIR}/metagenomic_samples"
@@ -55,42 +55,84 @@ for i in $(echo "${SAMPLES}"); do
 
   printf "Detecting domains in OSD${i}...\n"
   
-  "${BIN}/run_bgc_dom_annot.bash" \
+  "${BIN}/run_bgc_profiler.bash" \
   "${OUTPUT_DIR}/OSD${i}_orfs.faa.gz" \
-  "${OUTPUT_DIR}/out_dom_annot_osd${i}" \
+  "${OUTPUT_DIR}/out_bgc_profiler_osd${i}" \
+  --barplots t \
   --intype prot \
   --nslots "${NSLOTS}" \
   --sample "osd${i}" \
-  --verbose t
+  --verbose t \
+  --overwrite t
   
 done
 
 ```
 After running the domain annotation you will have the results in:  
-- **tutorial/metagenomic_samples/out_dom_annot_osd2**   
-- **tutorial/metagenomic_samples/out_dom_annot_osd3**  
-- **tutorial/metagenomic_samples/out_dom_annot_osd4**  
+- **workdir/metagenomic_samples/out_bgc_profiler_osd2**   
+- **workdir/metagenomic_samples/out_bgc_profiler_osd3**  
+- **workdir/metagenomic_samples/out_bgc_profiler_osd4**  
 
-Inside of each folder, we will find the files **se_bgc_dom.gz**, **counts.tbl**, and **class2domains2abund.tbl**. These contain the domain annotation of the reads and the domain count tables. Let's have a look at the contents of the **class2domains2abund.tbl** file with _head_:
+Inside of each folder, we will find the files **se_bgc_dom.gz**,  **bgc_dom_counts.tsv**, and **bgc_class_abund.tsv**. These contain the domain annotation of the reads and the domain counts and class profiles. Let's have a look at the contents of the **bgc_dom_counts.tsv** file with _head_:
 
 ```bash
-head out_dom_annot_osd2/class2domains2abund.tbl
+head out_bgc_profiler_osd2/bgc_dom_counts.tsv
 ```
-The first column is the sample name, the second is the BGC class, the third is the domain, and the fourth shows the domain counts:
+We should see the following:
 
 ```
-osd2    bacteriocin     DUF692  6
-osd2    bacteriocin     TIGR03798       1
-osd2    cf_fatty_acid   fabH    248
-osd2    cf_fatty_acid   ft1fas  1
-osd2    cf_fatty_acid   t2fas   622
-osd2    cf_saccharide   Glycos_transf_1 376
-osd2    cf_saccharide   Glycos_transf_2 379
-osd2    cf_saccharide   Glyco_transf_28 59
-osd2    hserlactone     Autoind_synth   3
-osd2    lantipeptide    PF00106 1109
+sample  domain  count
+osd2    A.OX    132
+osd2    AMP.binding     4940
+osd2    Autoind_synth   3
+osd2    Chal_sti_synt_N 3
+osd2    Condensation    28
+osd2    DUF692  6
+osd2    Glyco_transf_28 59
+osd2    Glycos_transf_1 376
+osd2    Glycos_transf_2 379
 
 ```
+
+And the **bgc_class_abund.tsv** file
+
+```bash
+head out_bgc_profiler_osd2/bgc_class_abund.tsv
+```
+
+These is how the first ten rows should look like:
+
+```
+sample  class   abund
+osd2    amglyccycl      0
+osd2    bacteriocin     25.9246895009242
+osd2    blactam 0
+osd2    butyrolactone   0
+osd2    cyanobactin     0
+osd2    ectoine 3.39633537981012
+osd2    head_to_tail    0
+osd2    hserlactone     7.1116113415479
+osd2    indole  0
+```
+
+Since we are using the flag `--barplots t` to run **run_bgc_profiler.bash**, the script has also generate the domain and class barplots to easly visualize the data. 
+If we run the following commands
+
+```bash
+xdg-open out_bgc_profiler_osd2/bgc_dom_counts.png
+xdg-open out_bgc_profiler_osd2/bgc_class_abund.png
+```
+we should see these tow images:
+
+**BGC domain counts barplot**
+<p align="center">
+  <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/bgc_dom_counts.png">
+</p>
+
+**BGC class abundance barplot**
+<p align="center">
+  <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/bgc_class_abund.png">
+</p>
 
 ## 3. Assessing domain diversity in our samples
 
