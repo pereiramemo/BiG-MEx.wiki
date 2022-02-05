@@ -7,12 +7,21 @@ mkdir -p ~/bigmex_tutorial/
 cd ~/bigmex_tutorial
 ```
 
-Once we moved into the newly created folder we can clone the repository. This will download the necessary scripts to run the tool.
+Once we moved into the newly created folder we can clone the repository. This will download the necessary scripts to run the tool. 
+In this example we will be using the scripts based on docker. 
 
 ```bash
-git clone https://github.com/pereiramemo/BiG-MEx.git
-cd BiG-MEx
+wget https://raw.githubusercontent.com/pereiramemo/BiG-MEx/master/docker_run_scripts/run_bgc_profiler.bash
+wget https://raw.githubusercontent.com/pereiramemo/BiG-MEx/master/docker_run_scripts/run_bgc_dom_div.bash
 ```
+
+Next, we make the scripts executable.
+
+```bash
+chmod +x run_bgc_profiler.bash
+chmod +x run_bgc_dom_div.bash
+```
+
 ## 1. Gathering the data
 In this example, we will run BiG-MEx to analyze three different metagenomic samples of the [Ocean Sampling Day campaign 2014](https://www.microb3.eu/osd.html): OSD2, 3 and 4.
 
