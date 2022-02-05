@@ -235,9 +235,8 @@ grep 'not enough sequences assembled' bgc_dom_div_osd*.log
 we will learn that there are not enough PKS_KS assemebled sequences in sample OSD4 to perform the analysis.  
 > bgc_dom_div_osd4.log:Warning. PKS_KS: not enough sequences assembled (1). PKS_KS will not be analyzed
 
-Now the results are split by sample. This can be useful to answer certain questions, but being able to combine multiple samples will help us to get a better understanding of what is going on in our set of metagenomes. We can use the generated output using the __meta__ mode and merge our results with the wrapper of **bgc_dom_meta_div** using the __merge__ mode as follows. First for the PKS_KS domain:
-
-And for the PKS_AT domain:
+Now the results are split by sample. This can be useful to answer certain questions, but being able to combine multiple samples will help us to get a better understanding of what is going on in our set of metagenomes. We can use the generated output using the __meta__ mode and merge our results with the wrapper of **bgc_dom_meta_div** using the __merge__ mode as follows. 
+Let's merge the domains diversty analysis of PKS_AT:
 
 ```bash
 
