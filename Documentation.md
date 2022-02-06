@@ -25,7 +25,7 @@ This first module runs [UProC](http://uproc.gobics.de/) to annotate the BGC doma
 --verbose t|f       reduced verbose (default t)
 --verbose_all t|f   complete verbose (default f)
 
-<input files> sequence data to annotate the BGC domains (up to three different files: R1 and R2 and/or single read fasta/fastq files)
+<input files> sequence data to annotate the BGC domains (up to three different files: R1 and R2 or single read fasta/fastq files)
 <input models> BGC class abundance models (optional; .RData file)
 <output directory> name of the output directory
 
