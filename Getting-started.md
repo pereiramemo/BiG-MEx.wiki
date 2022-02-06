@@ -91,7 +91,6 @@ osd2    DUF692  6
 osd2    Glyco_transf_28 59
 osd2    Glycos_transf_1 376
 osd2    Glycos_transf_2 379
-
 ```
 
 And the **bgc_class_abund.tsv** file
@@ -219,7 +218,7 @@ cat metagenomic_samples/out_dom_div_osd2/PKS_KS_summary_model_div_est.tsv
 And at the PKS_KS placed sequences:
 
 Let's have a look at the estimated diversities with:
-```bash
+```bash  
 xdg-open metagenomic_samples/out_dom_div_osd2/PKS_KS_tree_data/PKS_KS_placements_tree.png
 ```
 
