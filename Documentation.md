@@ -144,7 +144,7 @@ Note2: the **DOMAIN_hist_div_est.png**, and the phylogenetic placement files (i.
 --help                      print this help
 --domain CHAR               name of target domain
 --font_size NUM             font size in rarefaction plot (default 10). R parameter
---font_tree_size NUM        plot font size in tree plot (default 1). R parameter
+--font_tree_size NUM        font size in tree plot (default 1). R parameter
 --identity NUM              clustering minimum identity (default 0.7). MMseqs2 cluster parameter 
 --num_iter NUM              number of iterations in each random subsampling (default 100)
 --only_rep t|f              place only representative cluster domain sequences onto reference tree (default t)
