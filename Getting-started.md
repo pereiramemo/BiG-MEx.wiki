@@ -1,6 +1,6 @@
 # Getting started
 ## 0. Installing BiG-MEx
-In case you haven't installed BiG-MEx yet, we show the commands to install it (i.e., clone the repository (using GNU/Linux)). First, we will create a folder where we will run the tutorial:
+In case you haven't installed BiG-MEx yet, we show the commands to install it. First, we will create a folder where we will run the tutorial:
 
 ```bash
 mkdir bigmex_tutorial/
