@@ -59,9 +59,9 @@ Note: the **bgc_class2dom_counts.tsv**, the **bgc_dom_counts.png**, and the **bg
 ### 2. bgc_dom_div  
 
 The **bgc_dom_div** has two different modes: metagenome and merge.  
-- **Metagenome mode (meta)**: it takes as an input metagenomic unassembled data and generates a targeted assembly of the domains. Subsequently, it clusters the assembled sequences into Operational Domain Units (ODUs), computes the ODU Shannon diversity, and places the domain assembled sequences onto pre-computed reference trees.  
+- **Metagenome mode (meta)**: it takes as an input metagenomic unassembled data and generates a targeted assembly of the domains. Subsequently, it clusters the assembled sequences into Operational Domain Units (ODUs), computes the ODU Shannon diversity, and places the domain assembled sequences onto pre-computed reference phylogenies.  
 
-- **Merge mode (merge)**: it merges the domain diversity analysis of different samples produced by `run_bgc_dom_div.bash meta`. It computes the rarefied diversity of ODUs and performs the phylogenetic placement of the assembled domains of the different samples onto the same reference tree.  
+- **Merge mode (merge)**: it merges the domain diversity analysis of different samples produced by run_bgc_dom_div.bash meta. It computes the rarefied diversity of ODUs and performs the phylogenetic placement of the assembled domains to compare the domain diversity and composition of different samples. Note: the rarefication is performed based on a new ODU clustering integrating all samples and the phylogenetic placement is performed using the ODU sample-specific clustering (obtained with run_bgc_dom_div.bash meta).  
 
 #### See help: metagenomic sample mode
 ```
