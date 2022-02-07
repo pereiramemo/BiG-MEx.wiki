@@ -197,5 +197,5 @@ out_dom_merged_div_PKS_AT \
 - **DOMAIN_tree_data/DOMAIN/ref_added_query.align.fasta**: Multiple sequence alignment of domains sequences from all samples, against the reference sequences.  
 
 Note: the rarification plot and the phylogenetic placement files (i.e., **DOMAIN_tree_data/\*** files) will not be generated using default parameters.  
-Note2: Although the tools generate a series of figures to visualize the analysis, all these figures can be reproduced locally by the users based on the output tables generated: users can adjust and customize these figures if needed.
+Note2: Although the tools generate a series of figures to visualize the analysis, all these figures can be reproduced locally by the users based on the output files generated: users can adjust and customize these figures if needed.
 
