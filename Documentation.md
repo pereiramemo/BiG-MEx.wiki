@@ -65,7 +65,7 @@ The **bgc_dom_div** has two different modes: metagenome and merge.
 
 #### See help: metagenomic sample mode
 ```
-./run_bgc_dom_div.bash meta . . . --help
+./run_bgc_dom_div.bash meta --help
 
   Usage: run_bgc_dom_div.bash meta <annotation file> <sequence files> <output directory> <options>
 
@@ -137,7 +137,7 @@ Note2: the **DOMAIN_hist_div_est.png**, and the phylogenetic placement files (i.
 
 #### See help: merge mode
 ```
-./run_bgc_dom_div.bash merge . . --help
+./run_bgc_dom_div.bash merge --help
 
   Usage: run_bgc_dom_div.bash merge <input directory 1>,<input directory 2>,<input directory 3> <output directory> <options>
 
