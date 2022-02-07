@@ -122,7 +122,7 @@ out_dom_meta_div \
 - **DOMAIN_hist_div_est.png**: Histogram plot of Shannon diversity estimates.  
 - **DOMAIN_dom_seqs.blout**: BLASTN output in tabular format [(-outfmt 6)](https://www.ncbi.nlm.nih.gov/books/NBK279684/#appendices.Options_for_the_commandline_a).  
 - **DOMAIN_dom_seqs.faa**: Domain amino acid sequences identified in the assembled data.  
-- **DOMAIN_summary_model_div_est.tsv**: Diversity estimate, and diversity estimate mean and standard deviation.  
+- **DOMAIN_summary_model_div_est.tsv**: Diversity estimate, and diversity mean and standard deviation.  
 - **DOMAIN_tree_data/DOMAIN_placements_tree.png**: Phylogenetic tree image including the placed domain sequences.  
 - **DOMAIN_tree_data/DOMAIN_query_info.csv**: Phylogenetic placement statistics.  
 - **DOMAIN_tree_data/DOMAIN_query.jplace**: Phylogenetic tree including the placed domain sequences in jplace format.  
