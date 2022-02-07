@@ -75,7 +75,7 @@ for i in $(echo "${SAMPLES}"); do
 done
 
 ```
-After running the domain annotation you will have the results in:
+After running the domain annotation you will have the results in:  
 `"${WORKDIR}"/bgc_profiler_output_dir/out_bgc_profiler_osd2`   
 `"${WORKDIR}"/bgc_profiler_output_dir/out_bgc_profiler_osd3`  
 `"${WORKDIR}"/bgc_profiler_output_dir/out_bgc_profiler_osd4`  
