@@ -10,7 +10,7 @@ This first module runs [UProC](http://uproc.gobics.de/) to annotate the BGC doma
 
 #### See help
 ```
-./run_bgc_profiler.bash . . --help
+./run_bgc_profiler.bash --help
 
   Usage: run_bgc_profiler.bash <input files> <input models> <output directory> <options>
   
