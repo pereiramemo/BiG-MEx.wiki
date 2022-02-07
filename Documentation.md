@@ -183,7 +183,7 @@ out_dom_merged_div_PKS_AT \
 ```
 
 #### Output
-`run_bgc_dom_div.bash merge` generates the output directory with the following files:
+`run_bgc_dom_div.bash merge` generates an output directory with the following files:
 
 - **DOMAIN_cluster2abund.tsv**: Integrated clustering output. Columns are cluster name, sample, sequence id, and abundance.  
 - **DOMAIN_model_div_est.pdf**: Shannon diversity estimates plot.  
