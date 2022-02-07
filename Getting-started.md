@@ -122,7 +122,7 @@ osd2    hserlactone     7.1116113415479
 osd2    indole  0
 ```
 
-Since we are using the flag `--barplots t` to run **run_bgc_profiler.bash**, the script has also generated the domain and class bar plots to easily visualize the data. If we run the following commands:
+Since we are using the flag `--barplots t` to run **run_bgc_profiler.bash**, the script has also generated the domain and class bar plots to easily visualize the data. We can see these with the following commands:
 
 ```bash
 xdg-open "${OUTPUT_DIR}"/out_bgc_profiler_osd2/bgc_dom_counts.png
