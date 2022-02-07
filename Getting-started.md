@@ -48,7 +48,7 @@ mkdir "${WORKDIR}/output_dirs"
 wget "https://github.com/pereiramemo/BiG-MEx/wiki/files/Marine-RM_model.RData" \
 -P "${WORKDIR}/metagenomic_samples"
 ```
-Note that we saved the BGC class models in the metagenomic_samples folder. The reason is that all input files used to run the container must be in the same directory.  
+Note that we saved the BGC class models in the `metagenomic_samples` folder. The reason is that all input files used to run the container must be in the same directory.  
 Now we run the `run_bgc_profiler.bash`.
 
 ```bash
