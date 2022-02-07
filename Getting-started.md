@@ -198,13 +198,18 @@ done
 Running **run_bgc_dom_div.bash** with `--verbose_all t` will produce a lot of output on your screen. You can capture it with **tee** `| tee "${OUTPUT_DIR}/bgc_dom_div_osd${i}.log"`. Tee will show the output on the screen while saving it on a file.
 
 The workflow generates many files as output. These are found under:  
-`"${OUTPUT_DIR}"/out_dom_div_osd2`  
-`"${OUTPUT_DIR}"/out_dom_div_osd3`  
-`"${OUTPUT_DIR}"/out_dom_div_osd4`  
 
-Inside these folders there is also the output of the phylogenetic placement under:
-`"${OUTPUT_DIR}"/out_dom_div_osd2/PKS_AT_tree_data`   
-`"${OUTPUT_DIR}"/out_dom_div_osd2/PKS_KS_tree_data`   
+```
+"${OUTPUT_DIR}"/out_dom_div_osd2
+"${OUTPUT_DIR}"/out_dom_div_osd3
+"${OUTPUT_DIR}"/out_dom_div_osd4
+```
+
+Inside these folders there is also the output of the phylogenetic placement:
+```
+"${OUTPUT_DIR}"/out_dom_div_osd2/PKS_AT_tree_data   
+"${OUTPUT_DIR}"/out_dom_div_osd2/PKS_KS_tree_data
+```
 
 We will use `${OUTPUT_DIR}/out_dom_div_osd2` as an example. Interesting files/folders to look inside this folder are:
 
