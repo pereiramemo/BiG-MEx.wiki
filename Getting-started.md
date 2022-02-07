@@ -199,13 +199,13 @@ done
 Running **run_bgc_dom_div.bash** with `--verbose_all t` will produce a lot of output on your screen. You can capture it with **tee** `| tee "${OUTPUT_DIR}/bgc_dom_div_osd${i}.log"`. Tee will show the output on the screen while saving it on a file.
 
 The workflow generates many files as output. These are found under:  
-`${OUTPUT_DIR}/out_dom_div_osd2`  
-`${OUTPUT_DIR}/out_dom_div_osd3`  
-`${OUTPUT_DIR}/out_dom_div_osd4`  
+`"${OUTPUT_DIR}"/out_dom_div_osd2`  
+`"${OUTPUT_DIR}"/out_dom_div_osd3`  
+`"${OUTPUT_DIR}"/out_dom_div_osd4`  
 
 Inside these folders there is also the output of the phylogenetic placement under:
-`${OUTPUT_DIR}/out_dom_div_osd2/PKS_AT_tree_data`   
-`${OUTPUT_DIR}/out_dom_div_osd2/PKS_KS_tree_data`   
+`"${OUTPUT_DIR}"/out_dom_div_osd2/PKS_AT_tree_data`   
+`"${OUTPUT_DIR}"/out_dom_div_osd2/PKS_KS_tree_data`   
 
 We will use `${OUTPUT_DIR}/out_dom_div_osd2` as an example. Interesting files/folders to look inside this folder are:
 
@@ -280,19 +280,19 @@ out_dom_div_osd3    3.07756579016478    0.495292151612368
 out_dom_div_osd4    2.48329938650463    0.640653570992714
 ```
 
-To compare the domain diversity between samples, we have the rarefaction plot `${OUTPUT_DIR}/out_dom_merged_div_osd_PKS_AT/PKS_AT_rare_div_est.png`  
+To compare the domain diversity between samples, we have the rarefaction plot `"${OUTPUT_DIR}"/out_dom_merged_div_osd_PKS_AT/PKS_AT_rare_div_est.png`  
 
 <p align="center">
 <b>Shannon diversity rarefaction plot <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_rare_div_est_osd2.png">
 </p>
 
-We also have the modeled diversity plot `${OUTPUT_DIR}/out_dom_merged_div_osd_PKS_AT/PKS_AT_model_div_est.png`  
+We also have the modeled diversity plot `"${OUTPUT_DIR}"/out_dom_merged_div_osd_PKS_AT/PKS_AT_model_div_est.png`  
 
 <p align="center">
 <b>Shannon diversity model plot <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_model_div_est_osd2.png">
 </p>
 
-It may be useful to analyze the phylogenetic placement of all the samples together. You can find the integrated placement under `${OUTPUT_DIR}/out_dom_merged_div_osd_PKS_AT/PKS_AT_tree_data/`, including the tree plot.
+It may be useful to analyze the phylogenetic placement of all the samples together. You can find the integrated placement under `"${OUTPUT_DIR}"/out_dom_merged_div_osd_PKS_AT/PKS_AT_tree_data/`, including the tree plot.
 
 <p align="center">
 <b>Placed ODU representative PKS_AT sequences onto reference tree <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_placements_tree_osd2_osd3_osd4.png">
