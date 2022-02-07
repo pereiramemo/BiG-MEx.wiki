@@ -280,13 +280,13 @@ out_dom_div_osd3    3.07756579016478    0.495292151612368
 out_dom_div_osd4    2.48329938650463    0.640653570992714
 ```
 
-To compare the domain diversity between samples, we have the rarefaction plot `metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_rare_div_est.png`  
+To compare the domain diversity between samples, we have the rarefaction plot `${OUTPUT_DIR}/out_dom_merged_div_osd_PKS_AT/PKS_AT_rare_div_est.png`  
 
 <p align="center">
 <b>Shannon diversity rarefaction plot <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_rare_div_est_osd2.png">
 </p>
 
-We also have the modeled diversity plot `metagenomic_samples/out_dom_merged_div_osd_PKS_AT/PKS_AT_model_div_est.png`  
+We also have the modeled diversity plot `${OUTPUT_DIR}/out_dom_merged_div_osd_PKS_AT/PKS_AT_model_div_est.png`  
 
 <p align="center">
 <b>Shannon diversity model plot <img src="https://github.com/pereiramemo/BiG-MEx/wiki/files/PKS_AT_model_div_est_osd2.png">
