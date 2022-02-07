@@ -7,7 +7,7 @@ mkdir bigmex_tutorial/
 cd bigmex_tutorial
 ```
 
-Once we move into the newly created folder we can download the scripts. In this example, we will be using the scripts based on docker. 
+Once we move into the newly created folder, we can download the scripts. In this example, we will be using the scripts based on docker. 
 
 ```bash
 wget https://raw.githubusercontent.com/pereiramemo/BiG-MEx/master/docker_run_scripts/run_bgc_profiler.bash
