@@ -1,4 +1,4 @@
-BiG-MEx is a complex workflow that consists of five docker images: 
+BiG-MEx consists of an analysis workflow implemented in three docker images: 
 1. epereira/bgc_profiler  
 2. epereira/meta_bgc_dom_div  
 3. epereira/merge_bgc_dom_div  
