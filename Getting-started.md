@@ -76,9 +76,11 @@ done
 
 ```
 After running the domain and class profiling the following directories were created:  
-`"${OUTPUT_DIR}"/out_bgc_profiler_osd2`   
-`"${OUTPUT_DIR}"/out_bgc_profiler_osd3`  
-`"${OUTPUT_DIR}"/out_bgc_profiler_osd4`  
+```
+"${OUTPUT_DIR}"/out_bgc_profiler_osd2 
+"${OUTPUT_DIR}"/out_bgc_profiler_osd3  
+"${OUTPUT_DIR}"/out_bgc_profiler_osd4
+```
 
 Inside of each folder, we will find the files **se_bgc_dom.gz**,  **bgc_dom_counts.tsv**, and **bgc_class_abund.tsv**. These contain the domain annotation of the reads and the domain counts and class profiles. Let's have a look at the contents of the **bgc_dom_counts.tsv** file with _head_:
 
