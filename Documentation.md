@@ -149,7 +149,7 @@ Note2: the **DOMAIN_hist_div_est.png**, and the phylogenetic placement files (i.
 --num_iter NUM              number of iterations in each random subsampling (default 100)
 --only_rep t|f              place only representative cluster domain sequences onto reference tree (default t)
 --overwrite t|t             overwrite current directory (default f)
---plot_rare_curve t|f       make rare curve plot (default f)
+--plot_rare_curve t|f       create rare curve plot (default f)
 --plot_height NUM           plot height (default 4). R parameter
 --plot_width NUM            plot width (default 8). R parameter
 --plot_tree t|f             place sequences onto reference tree and generate plot (default f)
