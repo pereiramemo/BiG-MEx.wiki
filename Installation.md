@@ -15,4 +15,3 @@ docker rmi $(docker images -q epereira/bgc_profiler)
 docker rmi $(docker images -q epereira/meta_bgc_dom_div)
 docker rmi $(docker images -q epereira/merge_bgc_dom_meta)
 ```
-Then, just run the run_bgc_*.bash scripts, and the images will be downloaded from scratch :)    
