@@ -229,7 +229,6 @@ sd      0.778
 
 And at the PKS_KS placed sequences:
 
-Let's have a look at the estimated diversities with:
 ```bash  
 xdg-open "${OUTPUT_DIR}"/out_dom_div_osd2/PKS_KS_tree_data/PKS_KS_placements_tree.png
 ```
