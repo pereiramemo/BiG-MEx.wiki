@@ -163,7 +163,7 @@ As an example for the tutorial we will explore the **acyltransferase** (PKS_AT) 
 
 Indeed, polyketide synthases are an interesting target to study. The module __meta_bgc_dom_div__ calculates the domain diversity in a metagenome and performs the phylogenetic placement. Its docker image is nicely wrapped in the script **run_bgc_dom_div.bash**.
 
-We will add the sample name to the **se_bgc_dom.gz** (i.e., UProC output) file from each study (e.g., **se_bgc_dom_osd1.gz**), and we will move it to the metagenomic_samples directory. Again, given that we are using Docker, all input files must be in the same directory.
+We will add the sample name to the **se_bgc_dom.gz** (i.e., UProC output) file from each study (e.g., **se_bgc_dom_osd1.gz**), and we will move it to the `metagenomic_samples` directory. Again, given that we are using Docker, all input files must be in the same directory.
 
 ```bash
 for i in $(echo "${SAMPLES}"); do
