@@ -11,8 +11,6 @@ For example:
 
 ```
 
-Note: Since we are using Docker, make sure **counts.tbl** and **General_model.RData** are in the same folder.
-
 #### Environment-specific models:
 1) **General**. Reference taxonomy: random sampling from [RefSeq database](https://www.ncbi.nlm.nih.gov/refseq/).  
 [Download](https://github.com/pereiramemo/BiG-MEx/wiki/files/General_model.RData) and [(CV)](https://pereiramemo.shinyapps.io/shiny_app_general_cv/).
