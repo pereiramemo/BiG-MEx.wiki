@@ -1,9 +1,11 @@
-Here you can download the BGC class abundance models, and check the cross validation (CV) analysis. You can use these models with **run_bgc_class_pred**. Assuming you already created the **counts.tbl** file:
+Here you can download the BGC class abundance models, and check the cross validation (CV) analysis. You can use these models with **run_bgc_profiler_pred**.
+For example:
 ```
-./run_bgc_class_pred.bash \
-  counts.tbl \
-  General_model.RData \
-  out_class_pred \
+./run_bgc_profiler.bash \
+  OSD2_orfs.faa.gz \
+  Marine-RM_model.RData \
+  out_bgc_profiler \
+--intype prot \  
 --overwrite t \
 --verbose t
 
