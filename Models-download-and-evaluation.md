@@ -1,4 +1,4 @@
-Here you can download the BGC class abundance models, and check the cross validation (CV) analysis. You can use these models with **run_bgc_profiler_pred**.
+Here you can download the BGC class abundance models and check the cross validation (CV) analysis. You can use these models with **run_bgc_profiler_pred**.
 For example:
 ```
 ./run_bgc_profiler.bash \
